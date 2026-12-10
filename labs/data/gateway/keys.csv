@@ -1,0 +1,9 @@
+key_id,team,app,env,owner,note
+key-anis-prod,customer-care,anis,prod,Head of customer care,
+key-anis-stg,customer-care,anis,staging,Head of customer care,
+key-anis-dev,customer-care,anis,dev,Head of customer care,
+key-shared-legacy,contact-centre-analytics,khulasa,prod,Contact-centre analytics lead,issued before Maabar had keys per application; read the tags
+key-khulasa-pilot,contact-centre-analytics,khulasa,staging,Contact-centre analytics lead,nightly pilot on the leased accelerator node
+key-fasil-prod,billing-operations,fasil,prod,Billing operations lead,
+key-fasil-stg,billing-operations,fasil,staging,Billing operations lead,
+key-platform-test,platform,smoke-tests,dev,Platform engineer,
