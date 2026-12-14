@@ -212,9 +212,20 @@ config = {"application": "anis", "policy": POLICY, "quality_check": ["status ok"
 M.keep("d2_2_summary", {"table": table.reset_index().rename(columns={"index": "policy"}), "saving_per_success_pct": round(100 * saving, 1)})
 print(f"\ncost per successful outcome: SAR {new['sar_per_success']:.4f} against SAR {base['sar_per_success']:.4f} always on the medium tier: {saving:.0%} less | router file written to artifacts/D2_2/router.json")
 M.check(bool(table.loc["cascade, Arabic direct to m", "meets_floor"]) and saving > 0.2, "the router keeps the floor in both languages and costs less per successful outcome")
+kept = routed2[routed2.final_tier == "tier-s"]
+small_all = o[o.tier == "tier-s"]
+M.keep("d2_2_kept", {"kept": int(len(kept)), "kept_passed": int(kept.passed.sum()), "kept_langs": sorted(set(kept.lang)),
+                     "small_tier_all_tasks": float(small_all.passed.mean())})
+print(f"judged on the traffic it keeps: {int(kept.passed.sum())} of the {len(kept)} answers the router leaves on the small tier are right "
+      f"({kept.passed.mean():.0%}), all of them English | the small tier on all 100 tasks: {small_all.passed.mean():.0%}")
+M.check(kept.passed.mean() >= FLOOR, "the answers the router keeps on the small tier meet the floor on their own")
 
 # %% [markdown]
-# 🔍 The saving comes from English alone. If the share of Arabic traffic in production is 62% and not the 50% of the
+# 🔍 A router is judged on the requests it sends to the cheap tier, not on that tier's average: the average mixes
+# in the Arabic requests the router never sends there. In production, sample the answers the router keeps on the
+# small tier, grade them by language every month, and compare them with the floor.
+#
+# The saving comes from English alone. If the share of Arabic traffic in production is 62% and not the 50% of the
 # task set, what is the saving on the month? Say which mix a number was measured on.
 
 # %% [markdown]

@@ -36,7 +36,7 @@
   "billing": "per leased hour, used or not"
  },
  "latency_model_ms": {
-  "note": "synthetic: time to first token = base + per_1k_uncached * uncached/1000 + per_1k_cached * cached/1000",
+  "note": "synthetic: time to first token = base + per_1k_uncached * uncached/1000 + per_1k_cached * cached/1000; the whole answer takes decode_ms_per_output_token for each output token after that",
   "tier-s": {
    "base": 180,
    "per_1k_uncached": 22,
@@ -51,6 +51,11 @@
    "base": 420,
    "per_1k_uncached": 70,
    "per_1k_cached": 9
+  },
+  "decode_ms_per_output_token": {
+   "tier-s": 4,
+   "tier-m": 7,
+   "tier-l": 11
   }
  }
 }

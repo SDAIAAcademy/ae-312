@@ -5,19 +5,21 @@
 #
 # A public leaderboard does not know Mawj's plans or its customers' Arabic. You score the supplied outputs of three
 # model tiers at two reasoning settings on 100 labelled tasks of the care assistant, for quality, latency and cost,
-# apply the quality floor in each language, and rerun ten tasks against a live model to check the supplied results.
+# apply the quality floor in each language, test two shorter prompts against the same floor, and rerun ten tasks
+# against a live model to check the supplied results.
 #
 # **AI policy: tutor.** An assistant may explain pandas syntax. The grader and the choice are yours.
 #
 # **Reference state.** `data/eval/tasks_anis.jsonl` (100 tasks, 50 in English and 50 in Arabic),
-# `data/eval/outputs.jsonl.gz` (supplied outputs with token counts and latency; **synthetic**), `data/eval/floors.json`.
-# Step 4 calls a free hosted model when `OPENROUTER_API_KEY` is set and uses the supplied outputs otherwise.
+# `data/eval/outputs.jsonl.gz` (supplied outputs with token counts and latency; **synthetic**), `data/eval/floors.json`,
+# `data/eval/outputs_trimmed.jsonl` (two shorter prompts, recorded on the medium tier). Step 5 calls a free hosted model when `OPENROUTER_API_KEY` is set and uses the supplied outputs otherwise.
 #
 # **Tasks**
-# - [ ] 1 · A grader for the care assistant (6')
-# - [ ] 2 · Score six configurations: quality, latency, cost (7')
+# - [ ] 1 · A grader for the care assistant (5')
+# - [ ] 2 · Score six configurations: quality, latency, cost (6')
 # - [ ] 3 · Split by language and apply the quality floor (5')
-# - [ ] 4 · Rerun ten tasks live and compare (7')
+# - [ ] 4 · Two shorter prompts, checked in both languages (4')
+# - [ ] 5 · Rerun ten tasks live and compare (5')
 # - [ ] ✱ Stretch · The same table for the call-summary job and the dispute agent
 
 # %%
@@ -51,7 +53,7 @@ print(o[o.task == "A-ar-01"][["tier", "reasoning", "status", "text"]].to_string(
 print(f"\n{len(TASKS)} tasks | {len(o)} supplied outputs | floor {FLOOR:.0%} in each language | live model: {M.live()}")
 
 # %% [markdown]
-# ## 1 · A grader for the care assistant (6')
+# ## 1 · A grader for the care assistant (5')
 #
 # An answer of Anis passes when it holds every fact the task expects **and** is written in the customer's language.
 # `task["expected"]` has `must_include` (strings that must appear) and `lang`. `M.language_of(text)` returns `"ar"`
@@ -85,7 +87,7 @@ M.check(list(o.passed) == reference_grade, "your grader agrees with the referenc
 # knowing the right answer? Lab 2.2 depends on that.
 
 # %% [markdown]
-# ## 2 · Score six configurations (7')
+# ## 2 · Score six configurations (6')
 #
 # ✏️ **Exercise** · Write `score(o)`: one row per `tier` and `reasoning` with `pass_rate`, `p50_latency_s`
 # (median latency of the answers, in seconds) and `sar_per_task` (mean `cost_sar`; an errored call costs 0 and
@@ -152,7 +154,52 @@ M.check(choice.tier == "tier-m" and choice.reasoning == "off", "the choice is th
 # do not rank on that. The floor is a decision of the application's owner, set before the prices are compared.
 
 # %% [markdown]
-# ## 4 · Rerun ten tasks live and compare (7')
+# ## 4 · Two shorter prompts, checked in both languages (4')
+#
+# Anis's prompt is long, and every token of it is paid on every request. Two shorter versions were recorded on the
+# medium tier without reasoning: `data/eval/outputs_trimmed.jsonl`, with what each one removed in
+# `data/eval/trimmed_prompts.json`. A shorter prompt ships only when the same 100 tasks still pass the floor **in
+# each language**.
+#
+# ✏️ **Exercise** · Write `validate_trims(o, trimmed)`: one row per `prompt` (`full`, `dedup`, `top3`) with
+# `input_tokens` (mean), `sar_per_task`, `en` and `ar` (pass rates) and `meets_floor`. `full` is the medium tier
+# without reasoning, taken from `o`.
+
+# %%
+def validate_trims(o, trimmed, floor=FLOOR):
+    # BEGIN SOLUTION
+    full = o[(o.tier == "tier-m") & (o.reasoning == "off")].assign(prompt="full")
+    x = pd.concat([full, trimmed], ignore_index=True)
+    t = x.groupby("prompt").agg(input_tokens=("input_tokens", "mean"), sar_per_task=("cost_sar", "mean"))
+    t = t.join(x.pivot_table(index="prompt", columns="lang", values="passed", aggfunc="mean")).reset_index()
+    t["meets_floor"] = (t.en >= floor) & (t.ar >= floor)
+    return t[["prompt", "input_tokens", "sar_per_task", "en", "ar", "meets_floor"]]
+    # END SOLUTION
+
+
+# %%
+trimmed = pd.DataFrame(M.read_jsonl(M.DATA / "eval" / "outputs_trimmed.jsonl"))
+trimmed = M.add_cost(trimmed.rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
+trimmed["passed"] = [M.grade("anis", TASKS[r.task], r.text) for r in trimmed.itertuples()]
+try:
+    trims = validate_trims(o, trimmed)
+except NotImplementedError:
+    trims = M.reference("d2_1_trims")
+M.keep("d2_1_trims", trims)
+t = trims.set_index("prompt")
+t["input_change_pct"] = (100 * (t.input_tokens / t.loc["full", "input_tokens"] - 1)).round(1)
+t["cost_change_pct"] = (100 * (t.sar_per_task / t.loc["full", "sar_per_task"] - 1)).round(1)
+print(t.round(4).to_string())
+M.check(bool(t.loc["dedup", "meets_floor"]) and not bool(t.loc["top3", "meets_floor"]) and t.loc["top3", "en"] >= FLOOR,
+        "the de-duplicated prompt holds the floor; the three-section prompt holds it in English and fails it in Arabic")
+
+# %% [markdown]
+# 🔍 The three sections were chosen by counting English conversations, and in English the short prompt loses
+# nothing. In Arabic it fails the floor: hedges and wrong fees. An evaluation in one language would have shipped it.
+# Rerun the evaluation in each language after **any** change to the prompt, a trim as much as a new layout.
+
+# %% [markdown]
+# ## 5 · Rerun ten tasks live and compare (5')
 #
 # Supplied outputs are a recording. Before you build on a recording, check a sample of it against a live model.
 # `M.chat(tier, system, user, stand_in=row)` calls the free hosted model that plays the tier; without a key it

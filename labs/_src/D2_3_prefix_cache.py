@@ -76,7 +76,8 @@ def _summarise(r):
                 "cost_sar": float(M.add_cost(r).cost_sar.sum()), "ttft_ms": float(M.ttft_ms(r).median())}
 
 
-before = _summarise(M.replay_prompts(reqs))
+r0 = M.replay_prompts(reqs)
+before = _summarise(r0)
 print({k: round(v, 3) for k, v in before.items()})
 M.check(before["hit_rate"] == 0.0, "with the current layout no request reuses anything: 0% of 2,219 requests")
 
@@ -185,8 +186,22 @@ print(f"\ncost of the two hours: {M.sar(before['cost_sar'])} before, {M.sar(afte
 M.keep("d2_3_summary", {"before": before, "after": after, "saving_pct": round(100 * saving, 1)})
 M.check(saving > 0.7 and after["ttft_ms"] < before["ttft_ms"], "the new layout costs less and answers sooner, with the same words in the prompt")
 
+# streaming: the customer reads from the first token; the whole answer still takes every output token
+DECODE = M.prices()["latency_model_ms"]["decode_ms_per_output_token"]["tier-m"]
+stream = pd.DataFrame({name: {"first_token_ms": float(M.ttft_ms(r).median()),
+                              "whole_answer_ms": float((M.ttft_ms(r) + DECODE * r.output_tokens).median())}
+                       for name, r in (("before", r0), ("after", replayed))}).T
+M.keep("d2_3_streaming", stream.rename_axis("layout").reset_index())
+print("\n" + stream.round(0).to_string())
+print(f"streamed, the customer reads from {stream.loc['after', 'first_token_ms']:.0f} ms; the last token still arrives at "
+      f"{stream.loc['after', 'whole_answer_ms']:.0f} ms, and the bill is the same either way")
+
 # %% [markdown]
-# 🔍 The quality of the answers has not been measured here. The model reads the same text in another order: rerun
+# 🔍 Streaming changes what the customer waits for, not what the request costs or when the last token arrives. A
+# chat answer is read as it arrives, so the time to first token is its latency objective. A call summary is read
+# whole, so its objective is the total time.
+#
+# The quality of the answers has not been measured here. The model reads the same text in another order: rerun
 # the 100 tasks of Lab 2.1 with the new layout before it ships. A saving that has not passed the floor is not a
 # saving yet.
 

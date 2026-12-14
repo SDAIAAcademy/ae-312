@@ -2,7 +2,7 @@
 
 Hands-on notebooks for the SDAIA Academy course **AE-312 AI Cost Engineering and Model Routing (هندسة تكلفة الذكاء الاصطناعي وتوجيه النماذج)**. Every lab works on one month at **Mawj Telecom (موج للاتصالات)**, a fictional operator whose three applications share one model gateway, Maabar: **Anis** (a bilingual care assistant), **Khulasa** (a call-summary job) and **Fasil** (a billing-dispute agent). Each lab starts from a supplied reference state, so none depends on an earlier one.
 
-**The labs need no key, no model on your machine and no accelerator.** They measure a month that has already happened: a usage log, an invoice, recorded model outputs and replayed traffic. A laptop CPU or a Colab CPU runtime is enough. One step, Lab 2.1 step 4, can call a free hosted model when a key is set; without one it uses the supplied outputs and says so.
+**The labs need no key, no model on your machine and no accelerator.** They measure a month that has already happened: a usage log, an invoice, recorded model outputs and replayed traffic. A laptop CPU or a Colab CPU runtime is enough. One step, Lab 2.1 step 5, can call a free hosted model when a key is set; without one it uses the supplied outputs and says so.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ uv run jupyter lab
 ```
 Run `00_setup_check.ipynb` once before Day 1.
 
-**The optional live step.** Copy `.env.example` to `.env` and paste a free [OpenRouter](https://openrouter.ai/keys) key. Lab 2.1 step 4 then reruns ten tasks against free hosted models (ids ending in `:free`, set in `.env`). Free models change often and have daily request limits: check the ids before a cohort. In Colab, add `OPENROUTER_API_KEY` in the Secrets panel.
+**The optional live step.** Copy `.env.example` to `.env` and paste a free [OpenRouter](https://openrouter.ai/keys) key. Lab 2.1 step 5 then reruns ten tasks against free hosted models (ids ending in `:free`, set in `.env`). Free models change often and have daily request limits: check the ids before a cohort. In Colab, add `OPENROUTER_API_KEY` in the Secrets panel.
 
 ## Notebooks
 

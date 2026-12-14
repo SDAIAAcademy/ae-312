@@ -59,10 +59,12 @@ PRICES = {
     "in_kingdom_premium": 1.30,
     "local": {"model": "local-os", "node_sar_per_hour": 14.0, "billing": "per leased hour, used or not"},
     "latency_model_ms": {
-        "note": "synthetic: time to first token = base + per_1k_uncached * uncached/1000 + per_1k_cached * cached/1000",
+        "note": "synthetic: time to first token = base + per_1k_uncached * uncached/1000 + per_1k_cached * cached/1000; "
+                "the whole answer takes decode_ms_per_output_token for each output token after that",
         "tier-s": {"base": 180, "per_1k_uncached": 22, "per_1k_cached": 3},
         "tier-m": {"base": 260, "per_1k_uncached": 38, "per_1k_cached": 5},
         "tier-l": {"base": 420, "per_1k_uncached": 70, "per_1k_cached": 9},
+        "decode_ms_per_output_token": {"tier-s": 4, "tier-m": 7, "tier-l": 11},
     },
 }
 
@@ -758,6 +760,38 @@ def gen_small_models(p):
     return models, hourly, prices
 
 
+# Two shorter prompts for Anis, recorded on the medium tier without reasoning (Lab 2.1, step 4)
+TRIMS = {
+    "dedup": {"input_share": 0.78, "passes": (48, 47),
+              "change": "the list of rules by topic removed: it repeated the fee and the working days of every policy section"},
+    "top3": {"input_share": 0.37, "passes": (48, 41),
+             "change": "only the three policy sections cited most often in English conversations kept"},
+}
+
+
+def gen_trimmed(p, tasks):
+    rng = random.Random(p["seed"] + 8)
+    rows = []
+    for prompt, spec in TRIMS.items():
+        for lang in ("en", "ar"):
+            ts = sorted([t for t in tasks["anis"] if t["lang"] == lang], key=lambda t: -t["_hard"])
+            n_fail = 50 - spec["passes"][0 if lang == "en" else 1]
+            for rank, t in enumerate(ts):
+                if rank >= n_fail:
+                    text = t["_good"]
+                elif rank % 2 == 0:
+                    text = t["_bad"]
+                else:
+                    text = "I am not sure. Please check the plan sheet." if lang == "en" else "لست متأكدا. يرجى مراجعة ورقة الباقات."
+                n_in = int(7600 * spec["input_share"] * rng.uniform(0.8, 1.25))
+                n_out = int(160 * rng.uniform(0.8, 1.25) * (1.2 if lang == "ar" else 1.0))
+                lat = int(500 + 7 * n_out * rng.uniform(0.85, 1.2))
+                rows.append({"app": "anis", "task": t["id"], "lang": lang, "tier": "tier-m", "reasoning": "off", "prompt": prompt,
+                             "status": "ok", "text": text, "input_tokens": n_in, "cached_tokens": 0, "output_tokens": n_out,
+                             "reasoning_tokens": 0, "latency_ms": lat})
+    return rows
+
+
 # --------------------------------------------------------------------------------------------
 def build(out: Path, **overrides):
     p = dict(DEFAULTS, **overrides)
@@ -803,6 +837,10 @@ def build(out: Path, **overrides):
                                                            "accelerator_rps_at_objective", "cold_load_s", "placed_today"], small))
     files["hosting/small_models_hourly.csv"] = ("text", csv_text(["hour", "model", "requests"], small_hourly))
     files["hosting/placement_prices.json"] = ("text", json.dumps(placement, indent=1) + "\n")
+    files["eval/outputs_trimmed.jsonl"] = ("text", jsonl(gen_trimmed(p, tasks)))
+    files["eval/trimmed_prompts.json"] = ("text", json.dumps({"synthetic": True, "app": "anis", "tier": "tier-m", "reasoning": "off",
+                                                               "full": "the instructions of version 7, as in outputs.jsonl.gz",
+                                                               **{k: v["change"] for k, v in TRIMS.items()}}, indent=1) + "\n")
     if out is None:
         return files
     for name, (kind, text) in files.items():

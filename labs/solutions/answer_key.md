@@ -109,5 +109,5 @@ tier in-Kingdom.
 
 ## What ran against a model
 
-No step of the solution runs needed a model except Lab 2.1, step 4. In the author's run the hosted provider refused
+No step of the solution runs needed a model except Lab 2.1, step 5. In the author's run the hosted provider refused
 the key (HTTP 401), so that step ran on the stand-in. Try it with a working key before the first cohort.

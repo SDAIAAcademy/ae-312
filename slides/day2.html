@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Yesterday you measured where the money goes. Today you lower it, and every saving has to pass a quality floor first. Remind the room of the order: the floor is set by the application's owner before any price is compared. Only one step of one lab calls a model today (Lab 2.1, step 4); without a key it uses supplied outputs.</p></aside>
+  <aside class="notes"><p>Yesterday you measured where the money goes. Today you lower it, and every saving has to pass a quality floor first. Remind the room of the order: the floor is set by the application's owner before any price is compared. Only one step of one lab calls a model today (Lab 2.1, step 5); without a key it uses supplied outputs.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -8,14 +8,14 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which request is on the bill?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The dispute agent sends a prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider has written 300 tokens. How is this attempt billed?</p>
+    <p class="lead">A prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider wrote 300 tokens. How is this attempt billed?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes a failed attempt is free: the provider bills what it started to answer">Not at all, because no answer arrived</div>
+      <div class="opt" data-why="The provider bills what it started to answer">Not at all, because no answer arrived</div>
       <div class="opt" data-ok>800 input tokens at the input price, 19,200 at the cached price, 300 at the output price</div>
-      <div class="opt" data-why="Forgets the cached discount: input tokens include the cached ones, at a lower price">20,000 tokens at the input price and 300 at the output price</div>
-      <div class="opt" data-why="Counts cached tokens twice: they are part of the 20,000, not on top of them">20,000 at the input price, 19,200 more at the cached price, 300 at the output price</div>
+      <div class="opt" data-why="Forgets the cached discount">20,000 tokens at the input price and 300 at the output price</div>
+      <div class="opt" data-why="Counts cached tokens twice: they are part of the 20,000">20,000 at the input price, 19,200 more at the cached price, 300 at the output price</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A timeout is billed for what the provider did. Input includes cached tokens, so only the 800 uncached ones pay the full input price.</div>
+    <div class="callout tip why"><b>Why.</b> Billed for what the provider did; only 800 tokens pay the full input price.</div>
   </div>
   <aside class="notes"><p>Answer: B. This is the cost model of Lab 1.1 in one request, and the kind of arithmetic the supervised check asks for without AI assistance. If the room hesitates, write the formula of yesterday's code slide on the board.</p></aside>
 </section>
@@ -33,7 +33,7 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>3 · Choose</b>the cheapest candidate above the floor</div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Prices are compared first, a cheap configuration is chosen, and the floor is then set wherever that configuration happens to land.</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> The floor is set wherever a cheap choice lands.</div>
   <aside class="notes"><p>At Mawj the floors are in data/eval/floors.json: 92% for Anis and Khulasa, 90% for Fasil, in each language. The three application owners set them; the cost engineer does not. This is also the course's responsible-use line: savings are tested for loss of quality before they count.</p></aside>
 </section>
 
@@ -42,9 +42,9 @@
   <h2>A leaderboard does not know your plans or your customers' Arabic</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>100 labelled tasks per application</b>, half in English and half in Arabic, each with the facts a right answer must hold.</li>
-      <li><b>A grader in code</b>: the facts are there and the answer is in the customer's language.</li>
-      <li><b>Every candidate on the same tasks</b>: three tiers, two reasoning settings, with tokens and latency recorded.</li>
+      <li><b>100 labelled tasks per application</b>, half English, half Arabic.</li>
+      <li><b>A grader in code</b>: the required facts, in the customer's language.</li>
+      <li><b>Every candidate on the same tasks</b>, with tokens and latency recorded.</li>
     </ul>
     <div class="card c-teal"><h4>One task of Anis</h4><p class="small mb0"><span class="ar">كم سعر باقة Mawj 55 في الشهر وماذا تشمل؟</span><br>Must include: 55, 10. Language: Arabic.</p></div>
   </div>
@@ -75,19 +75,18 @@
     <div class="row"><span>tier-m · English</span><div class="bar c-teal" style="--w:96%"></div><span class="val">96%</span></div>
     <div class="row"><span>tier-m · Arabic</span><div class="bar c-teal" style="--w:94%"></div><span class="val">94%</span></div>
   </div>
-  <p class="small mt">Floor: 92% in each language. An average of 83% says "a bit low"; the split says who pays for it. Six in ten of Anis's customers write in Arabic.</p>
+  <p class="small mt">Floor: 92% in each language. The average of 83% hides who pays: six in ten of Anis's customers write in Arabic.</p>
   <aside class="notes"><p>Reasoning off in all four bars. A cheaper route must keep the floor in Arabic and in English: that sentence is in the course's responsible-use statement and it is a rubric line of the capstone. Some of the small tier's Arabic failures are answers in English to an Arabic question; read a few in the lab before counting.</p></aside>
 </section>
 
 <section class="slide" id="what-reasoning-buys" data-label="Reasoning" data-lo="LO3">
   <div class="kicker">Reasoning settings</div>
-  <h2>Reasoning is paid in output tokens and in seconds: buy it where it helps</h2>
+  <h2>Reasoning is paid in tokens and seconds: buy it where it helps</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Anis, a lookup</h4><p class="small mb0">High reasoning on the medium tier: 95% to 96%, one task. Cost up 30%, latency from 1.8 s to 6.7 s.</p></div>
-    <div class="card c-teal"><h4>Fasil, a decision in several steps</h4><p class="small mb0">High reasoning on the medium tier: 76% to 91%. Without it, no tier reaches the floor of 90%.</p></div>
+    <div class="card c-coral"><h4>Anis, a lookup</h4><p class="small mb0">Medium tier: 95% to 96%, one task, for 30% more cost and 1.8 s to 6.7 s.</p></div>
+    <div class="card c-teal"><h4>Fasil, a decision in steps</h4><p class="small mb0">Medium tier: 76% to 91%. Without reasoning, no tier reaches the floor of 90%.</p></div>
   </div>
-  <div class="callout tip small mt"><b>A setting per application.</b> The reasoning setting is a second dial beside the tier, and the right position differs by task.</div>
-  <aside class="notes"><p>From the stretch of Lab 2.1. Reasoning tokens are billed as output (yesterday's cost model). For a care answer the customer also waits four times longer. For the dispute agent the large tier without reasoning scores 86%, below the medium tier with it at 91%: the cheaper model thinking beats the dearer one not thinking, on this task.</p></aside>
+    <aside class="notes"><p>From the stretch of Lab 2.1. Reasoning tokens are billed as output (yesterday's cost model). For a care answer the customer also waits four times longer. For the dispute agent the large tier without reasoning scores 86%, below the medium tier with it at 91%: the cheaper model thinking beats the dearer one not thinking, on this task.</p></aside>
 </section>
 
 <section class="slide" id="three-applications-three-answers" data-label="Three answers" data-lo="LO3">
@@ -95,11 +94,24 @@
   <h2>Three applications, three different answers</h2>
   <table class="t small">
     <tr><th>Application</th><th>Runs on</th><th>Cheapest above the floor</th><th>Finding</th></tr>
-    <tr><td>Anis</td><td>tier-m, off</td><td>tier-m, off</td><td>right-sized as one tier; routing is the next step</td></tr>
+    <tr><td>Anis</td><td>tier-m, off</td><td>tier-m, off</td><td>right-sized; routing is next</td></tr>
     <tr><td>Khulasa</td><td>tier-m, off</td><td>tier-s, off: 94%, SAR 0.0067 a task</td><td>79% cheaper per task at the floor</td></tr>
-    <tr><td>Fasil</td><td>tier-l, high</td><td>tier-m, high: 91%, SAR 0.21 a task</td><td>passes the floor by one task: not settled</td></tr>
+    <tr><td>Fasil</td><td>tier-l, high</td><td>tier-m, high: 91%, SAR 0.21 a task</td><td>at the floor: not settled</td></tr>
   </table>
   <aside class="notes"><p>Khulasa on the small tier scores 96% in English and 92% in Arabic, at the floor exactly: a saving to take to the contact-centre analytics lead with that number beside it. Fasil on the medium tier is 92% and 90%: on the floor. Do not close that one today. Lab 3.3 looks at what the cheaper configuration did in production.</p></aside>
+</section>
+
+<section class="slide" id="trim-then-retest" data-label="Trimming" data-lo="LO3">
+  <div class="kicker">Lab 2.1 · step 4</div>
+  <h2>A shorter prompt ships only after the evaluation passes in each language</h2>
+  <table class="t small">
+    <tr><th>Anis's prompt, medium tier</th><th class="num">Input tokens</th><th class="num">English</th><th class="num">Arabic</th></tr>
+    <tr><td>Full</td><td class="num">7,862</td><td class="num">96%</td><td class="num">94%</td></tr>
+    <tr class="hl"><td>Duplicated rules removed</td><td class="num">−23%</td><td class="num">96%</td><td class="num">94%</td></tr>
+    <tr><td>Three sections, chosen from English logs</td><td class="num">−63%</td><td class="num">96%</td><td class="num">82%</td></tr>
+  </table>
+  <p class="small mt">Rerun the same 100 tasks in each language before a trim ships.</p>
+  <aside class="notes"><p>From the Lab 2.1 solution run, on recorded outputs of the medium tier without reasoning. The first trim removes the list of rules by topic, which repeated the fee and working days of every policy section: 21% less per task, the floor held. The second kept only the three sections cited most in English conversations: 58% less per task, and 41 of 50 in Arabic. Measured in English alone it looks free. The same rule holds for any change of the prompt: a new layout (Session 3), new instructions, a new tier.</p></aside>
 </section>
 
 <section class="slide" id="one-task-is-two-points" data-label="Noise" data-lo="LO3">
@@ -108,25 +120,24 @@
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>94% and 92% differ by <b>one task</b>. Do not rank on that.</li>
-      <li>A configuration exactly on the floor has passed once, on this sample.</li>
-      <li>More tasks, repeated runs, or a paired comparison narrow it. The size of the saving says how much care it deserves.</li>
+      <li>A configuration on the floor has passed once, on this sample.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Report it this way</h4><p class="small mb0">"45 of 50 in Arabic, floor 46 of 50" is harder to misread than "90%".</p></div>
+    <div class="card c-purple flat"><h4>Report it this way</h4><p class="small mb0">"45 of 50, floor 46" is harder to misread than "90%".</p></div>
   </div>
   <aside class="notes"><p>Statistics of evaluation (intervals, paired tests, repeated trials) are AE-303; here the habit is enough: counts beside percentages, and no decision on a one-task difference. This matters for the capstone rubric's routing evaluation line.</p></aside>
 </section>
 
 <section class="slide" id="check-the-recording" data-label="Live check" data-lo="LO3">
-  <div class="kicker">Lab 2.1 · step 4</div>
+  <div class="kicker">Lab 2.1 · step 5</div>
   <h2>Supplied outputs are a recording: check a sample of it live</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Sample</b>ten tasks, five per language</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Rerun</b>the same prompt against a live model</div>
+    <div class="step c-cyan"><b>2 · Rerun</b>the same prompt, live</div>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>3 · Compare</b>the same grader; read each disagreement</div>
   </div>
-  <div class="callout note small mt"><b>What it proves.</b> That the prompt, the task and the grader work on a real model. A free hosted model is not the provider's tier, so it does not confirm the pass rates.</div>
+  <div class="callout note small mt"><b>What it proves.</b> The prompt, task and grader work live. A free model does not confirm the tier's pass rates.</div>
   <aside class="notes"><p>The step reads OPENROUTER_API_KEY and calls a free hosted model for each tier (the ids are in labs/.env.example; free models change often, check them before the cohort). Without a key, or when the provider refuses it, the step returns the supplied output and says "stand-in": then nothing was checked, and the notebook says so. Free tiers have daily request limits: ten tasks fit, a hundred may not.</p></aside>
 </section>
 
@@ -134,20 +145,20 @@
   <div class="kicker">Checkpoint</div>
   <h2>95% overall</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A cheaper configuration scores 95% on 100 tasks: 50 of 50 in English, 45 of 50 in Arabic. The floor is 92% in each language. Most customers write in Arabic. What do you report?</p>
+    <p class="lead">A cheaper configuration scores 50 of 50 in English and 45 of 50 in Arabic. The floor is 92% in each language. What do you report?</p>
     <div class="opts">
-      <div class="opt" data-why="Averages over languages: the overall rate hides the language that fails">It passes: 95% is above the floor</div>
-      <div class="opt" data-why="Moves the floor to fit the candidate: the owner set it before prices were compared">It passes if the floor for Arabic is lowered to 90%</div>
-      <div class="opt" data-why="Discards a usable result: the configuration does meet the floor in English">It fails and should be dropped from the table</div>
+      <div class="opt" data-why="The overall rate hides the language that fails">It passes: 95% is above the floor</div>
+      <div class="opt" data-why="Moves the floor to fit the candidate">It passes if the floor for Arabic is lowered to 90%</div>
+      <div class="opt" data-why="It does meet the floor in English">It fails and should be dropped from the table</div>
       <div class="opt" data-ok>It fails the floor in Arabic; it is a candidate for English traffic only</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The floor holds per language: 45 of 50 is 90%. The result is still useful: a router can send English there, which is the next session.</div>
+    <div class="callout tip why"><b>Why.</b> 45 of 50 is 90%. A router can still send English there: the next session.</div>
   </div>
   <aside class="notes"><p>Answer: D. Option C is the cautious wrong answer: a configuration that fails for one group can still serve another, if the router can tell them apart.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>Steps 1 to 3 call no model. Step 4 calls a free hosted model when a key is set; a busy free model or a refused key falls back to the supplied output with a printed line. Typical problems: a grader that ignores language; averaging latency instead of taking the median; choosing on the overall pass rate. The check cells compare with the reference grader on all 600 outputs.</p></aside>
+  <aside class="notes"><p>Steps 1 to 4 call no model. Step 5 calls a free hosted model when a key is set; a busy free model or a refused key falls back to the supplied output with a printed line. Typical problems: a grader that ignores language; averaging latency instead of taking the median; choosing on the overall pass rate. The check cells compare with the reference grader on all 600 outputs.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -158,10 +169,10 @@
   <h2>Most requests do not need the tier that the hardest ones need</h2>
   <div class="cols cols-3 gap-s">
     <div class="stat center"><div class="big">5x</div><div class="lbl">the price of tier-m over tier-s</div></div>
-    <div class="stat center"><div class="big">46 of 50</div><div class="lbl">English tasks of Anis the small tier answers right</div></div>
+    <div class="stat center"><div class="big">46 of 50</div><div class="lbl">English tasks the small tier gets right</div></div>
     <div class="stat center"><div class="big">37 of 50</div><div class="lbl">Arabic tasks it answers right</div></div>
   </div>
-  <p class="small mt">One tier for everything pays the high price on every easy request. A router sends each request to the cheapest tier that can do it, and has to know which that is.</p>
+  <p class="small mt">A router sends each request to the cheapest tier that can do it.</p>
   <aside class="notes"><p>The price ratio is from the synthetic sheet; the idea holds for any pair of tiers. The second and third numbers are the reason a router must look at the request: the same tier is good enough for one language and not for the other.</p></aside>
 </section>
 
@@ -169,11 +180,11 @@
   <div class="kicker">Tiers, cascades and learned routers</div>
   <h2>Three ways to decide where a request goes</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>A rule before the call</h4><p class="small mb0">By something known up front: language, application, intent. Costs nothing. As good as the measurement behind it.</p></div>
-    <div class="card c-cyan"><h4>A cascade</h4><p class="small mb0">Try the cheap tier, check the answer, escalate when the check fails. Pays twice for escalated requests.</p></div>
-    <div class="card c-purple"><h4>A learned router</h4><p class="small mb0">A small model predicts whether the cheap tier will do. Needs training data and its own evaluation.</p></div>
+    <div class="card c-teal"><h4>A rule before the call</h4><p class="small mb0">By language, application or intent. As good as the measurement behind it.</p></div>
+    <div class="card c-cyan"><h4>A cascade</h4><p class="small mb0">Try the cheap tier, check, escalate on failure. Pays twice for escalations.</p></div>
+    <div class="card c-purple"><h4>A learned router</h4><p class="small mb0">A small model predicts whether the cheap tier will do. Needs its own evaluation.</p></div>
   </div>
-  <p class="small mt">Lab 2.2 builds the first two. Whichever you use, it is judged the same way: cost per successful outcome at the floor.</p>
+  <p class="small mt">Lab 2.2 builds the first two. All are judged by cost per successful outcome.</p>
   <aside class="notes"><p>Cascades were studied under the name FrugalGPT; learned routers under RouteLLM, which trains a router between a strong and a weak model from preference data. Both papers report large savings at matched quality on their benchmarks: your tasks decide what you get. Sources: Chen, Zaharia, Zou (2023), FrugalGPT; Ong and others (2024), RouteLLM.</p></aside>
 </section>
 
@@ -181,10 +192,10 @@
   <div class="kicker">The quality check of a cascade</div>
   <h2>In production nobody tells the router that an answer was wrong</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>What a check can see</h4><p class="small mb0">The call errored. The answer is empty. It is not in the language of the question. It hedges. It does not parse or breaks the schema.</p></div>
-    <div class="card c-coral"><h4>What it cannot see</h4><p class="small mb0">A fluent answer, in the right language, with the wrong fee. Seeing that needs the right answer, or a grader as good as the large tier.</p></div>
+    <div class="card c-teal"><h4>What a check can see</h4><p class="small mb0">An error, an empty answer, the wrong language, a hedge, a broken schema.</p></div>
+    <div class="card c-coral"><h4>What it cannot see</h4><p class="small mb0">A fluent answer, in the right language, with the wrong fee.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Measure the check too.</b> On labelled tasks, count the failures it catches, the failures it lets through and the right answers it rejects.</div>
+  <div class="callout tip small mt"><b>Measure the check too.</b> On labelled tasks: failures caught, failures let through, right answers rejected.</div>
   <aside class="notes"><p>The check is the heart of a cascade and usually the least tested part. A model grader as check is possible and costs a call of its own; then the cascade's arithmetic must include it. In the lab the check is four lines of code and reads only the status, the text and the question.</p></aside>
 </section>
 
@@ -197,7 +208,7 @@
     <tr><td>Let through: confident and wrong</td><td class="num">2</td><td class="num">8</td></tr>
     <tr><td>Right answers rejected</td><td class="num">0</td><td class="num">0</td></tr>
   </table>
-  <p class="small mt">A plain cascade therefore ends at 48 of 50 in English and <b>42 of 50 in Arabic</b>: below the floor in the language of most customers.</p>
+  <p class="small mt">A plain cascade ends at 48 of 50 in English and <b>42 of 50 in Arabic</b>: below the floor.</p>
   <aside class="notes"><p>From the Lab 2.2 solution run. The eight Arabic answers are in Arabic, sound sure and quote a wrong price. This table decides the design: escalation cannot rescue Arabic, so Arabic must not start on the small tier.</p></aside>
 </section>
 
@@ -207,7 +218,7 @@
   <pre class="code s" data-file="cost per successful outcome"><code class="language-python">spend     = sum(cost of EVERY attempt, the rejected ones too)
 successes = number of requests whose final answer was right
 cost_per_successful_outcome = spend / successes</code></pre>
-  <div class="callout warn small mt"><b>Two ways to fool yourself.</b> Counting only the final attempt's cost flatters a cascade. Dividing by requests instead of successes flatters a tier that is cheap and wrong.</div>
+  <div class="callout warn small mt"><b>Two ways to fool yourself.</b> Counting only the final attempt flatters a cascade; dividing by requests flatters a tier that is cheap and wrong.</div>
   <aside class="notes"><p>The FinOps Foundation's guidance on AI names this unit: measure cost per successful outcome. Day 3 widens "outcome" from a right answer to a resolved dispute, and "cost" to the people who handle what the model could not. Sources: FinOps Foundation, FinOps for AI overview.</p></aside>
 </section>
 
@@ -221,20 +232,31 @@ cost_per_successful_outcome = spend / successes</code></pre>
     <tr><td>Cascade, s then m</td><td class="num">96%</td><td class="num">84%</td><td class="num">0.0075</td><td>fails</td></tr>
     <tr class="hl"><td>Cascade for English, Arabic direct to m</td><td class="num">96%</td><td class="num">94%</td><td class="num">0.0167</td><td>holds</td></tr>
   </table>
-  <div class="caption">100 tasks of the care assistant, half in each language; supplied outputs.</div>
+  <div class="caption">100 tasks, half in each language; supplied outputs.</div>
   <aside class="notes"><p>The cheapest row and the second cheapest both fail. The chosen policy gives up most of the possible saving to keep Arabic at 94%, and still costs 38% less than the medium tier alone. Say on which mix it was measured: the task set is half Arabic, production is about 62%, so the saving on the month is smaller. The router file in artifacts/D2_2/router.json records the policy with these numbers and that caveat: it is the evidence of this outcome.</p></aside>
+</section>
+
+<section class="slide" id="judge-the-routed-traffic" data-label="Routed traffic" data-lo="LO3">
+  <div class="kicker">Lab 2.2 · after the router</div>
+  <h2>Judge a router on the traffic it sends to the cheap tier</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="stat center"><div class="big">83%</div><div class="lbl">the small tier on all 100 tasks</div></div>
+    <div class="stat center"><div class="big">46 of 48</div><div class="lbl">answers the router keeps on it, all English</div></div>
+    <div class="stat center"><div class="big">92%</div><div class="lbl">the floor</div></div>
+  </div>
+  <p class="small mt">The average includes requests the router never sends there. Grade a monthly sample of the kept answers, by language.</p>
+  <aside class="notes"><p>From the Lab 2.2 solution run: 46 of 48 is 96%. Here the kept slice is better than the average, because Arabic goes straight to the medium tier and the check removes the visible failures. It can also be worse: a learned router that keeps the requests that look easy may keep exactly those the cheap tier gets wrong, and the average would hide it. Only a graded sample of the routed slice shows which. A new version of either tier, or a new traffic mix, resets the measurement.</p></aside>
 </section>
 
 <section class="slide" id="fallback-is-not-escalation" data-label="Fallbacks" data-lo="LO3">
   <div class="kicker">Two reasons to call a second model</div>
   <h2>A fallback answers an outage; an escalation answers a doubt</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Fallback</h4><p class="small mb0">The first model errored or timed out after its retries. The gateway calls another model. Protects availability.</p></div>
-    <div class="card c-teal"><h4>Escalation</h4><p class="small mb0">The first model answered and the check rejected the answer. The router calls a stronger tier. Protects quality.</p></div>
+    <div class="card c-coral"><h4>Fallback</h4><p class="small mb0">The first model errored after its retries; the gateway calls another. Protects availability.</p></div>
+    <div class="card c-teal"><h4>Escalation</h4><p class="small mb0">The check rejected the answer; the router calls a stronger tier. Protects quality.</p></div>
   </div>
   <ul class="bullets small mt">
-    <li>A fallback target must have passed the same floor, or an outage quietly becomes a quality incident.</li>
-    <li>Both are extra calls: both belong in cost per successful outcome.</li>
+    <li>A fallback target must pass the same floor, or an outage becomes a quality incident.</li>
   </ul>
   <aside class="notes"><p>Gateways configure fallbacks as a list: after a number of retries a call falls back from one model name to another; LiteLLM's router settings are one example. AE-203 set up a fallback model for reliability; here ask what that fallback was evaluated on. In the lab an errored call of the small tier is treated like a failed check and goes to the medium tier. Sources: LiteLLM documentation, fallbacks.</p></aside>
 </section>
@@ -248,9 +270,8 @@ cost_per_successful_outcome = spend / successes</code></pre>
       <div class="stat center"><div class="big">0.0247</div><div class="lbl">SAR, the same turn right after a switch</div></div>
     </div>
     <ul class="bullets small">
-      <li>The tier that takes over has never seen the prompt: 7,600 input tokens at the full price, <b>5.3 times</b> a warm turn.</li>
-      <li>Route a conversation once, at its start, when you can.</li>
-      <li>For an agent, a switch at step 20 repays the whole history.</li>
+      <li>The new tier has never seen the prompt: <b>5.3 times</b> a warm turn.</li>
+      <li>Route a conversation once, at its start.</li>
     </ul>
   </div>
   <aside class="notes"><p>From the stretch of Lab 2.2, with the cached layout of the next session. This is why a router's saving measured on single-turn tasks overstates what it does to multi-turn traffic, and why yesterday's agent would be expensive to move between tiers mid-session.</p></aside>
@@ -260,14 +281,14 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What the cascade costs</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A cascade sends 100 requests to a tier at SAR 0.005 each. 20 fail the check and go to a tier at SAR 0.025. In the end 95 answers are right. What is the cost per successful outcome?</p>
+    <p class="lead">A cascade sends 100 requests to a tier at SAR 0.005; 20 fail the check and go on to one at SAR 0.025. 95 final answers are right. What is the cost per successful outcome?</p>
     <div class="opts">
       <div class="opt" data-ok>SAR 0.0105: all 120 calls are paid, divided by 95 successes</div>
-      <div class="opt" data-why="Divides by requests: the five wrong answers were paid for and are not outcomes">SAR 0.0100: total spend divided by 100 requests</div>
-      <div class="opt" data-why="Drops the rejected first attempts: they were billed like any other call">SAR 0.0095: 80 cheap calls and 20 dear ones, divided by 95</div>
-      <div class="opt" data-why="Averages the two prices: ignores how many requests took each path">SAR 0.0150: the mean of the two tiers' prices</div>
+      <div class="opt" data-why="Divides by requests: five wrong answers are not outcomes">SAR 0.0100: total spend divided by 100 requests</div>
+      <div class="opt" data-why="Drops the rejected first attempts, which were billed">SAR 0.0095: 80 cheap calls and 20 dear ones, divided by 95</div>
+      <div class="opt" data-why="Ignores how many requests took each path">SAR 0.0150: the mean of the two tiers' prices</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> 100 calls at 0.005 plus 20 at 0.025 is SAR 1.00. Divided by the 95 right answers: SAR 0.0105.</div>
+    <div class="callout tip why"><b>Why.</b> SAR 0.50 plus 0.50, over 95 right answers.</div>
   </div>
   <aside class="notes"><p>Answer: A. Do the arithmetic on the board: 0.50 plus 0.50, over 95. Option C is the common one: it forgets that the 20 escalated requests paid for their first attempt too.</p></aside>
 </section>
@@ -292,9 +313,8 @@ cost_per_successful_outcome = spend / successes</code></pre>
       <tr><td>History and question</td><td class="num">13 and up</td></tr>
     </table>
     <ul class="bullets small">
-      <li>99% of the prompt is the same text for every customer.</li>
-      <li>The provider caches prefixes and the log shows <b>0</b> cached tokens for Anis.</li>
-      <li>The parts are in the order above.</li>
+      <li>99% of the prompt is the same for every customer.</li>
+      <li>The log shows <b>0</b> cached tokens for Anis.</li>
     </ul>
   </div>
   <aside class="notes"><p>Token counts are from the lab's plain tokenizer on one replayed request; the provider's tokenizer counts fewer (the log's median Anis request is about 7,300 input tokens, and Day 1 showed one of 6,831). The proportions, not the totals, are the point. Ask the room why nothing is cached before the next slide; someone will see the clock. Yesterday's finding returns: the input side is 90% of an Anis request.</p></aside>
@@ -304,12 +324,11 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">How a prefix cache works</div>
   <h2>A prompt is reused only as far as it is identical from its first token</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>From the start</h4><p class="small mb0">The cache compares prompts from token 1. The first difference ends the match.</p></div>
-    <div class="card c-cyan"><h4>A minimum, in steps</h4><p class="small mb0">One large provider caches from 1,024 tokens and reports cached tokens in multiples of 128.</p></div>
-    <div class="card c-purple"><h4>For minutes</h4><p class="small mb0">An unused entry expires after about 5 minutes with two large providers; a use refreshes it. Longer lifetimes exist, at a price.</p></div>
+    <div class="card c-teal"><h4>From the start</h4><p class="small mb0">Compared from token 1; the first difference ends the match.</p></div>
+    <div class="card c-cyan"><h4>A minimum, in steps</h4><p class="small mb0">One provider caches from 1,024 tokens, in steps of 128.</p></div>
+    <div class="card c-purple"><h4>For minutes</h4><p class="small mb0">An unused entry expires after about 5 minutes; a use refreshes it.</p></div>
   </div>
-  <div class="callout note small mt"><b>Prices differ too.</b> With one large provider a cached read costs a tenth of the input price and writing a 5-minute entry costs 1.25 times it.</div>
-  <aside class="notes"><p>These are the published rules that the lab's model, M.PrefixCache, takes as parameters: minimum 1,024 tokens, steps of 128, a lifetime of 300 seconds. Providers differ in whether caching is automatic or marked by breakpoints, in lifetimes and in write prices: read the page of yours, and treat every figure here as something to re-verify. How an inference engine keeps and shares this cache is AE-401. Sources: OpenAI documentation, prompt caching; Claude Platform documentation, prompt caching.</p></aside>
+  <aside class="notes"><p>These are the published rules that the lab's model, M.PrefixCache, takes as parameters: minimum 1,024 tokens, steps of 128, a lifetime of 300 seconds. Providers differ in whether caching is automatic or marked by breakpoints, in lifetimes and in write prices: read the page of yours, and treat every figure here as something to re-verify. With one large provider a cached read costs a tenth of the input price and writing a 5-minute entry costs 1.25 times it. How an inference engine keeps and shares this cache is AE-401. Sources: OpenAI documentation, prompt caching; Claude Platform documentation, prompt caching.</p></aside>
 </section>
 
 <section class="slide" id="three-breakers" data-label="Three breakers" data-lo="LO4">
@@ -335,7 +354,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>3 · New each request</b>the question, then the clock</div>
   </div>
-  <div class="callout tip small mt"><b>History is a prefix too.</b> Turn 2 extends turn 1, so a conversation reuses its own earlier turns, if nothing that changes sits in front of them.</div>
+  <div class="callout tip small mt"><b>History is a prefix too:</b> turn 2 extends turn 1.</div>
   <aside class="notes"><p>The same six parts, the same words, another order. Nothing is removed from the prompt. Ask what else in the room's own applications sits at the top and changes: a request id, a date, a user name, a random example order.</p></aside>
 </section>
 
@@ -348,8 +367,30 @@ cost_per_successful_outcome = spend / successes</code></pre>
     <div class="stat center"><div class="big">10.73</div><div class="lbl">SAR after</div></div>
     <div class="stat center"><div class="big">-47%</div><div class="lbl">median time to first token, 578 to 307 ms</div></div>
   </div>
-  <p class="small mt">2,219 replayed requests of two evening hours through the cache model. Every request hits once the cache is warm.</p>
+  <p class="small mt">2,219 replayed requests of two evening hours.</p>
   <aside class="notes"><p>The time to first token comes from a synthetic latency model in the price sheet: its direction is real (cached tokens are not read again), its size is assumed. The cost numbers follow from the price sheet's cached price. This is the largest single saving of the course and it changes no model and no answer.</p></aside>
+</section>
+
+<section class="slide" id="first-token-or-last" data-label="Streaming" data-lo="LO4">
+  <div class="kicker">Streaming and time to first token</div>
+  <h2>Streaming moves the first token, not the last one, and not the bill</h2>
+  <table class="t small">
+    <tr><th>Median, two busy hours</th><th class="num">First token</th><th class="num">Whole answer</th></tr>
+    <tr><td>Before the new layout</td><td class="num">578 ms</td><td class="num">1,714 ms</td></tr>
+    <tr class="hl"><td>After</td><td class="num">307 ms</td><td class="num">1,441 ms</td></tr>
+  </table>
+  <p class="small mt">Every output token is still generated and billed: about 7 ms each.</p>
+  <aside class="notes"><p>From step 4 of the Lab 2.3 solution run, with the synthetic latency model of the price sheet: the time to first token depends on the uncached input, and the whole answer adds the decode time of each output token. The cached layout cut the first token by 47% and the whole answer by only 16%: the decode time did not change. Streaming changes neither the tokens nor the price; it changes what the customer waits for.</p></aside>
+</section>
+
+<section class="slide" id="which-time-to-promise" data-label="Which time" data-lo="LO4">
+  <div class="kicker">Choosing the objective</div>
+  <h2>A chat promises the first token; a summary promises the whole answer</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Anis, streamed</h4><p class="small mb0">The objective is time to first token. A cached prefix shortens it; a shorter answer does not.</p></div>
+    <div class="card c-cyan"><h4>Khulasa, read whole</h4><p class="small mb0">The objective is total time. Fewer output tokens shorten it; streaming does not.</p></div>
+  </div>
+  <aside class="notes"><p>Write the objective as the time the user actually waits for. A chat that streams can take two seconds for the whole answer if the first words arrive in a third of a second; a call summary has no user waiting at all, which is why Day 3 moves it to a batch tier. Engine-level ways to shorten either time, such as batching on the server or speculative decoding, are AE-401.</p></aside>
 </section>
 
 <section class="slide" id="when-caching-loses" data-label="Quiet hours" data-lo="LO4">
@@ -361,7 +402,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
     <tr><td>5-minute entries, writes at 1.25 times input</td><td class="num">16%</td><td class="num">1.297</td></tr>
     <tr><td>One-hour entries, writes at 2 times input</td><td class="num">98%</td><td class="num">0.282</td></tr>
   </table>
-  <div class="callout warn small mt"><b>Do not multiply the peak by the month.</b> At night most entries expire between requests. With a write premium, a short-lived cache then costs more than no cache.</div>
+  <div class="callout warn small mt"><b>Do not multiply the peak by the month.</b> At night entries expire unread; with a write premium the cache costs more than none.</div>
   <aside class="notes"><p>From the stretch of Lab 2.3, using the published write terms of one provider as an example. The honest monthly estimate replays a whole day, quiet hours included. And quality is not yet measured: the model reads the same text in another order, so the 100 tasks of Lab 2.1 are rerun with the new layout before it ships. Sources: Claude Platform documentation, prompt caching; FinOps Foundation, GenAI FinOps: how token pricing really works.</p></aside>
 </section>
 
@@ -369,14 +410,14 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>The template looks right</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A prompt template puts 6,000 tokens of instructions and retrieved policy text first and the user's question last. Traffic is steady. The provider reports cached tokens on almost no request. What do you check first?</p>
+    <p class="lead">A template puts 6,000 tokens of instructions and retrieved policy text first and the question last. Traffic is steady; almost no request shows cached tokens. What do you check first?</p>
     <div class="opts">
-      <div class="opt" data-why="Blames the lifetime: with steady traffic entries are refreshed long before they expire">Whether the cache lifetime is too short</div>
-      <div class="opt" data-why="Blames the size: 6,000 tokens is well above a minimum of about a thousand">Whether the prompt is too short to be cached</div>
+      <div class="opt" data-why="With steady traffic entries are refreshed before they expire">Whether the cache lifetime is too short</div>
+      <div class="opt" data-why="6,000 tokens is well above the minimum">Whether the prompt is too short to be cached</div>
       <div class="opt" data-ok>Whether two real prompts are identical token for token in that first part</div>
-      <div class="opt" data-why="Changes the model before finding the cause: the cache follows the prompt, whatever the tier">Whether a larger tier caches better</div>
+      <div class="opt" data-why="The cache follows the prompt, whatever the tier">Whether a larger tier caches better</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A template shows the order of the parts, not their content. Text assembled in a varying order, or a value that changes near the top, breaks the prefix on every request.</div>
+    <div class="callout tip why"><b>Why.</b> A template shows the order of parts, not their content.</div>
   </div>
   <aside class="notes"><p>Answer: C. This is the third breaker of the lab: policy sections in a different order each time. The tool for it is a token-by-token comparison of two logged prompts.</p></aside>
 </section>
@@ -392,11 +433,11 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">The other kind of cache</div>
   <h2>A response cache skips the model: it serves an answer it gave before</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Prefix cache</h4><p class="small mb0">At the provider. The model still answers; it reads less. Cannot return a wrong answer.</p></div>
-    <div class="card c-cyan"><h4>Exact response cache</h4><p class="small mb0">In your application. The same question, word for word, gets the stored answer.</p></div>
-    <div class="card c-coral"><h4>Semantic response cache</h4><p class="small mb0">A question that is close enough to a stored one gets its answer. "Close enough" is a threshold on similarity.</p></div>
+    <div class="card c-teal"><h4>Prefix cache</h4><p class="small mb0">At the provider. The model still answers; it cannot return a wrong answer.</p></div>
+    <div class="card c-cyan"><h4>Exact response cache</h4><p class="small mb0">The same question, word for word, gets the stored answer.</p></div>
+    <div class="card c-coral"><h4>Semantic response cache</h4><p class="small mb0">A question close enough to a stored one, by a similarity threshold, gets its answer.</p></div>
   </div>
-  <div class="callout warn small mt"><b>A new kind of failure.</b> A response cache can serve an answer that was right for another question, another day or another customer.</div>
+  <div class="callout warn small mt"><b>A new failure.</b> An answer that was right for another question, day or customer.</div>
   <aside class="notes"><p>The saving is the whole request, so response caches are attractive for a care assistant with repeated questions. The lab's embedding is a small local one, hashed character 3-grams, so that no model or key is needed; it shares the weakness that matters with real embedding models: questions that differ in one decisive word land close together. Entries live in a store the team already runs: a key-value store such as Valkey for exact entries, a vector index such as pgvector for semantic ones.</p></aside>
 </section>
 
@@ -421,7 +462,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
     <div class="msg user"><span class="who">Asked</span><span class="ar">بعد الانتقال والهاتف الثابت في الطائف: لا توجد بيانات. ماذا أفعل؟</span></div>
     <div class="msg ai bad"><span class="who">Served from the cache</span>The answer stored for: <span class="ar">بعد الانتقال والهاتف الثابت في الطائف: رمز الخطأ 31. ماذا أفعل؟</span></div>
   </div>
-  <p class="small mt">Same device, same city, same wording; one says "no data", the other "error code 31". At threshold 0.80 they are close enough. Plans that differ by a number and "activate" against "deactivate" fail the same way.</p>
+  <p class="small mt">"No data" and "error code 31" are close enough at 0.80.</p>
   <aside class="notes"><p>The example is the first wrong hit the lab prints at 0.80: a fault report about a landline in Taif, once with no data and once with error code 31. Similarity measures shared wording, and the decisive word is a small part of the wording. Raising the threshold removes most of these, at the price of hits: that trade is the next table.</p></aside>
 </section>
 
@@ -430,11 +471,10 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <h2>No threshold stops one customer's answer reaching another</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>"What is my current balance?" from two customers is the <b>same question</b>: similarity 1, and an exact match too.</li>
-      <li>The answers differ because the <b>data</b> differs, not the words.</li>
-      <li>490 answers crossed at every threshold, and with the exact cache.</li>
+      <li>"What is my current balance?" from two customers is the <b>same question</b>: similarity 1.</li>
+      <li>The <b>data</b> differs: 490 answers crossed at every threshold.</li>
     </ul>
-    <div class="card c-coral"><h4>This is a disclosure</h4><p class="small mb0">A balance or a bill shown to the wrong person is personal data disclosed. It is an incident to report to the data protection officer, not a quality metric.</p></div>
+    <div class="card c-coral"><h4>This is a disclosure</h4><p class="small mb0">A balance shown to the wrong person is personal data disclosed: an incident for the data protection officer, not a quality metric.</p></div>
   </div>
   <aside class="notes"><p>The course's responsible-use statement says it plainly: a semantic cache must never serve one customer's answer to another. At Mawj, the data protection officer would treat each of the 490 as a disclosure of personal data under the organisation's obligations; the national references are the Personal Data Protection Law and its implementing regulation, cited in the course sources. Keep the legal reading to him: the engineering duty is that it cannot happen.</p></aside>
 </section>
@@ -448,8 +488,8 @@ cost_per_successful_outcome = spend / successes</code></pre>
 def test_no_answer_crosses_customers(served):
     assert served.crossed.sum() == 0</code></pre>
   <ul class="bullets small mt">
-    <li>An answer that read the customer's account lives in that customer's partition; everything else is shared.</li>
-    <li>The test needs no labels. It fails on the unscoped cache and passes on the scoped one, at every threshold.</li>
+    <li>An answer that read the account lives in that customer's partition.</li>
+    <li>The test needs no labels: it fails unscoped and passes scoped.</li>
   </ul>
   <aside class="notes"><p>The application knows, when it writes an answer, whether producing it called a tool that read the account: that flag, not a guess from the wording, decides the partition. Many teams go further and do not cache personal answers at all. Either way the test belongs in the pipeline: it is the passing cross-customer isolation test the outcome asks for.</p></aside>
 </section>
@@ -463,7 +503,7 @@ def test_no_answer_crosses_customers(served):
     <tr><td>0.90</td><td class="num">34.3%</td><td class="num">3.8%</td><td class="num">0</td></tr>
     <tr class="hl"><td>0.95</td><td class="num">25.6%</td><td class="num">0.3%</td><td class="num">0</td></tr>
   </table>
-  <p class="small mt">With at most 1% wrong answers allowed, 0.95 is the choice: a quarter of the questions served without the model, about SAR 233 of Anis's SAR 911 a month.</p>
+  <p class="small mt">At most 1% wrong allowed: 0.95, a quarter of questions served without the model.</p>
   <aside class="notes"><p>The limit of 1% is the owner's decision, like the floor. At 0.80 the cache answers more than half of the questions and gets one in five of all questions wrong: nobody would ship that after measuring it, and many ship it without. The saving is an estimate: hit rate times the month's bill, assuming hits cost as much as other requests.</p></aside>
 </section>
 
@@ -472,11 +512,11 @@ def test_no_answer_crosses_customers(served):
   <h2>A cached answer is right until the world changes</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>On day 15 the price of one plan changed. At 0.95 the cache served the <b>old price twice</b>, on days 23 and 25.</li>
-      <li>A 3-day lifetime on every entry removes both, and cuts the hit rate from 25.6% to <b>9.0%</b>.</li>
-      <li>Better: tie entries to the version of what they were built from, and drop them when it changes.</li>
+      <li>A plan's price changed on day 15; the cache served the <b>old price twice</b> after it.</li>
+      <li>A 3-day lifetime removes both and cuts hits from 25.6% to <b>9.0%</b>.</li>
+      <li>Better: tag each entry with the plan sheet's version; a new version drops those entries at once.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Three questions for any cache</h4><p class="small mb0">Whose data is in the entry? How long is it true? What tells the cache that it no longer is?</p></div>
+    <div class="card c-purple flat"><h4>Ask of any cache</h4><p class="small mb0">Whose data is in it? How long is it true? What tells it the truth changed?</p></div>
   </div>
   <aside class="notes"><p>From the stretch of Lab 2.4. Two stale answers in a month sounds small; each one is a customer told a price that Mawj no longer offers. A lifetime is the blunt tool and costs most of the saving here, because questions repeat over weeks. Invalidation by version of the plan sheet keeps the hit rate and needs the application to know what an answer depended on.</p></aside>
 </section>
@@ -485,14 +525,14 @@ def test_no_answer_crosses_customers(served):
   <div class="kicker">Checkpoint</div>
   <h2>The balance of another customer</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A semantic cache at threshold 0.90 served one customer the account balance of another. The team proposes to raise the threshold to 0.97. What do you answer?</p>
+    <p class="lead">A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?</p>
     <div class="opts">
-      <div class="opt" data-why="Treats isolation as similarity: two customers asking for their balance use identical words">Agreed: at 0.97 only near-identical questions match</div>
+      <div class="opt" data-why="Two customers asking for their balance use identical words">Agreed: at 0.97 only near-identical questions match</div>
       <div class="opt" data-ok>It will not help: partition entries by customer when the answer used account data, and test it</div>
-      <div class="opt" data-why="Changes the embedding, not the cause: any model places identical questions at similarity 1">Use a stronger embedding model so the two questions separate</div>
-      <div class="opt" data-why="Shortens the exposure without removing it: within the lifetime the answer still crosses">Give the entries a lifetime of one hour</div>
+      <div class="opt" data-why="Any model places identical questions at similarity 1">Use a stronger embedding model so the two questions separate</div>
+      <div class="opt" data-why="Within the lifetime the answer still crosses">Give the entries a lifetime of one hour</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The questions are the same; the data behind the answers differs. Only the scope of the entry can keep them apart, and a test must prove that it does.</div>
+    <div class="callout tip why"><b>Why.</b> The questions are the same; the data differs. Only the entry's scope keeps them apart, and a test proves it.</div>
   </div>
   <aside class="notes"><p>Answer: B. All three wrong options are things teams really try first. The lab shows 490 crossings at every threshold, exact match included.</p></aside>
 </section>
@@ -506,20 +546,20 @@ def test_no_answer_crosses_customers(served):
   <div class="kicker">Day 2 · three things to keep</div>
   <h2>Route and cache</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The floor first, per language</h4><p class="small mb0">Own tasks, counts beside percentages, and no choice on a one-task difference.</p></div>
-    <div class="card c-cyan"><h4>Cost per successful outcome</h4><p class="small mb0">Every attempt is paid. A router is a result with a date and a traffic mix.</p></div>
-    <div class="card c-coral"><h4>Measure a cache before trusting it</h4><p class="small mb0">Layout for the prefix cache; wrong answers, isolation and staleness for a response cache.</p></div>
+    <div class="card c-teal"><h4>The floor first, per language</h4><p class="small mb0">Own tasks, counts beside percentages; every prompt change retested.</p></div>
+    <div class="card c-cyan"><h4>Cost per successful outcome</h4><p class="small mb0">Every attempt is paid; a router is judged on the traffic it keeps.</p></div>
+    <div class="card c-coral"><h4>Measure a cache before trusting it</h4><p class="small mb0">Layout for a prefix cache; wrong answers, isolation and staleness for a response cache.</p></div>
   </div>
-  <aside class="notes"><p>Collect the day's measured savings on the board, each with its condition: Khulasa on the small tier (79% per task, at the floor exactly), the router for Anis (38% per success, on a half-Arabic mix), the prompt layout (82% in busy hours), the scoped cache (a quarter of questions at 0.3% wrong). Tomorrow's review chooses three.</p></aside>
+  <aside class="notes"><p>Collect the day's measured savings on the board, each with its condition: Khulasa on the small tier (79% per task, at the floor exactly), the de-duplicated prompt (21% per task, retested in both languages), the router for Anis (38% per success, on a half-Arabic mix), the prompt layout (82% in busy hours), the scoped cache (a quarter of questions at 0.3% wrong). The capstone review chooses three.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow</div>
-  <h1>Host or buy, and report</h1>
-  <p class="lead">Where each dataset may be processed comes before any price. Then utilisation, a batch tier, the cost of a resolved dispute, and two pages for engineering and finance.</p>
+  <h1>Host, place and buy</h1>
+  <p class="lead">Data placement before any price; then utilisation, a batch tier, the cost of a resolved dispute, and where twelve small models run.</p>
   <ul class="bullets small">
     <li>Read <code>labs/data/hosting/classification_register.csv</code>: six rows.</li>
-    <li>Think of one saving from today you would defend to a finance partner, and what you would say about its risk.</li>
+    <li>Pick one saving from today you would defend to a finance partner, with its risk.</li>
   </ul>
-  <aside class="notes"><p>Tomorrow's last lab drafts the review and chooses the capstone scenario. Nothing needs installing.</p></aside>
+  <aside class="notes"><p>Tomorrow's last lab places twelve small models; the review is drafted in the capstone's self-study notebook. Nothing needs installing.</p></aside>
 </section>

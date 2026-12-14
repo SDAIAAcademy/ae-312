@@ -8,14 +8,14 @@
   <div class="kicker">Review of Day 2</div>
   <h2>A hit rate of zero</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">An assistant sends 8,400 tokens per request, 8,000 of them identical for every customer. The provider reports no cached tokens. The prompt begins with the current time in seconds. What do you change first?</p>
+    <p class="lead">An assistant's prompt of 8,400 tokens has 8,000 identical for every customer, yet nothing is cached. It begins with the current time in seconds. What do you change first?</p>
     <div class="opts">
-      <div class="opt" data-ok>Move the time to the end of the prompt, so the identical part comes first</div>
+      <div class="opt" data-ok>Move the time to the end, so the identical part comes first</div>
       <div class="opt" data-why="Adds a second cache before the first one works: a prefix cache needs identical leading tokens">Add a semantic cache in front of the model</div>
       <div class="opt" data-why="Shortening helps cost a little and leaves the cause in place: the first tokens still differ">Shorten the instructions to 6,000 tokens</div>
       <div class="opt" data-why="A longer lifetime keeps entries that no request can match: nothing is shared from the first token">Ask the provider for a longer cache lifetime</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A prefix is reused only as far as it is identical from the first token. A clock in the first line makes every prompt unique.</div>
+    <div class="callout tip why"><b>Why.</b> A clock in the first line makes every prompt unique from token 1.</div>
   </div>
   <aside class="notes"><p>Answer: A. Lab 2.3 found three breakers: the clock, the profile before the instructions, and policy sections in a varying order. After the reorder 98% of input tokens were read from the cache and the two hours cost 82% less.</p></aside>
 </section>
@@ -28,13 +28,13 @@
   <h2>Where a dataset may be processed comes before any price</h2>
   <table class="t small">
     <tr><th>Dataset</th><th>Application</th><th>Classification</th><th>Placement rule</th><th>Transfer assessment</th></tr>
-    <tr><td>Plan sheet and policy sections</td><td>Anis</td><td>Public</td><td>any region</td><td>not needed</td></tr>
-    <tr><td>Profile line and chat history</td><td>Anis</td><td>Restricted</td><td>in-Kingdom, or outside with an approved assessment</td><td>approved</td></tr>
-    <tr class="hl"><td>Call transcripts</td><td>Khulasa</td><td>Restricted</td><td>in-Kingdom, or outside with an approved assessment</td><td>not approved</td></tr>
-    <tr class="hl"><td>Itemised bills and payment records</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom, or outside with an approved assessment</td><td>not approved</td></tr>
-    <tr><td>Dispute decisions and refunds</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom only</td><td>not applicable</td></tr>
+    <tr><td>Plan sheet, policy text</td><td>Anis</td><td>Public</td><td>any region</td><td>-</td></tr>
+    <tr><td>Profile, chat history</td><td>Anis</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>approved</td></tr>
+    <tr class="hl"><td>Call transcripts</td><td>Khulasa</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
+    <tr class="hl"><td>Bills and payments</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
+    <tr><td>Dispute decisions</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom only</td><td>-</td></tr>
   </table>
-  <p class="small mt">Mawj's classification register, kept by the data protection officer. Synthetic, like every file of the case.</p>
+  <p class="small mt">The data protection officer's register; synthetic, like the whole case.</p>
   <aside class="notes"><p>The register is data/hosting/classification_register.csv, six rows; the sixth is the gateway log itself. The four levels (Top Secret, Secret, Restricted, Public) are those of the national data classification policy; the rule that personal data leaves the Kingdom only under conditions comes from the Personal Data Protection Law and its transfer regulation. The course names the instruments and shows where the register decides; it does not teach the law. Privacy and data rules in depth belong to the Academy's governance courses (LDS-AIG-306, for example). Sources: National Data Governance Policies (NDMO); Personal Data Protection Law, sdaia.gov.sa.</p></aside>
 </section>
 
@@ -42,11 +42,11 @@
   <div class="kicker">Reading the register against the log</div>
   <h2>October's placement of two applications is not allowed</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Anis</h4><p class="small mb0">Global region or in-Kingdom: its transfer assessment was approved in September.</p></div>
-    <div class="card c-coral"><h4>Khulasa</h4><p class="small mb0">In-Kingdom only. In October every transcript went to the global region.</p></div>
-    <div class="card c-coral"><h4>Fasil</h4><p class="small mb0">In-Kingdom only. In October every bill went to the global region.</p></div>
+    <div class="card c-teal"><h4>Anis</h4><p class="small mb0">Either region: its transfer assessment is approved.</p></div>
+    <div class="card c-coral"><h4>Khulasa</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
+    <div class="card c-coral"><h4>Fasil</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
   </div>
-  <div class="callout warn small mt"><b>A cost review can raise a cost.</b> The in-Kingdom region is priced 30% above the global one on Mawj's sheet. Moving Fasil adds about SAR 755 a month, and it is not an option to decline.</div>
+  <div class="callout warn small mt"><b>A cost review can raise a cost.</b> The in-Kingdom region costs 30% more: moving Fasil adds about SAR 755 a month, and is not optional.</div>
   <aside class="notes"><p>The premium of 1.30 is a number of the synthetic price sheet (data/prices.json); real regional premiums differ by provider, and some models are not offered in every region at all: check the provider's page. Ask the room who in their entity would have noticed this. Usually nobody: the gateway routes by model name, and the register lives in another department. The cost engineer who reads both is often the first to see it.</p></aside>
 </section>
 
@@ -56,45 +56,45 @@
   <div class="cols cols-3 gap-s">
     <div class="stat center"><div class="big">14.00</div><div class="lbl">SAR an hour, on demand</div></div>
     <div class="stat center"><div class="big">8.33</div><div class="lbl">SAR an hour, reserved for the month (SAR 6,200)</div></div>
-    <div class="stat center"><div class="big">3.36</div><div class="lbl">SAR an hour of operations (SAR 2,500 a month of an engineer's time)</div></div>
+    <div class="stat center"><div class="big">3.36</div><div class="lbl">SAR an hour of operations (SAR 2,500 a month)</div></div>
   </div>
-  <p class="small mt">An API bills tokens: no traffic, no bill. A node bills time: the cost per request is the hourly cost divided by the requests served in that hour.</p>
+  <p class="small mt">An API bills tokens; a node bills time, divided over the requests it serves.</p>
   <aside class="notes"><p>All three figures are from data/hosting/price_sheets.json, synthetic. The operations line is the one teams leave out: someone upgrades the serving engine, watches the node at night and re-evaluates the model when a new one is released. Serving engines, quantisation and capacity in depth are AE-401; here the node is a price per hour and a benchmark. The next two slides ask which of the first two prices to pay.</p></aside>
 </section>
 
 <section class="slide" id="commit-or-on-demand" data-label="Commit?" data-lo="LO5">
   <div class="kicker">Committed capacity</div>
-  <h2>A commitment is paid every month of its term; on-demand hours only when leased</h2>
-  <p class="small">A parallel team, not Mawj. A node costs SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commitment.</p>
+  <h2>A commitment is paid every month; on-demand hours only when leased</h2>
+  <p class="small">Another team: SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commitment.</p>
   <table class="t small">
     <tr><th>Workload</th><th>Leased hours, last six months</th><th class="num">Lowest</th><th class="num">Average</th></tr>
     <tr><td>A · support assistant, 16 hours a day</td><td>492, 470, 505, 488, 476, 498</td><td class="num">470</td><td class="num">488</td></tr>
     <tr><td>B · evaluation runs</td><td>610, 150, 520, 90, 380, 330</td><td class="num">90</td><td class="num">347</td></tr>
     <tr><td>C · a model being retired</td><td>560, 510, 455, 430, 390, 350</td><td class="num">350</td><td class="num">449</td></tr>
   </table>
-  <p class="small mt">Which workload should take the commitment for the next twelve months?</p>
+  <p class="small mt">Which one should commit for twelve months?</p>
   <aside class="notes"><p>Let the room decide before the next slide. Most pick C as well as A, because its average is the second highest. The figures are synthetic and come from labs/_tools/commitment_examples.py. Hours here are leased hours, the time the node is paid for; utilisation in this session is something else, the share of the node's capacity that serves requests. A commitment changes the price of an hour, never the number of requests an hour can serve.</p></aside>
 </section>
 
 <section class="slide" id="commitment-break-even" data-label="Break-even hours" data-lo="LO5">
   <div class="kicker">The break-even calculation</div>
-  <h2>Commit when every month of the term stays above the break-even hours</h2>
+  <h2>Commit when every month of the term stays above break-even</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="commitment against on demand"><code class="language-python">break_even_hours = commitment_per_month / on_demand_per_hour
 # 8,400 / 20 = 420 hours, 56.5% of the month</code></pre>
     <ul class="bullets small">
       <li><b>A:</b> lowest month 470. Commit: six months cost SAR 50,400, not 58,580.</li>
-      <li><b>B:</b> average 347. On demand: two busy months do not pay for four quiet ones.</li>
+      <li><b>B:</b> four months under 420. On demand.</li>
       <li><b>C:</b> falling to 350. On demand: SAR 8,400 a month for SAR 7,000 of hours.</li>
     </ul>
   </div>
-  <div class="callout tip small mt"><b>Stable means above break-even for the whole term.</b> Commit the hours you are sure of; buy the peaks on demand.</div>
+  <div class="callout tip small mt"><b>Commit the hours you are sure of</b> for the whole term; buy the peaks on demand.</div>
   <aside class="notes"><p>A 744-hour month: the commitment's discount is 43.5%, so it needs 56.5% of the hours. C looked right on its six-month average and is wrong for the next twelve. The calculation is the same for any committed price: reserved accelerator hours, provisioned throughput or a committed monthly spend with an API provider. Read the provider's terms for the term, what happens to unused hours and whether the commitment can be resized; they differ, and this course does not quote any. With several nodes, commit the number that runs all term and lease the rest by the hour. The stretch of Lab 3.1 asks the same question of Mawj's own node.</p></aside>
 </section>
 
 <section class="slide" id="capacity-at-the-objective" data-label="Capacity" data-lo="LO5">
   <div class="kicker">The throughput benchmark</div>
-  <h2>Capacity is what the node serves while it still meets the latency objective</h2>
+  <h2>Capacity is what the node serves within the latency objective</h2>
   <table class="t small">
     <tr><th class="num">Concurrent requests</th><th class="num">Requests a minute</th><th class="num">95th percentile latency</th></tr>
     <tr><td class="num">1</td><td class="num">5.5</td><td class="num">11.0 s</td></tr>
@@ -103,7 +103,7 @@
     <tr><td class="num">32</td><td class="num">84.0</td><td class="num">26.0 s</td></tr>
     <tr><td class="num">64</td><td class="num">96.0</td><td class="num">48.0 s</td></tr>
   </table>
-  <p class="small mt">Objective: 95% of summaries within 20 seconds. Capacity at the objective: <b>3,600 an hour</b>. A nightly job with no objective can take 5,760.</p>
+  <p class="small mt">Objective: 95% within 20 seconds, so <b>3,600 an hour</b>. A nightly job with no objective can take 5,760.</p>
   <aside class="notes"><p>The pilot ran one request at a time: 5.5 a minute at best, and it was busy 18% of its leased time. Busy time is not utilisation. Utilisation here is requests served over capacity at the objective, and the pilot's was under 1%. Batching requests on the accelerator is what moves the node from 5.5 to 60 a minute; that is free capacity the pilot never used.</p></aside>
 </section>
 
@@ -123,7 +123,7 @@ cost_per_request = hourly_cost / served
       <tr><td class="num">90%</td><td class="num">0.0036</td></tr>
     </table>
   </div>
-  <p class="small mt">Reserved node with operations, SAR 11.69 an hour. The API price of the same summary: SAR 0.0434 on the medium tier and 0.0087 on the small tier, both in-Kingdom.</p>
+  <p class="small mt">Reserved node with operations: SAR 11.69 an hour. The same summary by API, in-Kingdom: 0.0434 medium, 0.0087 small.</p>
   <aside class="notes"><p>From the Lab 3.1 solution run. The curve is a hyperbola: every doubling of utilisation halves the cost. Ask where the medium tier's price crosses the table (between 5% and 18%) and where the small tier's does (between 18% and 50%, at about 37%). That crossing is the next slide.</p></aside>
 </section>
 
@@ -137,7 +137,7 @@ cost_per_request = hourly_cost / served
     <tr><td>Small tier, global</td><td class="num">48.6%</td><td class="num">1,302,000</td><td class="num">51.9</td></tr>
     <tr class="hl"><td>Small tier, in-Kingdom</td><td class="num">37.4%</td><td class="num">1,002,000</td><td class="num">39.9</td></tr>
   </table>
-  <div class="callout tip small mt"><b>Compare with the right alternative.</b> Yesterday the small tier passed Khulasa's floor. The node has to beat that price, and it needs forty times today's volume to do it.</div>
+  <div class="callout tip small mt"><b>Compare with the right alternative.</b> The small tier passed Khulasa's floor: the node must beat it, at forty times today's volume.</div>
   <aside class="notes"><p>Khulasa wrote 25,098 summaries in October: under 1% of one node running all month. The frequent mistake is to compare the node with the price the team pays today, the medium tier, and stop there. Right-size first, then ask whether to host. Published discussions of cost per token for self-hosted inference make the same point about utilisation; the FinOps Foundation's guidance on AI lists unused capacity as the first thing to look for.</p></aside>
 </section>
 
@@ -151,18 +151,18 @@ cost_per_request = hourly_cost / served
     <tr class="hl"><td>API, small tier, in-Kingdom</td><td class="num">218</td><td class="num">92%</td><td>yes</td></tr>
     <tr><td>Self-hosted, reserved node with operations</td><td class="num">8,700</td><td class="num">94%</td><td>yes</td></tr>
   </table>
-  <p class="small mt">Floor: 92% in each language. The recommendation: the small tier in the in-Kingdom region, SAR 218 a month, with no margin in Arabic.</p>
+  <p class="small mt">Recommended: the small tier, in-Kingdom, SAR 218 a month, exactly at the floor in Arabic.</p>
   <aside class="notes"><p>Three filters in a fixed order: the register removes the first row, the floor would remove any option below 92%, and price decides among what is left. The stretch leases the node one hour a night, which is enough for 810 summaries a day: SAR 434 a month for the node alone, SAR 2,934 with operations. Still above the API. Say when the answer would change: a classification that forbids any outside processor, or forty times the volume.</p></aside>
 </section>
 
 <section class="slide" id="when-to-host-anyway" data-label="Host anyway" data-lo="LO5">
   <div class="kicker">Beyond the break-even</div>
-  <h2>Three reasons to host that the chart does not show, and three costs</h2>
+  <h2>Three reasons to host that the chart misses, and three costs</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Reasons</h4><p class="small mb0">A dataset no outside processor may see. A latency or availability need the provider does not meet. Steady volume near the node's capacity, day and night.</p></div>
-    <div class="card c-coral"><h4>Costs</h4><p class="small mb0">The open-weight model has to pass the same floor, in both languages. Someone operates it. Every new model release reopens the comparison.</p></div>
+    <div class="card c-teal"><h4>Reasons</h4><p class="small mb0">Data no outside processor may see; a latency or availability need; steady volume near capacity.</p></div>
+    <div class="card c-coral"><h4>Costs</h4><p class="small mb0">The open model must pass the floor in both languages; someone runs it; releases reopen the comparison.</p></div>
   </div>
-  <div class="callout note small mt"><b>Write the conditions down.</b> "API today; revisit at 200,000 summaries a month or if the classification changes" is a recommendation. "Self-hosting is too expensive" is not.</div>
+  <div class="callout note small mt"><b>Write the conditions down.</b> "API today; revisit at 200,000 summaries a month" is a recommendation.</div>
   <aside class="notes"><p>Keep this slide short. A recommendation with its conditions survives the next price change; a verdict does not. The local model held 94% in its weaker language on Khulasa's tasks, so quality does not rule it out here. Building and operating the serving side is AE-401.</p></aside>
 </section>
 
@@ -170,14 +170,14 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Checkpoint</div>
   <h2>A node at 15%</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A team's leased node runs at 15% utilisation. Its break-even against the API tier the team uses today is 10%. A cheaper tier passed the quality floor last week; against it the break-even is 45%. What do you recommend?</p>
+    <p class="lead">A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?</p>
     <div class="opts">
       <div class="opt" data-why="Compares with the price paid today, not with the cheapest option that holds the floor">Keep the node: it is above its break-even</div>
       <div class="opt" data-why="Utilisation is requests served over capacity: a second node halves it and doubles the bill">Lease a second node to bring the cost per request down</div>
       <div class="opt" data-ok>Move the work to the cheaper tier, and revisit the node if volume triples</div>
       <div class="opt" data-why="Changes the lease terms without the question: reserved or on demand, 15% is far below 45%">Reserve the node for a year to lower its hourly price</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The node must beat the best allowed alternative that holds the floor. Against that one it needs three times its present traffic.</div>
+    <div class="callout tip why"><b>Why.</b> The node must beat the best alternative that holds the floor: three times today's traffic.</div>
   </div>
   <aside class="notes"><p>Answer: C. Option A is the comparison most teams make. If someone asks about data rules: the question assumes both placements are allowed; in the lab the register is read first.</p></aside>
 </section>
@@ -194,25 +194,24 @@ cost_per_request = hourly_cost / served
   <h2>Work that can wait costs half</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>You submit a file of requests; the provider answers them when it has spare capacity.</li>
-      <li>The published terms of the large providers: <b>half the price</b>, results <b>within 24 hours</b>.</li>
-      <li>No streaming and no conversation: each request stands alone and is matched to its answer by an identifier you set.</li>
+      <li>You submit a file of requests; the provider answers when it has capacity.</li>
+      <li>Large providers' published terms: <b>half the price</b>, results <b>within 24 hours</b>.</li>
+      <li>No streaming: each request stands alone, matched to its answer by an identifier.</li>
     </ul>
-    <div class="card c-teal"><h4>At Mawj</h4><p class="small mb0">Khulasa summarises a call after it has ended. Nobody is waiting on the line. It has run on the interactive tier since its first day.</p></div>
+    <div class="card c-teal"><h4>At Mawj</h4><p class="small mb0">Khulasa summarises ended calls; nobody waits. It has always run on the interactive tier.</p></div>
   </div>
   <aside class="notes"><p>The lab models the batch tier from data/hosting/batch_tier.json: a discount of 50% and a recorded distribution of completion times. Real terms differ by provider (size limits per batch, expiry of results, which models are offered): read the page of yours. Ask the room for a workload of theirs that nobody waits for: nightly classification, document extraction, evaluation runs. Evaluation runs are the easiest win of all. Source: Claude Platform documentation, batch processing.</p></aside>
 </section>
 
 <section class="slide" id="the-month-on-batch" data-label="The month" data-lo="LO5">
   <div class="kicker">Lab 3.2 · steps 1 and 2</div>
-  <h2>The same month on the batch tier: half, and the failed attempts disappear</h2>
+  <h2>The same month on the batch tier: half, and no failed attempts</h2>
   <div class="cols cols-3 gap-s">
-    <div class="stat center"><div class="big">1,132</div><div class="lbl">SAR, 26,000 calls on the interactive tier, in-Kingdom</div></div>
+    <div class="stat center"><div class="big">1,132</div><div class="lbl">SAR, 26,000 calls, interactive tier, in-Kingdom</div></div>
     <div class="stat center"><div class="big">561</div><div class="lbl">SAR, the same calls on the batch tier</div></div>
     <div class="stat center"><div class="big">546</div><div class="lbl">failed interactive attempts that were billed: SAR 10</div></div>
   </div>
-  <p class="small mt">A batch has no client waiting, so no client times out and pays for an answer it never read.</p>
-  <aside class="notes"><p>From the Lab 3.2 solution run, on the medium tier in the in-Kingdom region so that the comparison isolates the batch tier. The saving is 50.4%: the discount, plus the timeouts of Day 1 that no longer happen. A batch request can still fail; the provider reports it in the results and does not bill an answer it did not write.</p></aside>
+  <aside class="notes"><p>A batch has no client waiting, so no client times out and pays for an answer it never read. From the Lab 3.2 solution run, on the medium tier in the in-Kingdom region so that the comparison isolates the batch tier. The saving is 50.4%: the discount, plus the timeouts of Day 1 that no longer happen. A batch request can still fail; the provider reports it in the results and does not bill an answer it did not write.</p></aside>
 </section>
 
 <section class="slide" id="within-24-hours" data-label="Completion" data-lo="LO5">
@@ -223,20 +222,20 @@ cost_per_request = hourly_cost / served
     <div class="stat center"><div class="big">2 h 43</div><div class="lbl">95th percentile</div></div>
     <div class="stat center"><div class="big">6 h 49</div><div class="lbl">the longest of the month</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A team tests one batch, sees it finish in half an hour and promises that to the business. One batch in twenty takes more than five times as long.</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> One test batch finishes in half an hour and becomes the promise; one in twenty takes five times as long.</div>
   <aside class="notes"><p>The completion times are synthetic and shaped like what teams report: most batches finish well inside the hour, with a long tail. Record your own for a few weeks before promising anything, and plan with the 95th percentile, not the median. Turnaround as the business sees it has a second part, on the next slide.</p></aside>
 </section>
 
 <section class="slide" id="turnaround" data-label="Turnaround" data-lo="LO5">
   <div class="kicker">Lab 3.2 · step 3</div>
-  <h2>Turnaround is the wait for the next submission plus the completion time</h2>
+  <h2>Turnaround is the wait to submit plus the completion time</h2>
   <table class="t small">
     <tr><th>Submission schedule</th><th class="num">Median</th><th class="num">95th percentile</th><th class="num">Within 12 hours</th></tr>
     <tr><td>Every hour</td><td class="num">1.2 h</td><td class="num">3.0 h</td><td class="num">100%</td></tr>
     <tr class="hl"><td>Every 4 hours</td><td class="num">2.6 h</td><td class="num">4.6 h</td><td class="num">100%</td></tr>
     <tr><td>Once a day</td><td class="num">11.1 h</td><td class="num">15.9 h</td><td class="num">58%</td></tr>
   </table>
-  <p class="small mt">The contact-centre analytics lead's need: a summary in the customer's record within 12 hours of the call. The price is the same under all three schedules.</p>
+  <p class="small mt">The need: a summary in the customer's record within 12 hours. The price is the same for all three.</p>
   <aside class="notes"><p>The schedule costs nothing and decides everything about turnaround. Once a day is what teams configure first, because "nightly job" is a habit. Ask what the need really is before choosing: here it is 12 hours, set by the owner of the application, like a quality floor. Every 4 hours meets it with six submissions a day and room to spare.</p></aside>
 </section>
 
@@ -244,13 +243,13 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Lab 3.2 · step 4</div>
   <h2>Split the workload: 8% of the calls cannot wait</h2>
   <div class="flow">
-    <div class="step c-coral"><b>Urgent · 7.8%</b>complaints flagged for a call back: interactive tier, answer in seconds</div>
+    <div class="step c-coral"><b>Urgent · 7.8%</b>complaints flagged for a call back: interactive tier</div>
     <div class="arrow">+</div>
     <div class="step c-teal"><b>The rest · 92.2%</b>batch tier, submitted every 4 hours</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>SAR 605 a month</b>47% less than interactive, every summary on time</div>
   </div>
-  <div class="callout tip small mt"><b>The headline discount is a ceiling.</b> What you save is the discount times the share of work that can wait.</div>
+  <div class="callout tip small mt"><b>The headline discount is a ceiling:</b> the saving is the discount times the share that can wait.</div>
   <aside class="notes"><p>From the Lab 3.2 solution run: SAR 604.57 against 1,131.82. The split needs a rule the application can apply before the call is summarised; at Mawj the contact centre already flags calls for a call back. If the flag did not exist, the split would cost engineering time, and the review should say so.</p></aside>
 </section>
 
@@ -259,11 +258,11 @@ cost_per_request = hourly_cost / served
   <h2>Discounts stack only on the tokens they both touch</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Batch halves every token. A cached prefix discounts the <b>stable part of the input</b> only.</li>
-      <li>Khulasa's stable part is its instructions: about 1,000 tokens, <b>10% of an average prompt</b>. The transcript is the rest and never repeats.</li>
-      <li>Batch plus cache: <b>7.8% more</b> off the batch price. Worth an afternoon, and it does not change the decision.</li>
+      <li>Batch halves every token; a cached prefix only the <b>stable input</b>.</li>
+      <li>Khulasa's stable part, its instructions, is <b>10% of a prompt</b>; the transcript never repeats.</li>
+      <li>Batch plus cache: <b>7.8% more</b> off the batch price.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Compare with Anis</h4><p class="small mb0">Nearly all of Anis's prompt is stable, and the layout change saved 82%. The same technique, a different prompt, a different answer.</p></div>
+    <div class="card c-purple flat"><h4>Compare with Anis</h4><p class="small mb0">Nearly all of Anis's prompt is stable: the layout saved 82%.</p></div>
   </div>
   <aside class="notes"><p>Whether cache and batch discounts combine, and how reliably a batch hits the cache, is the provider's rule: one large provider documents that they can stack and that cache hits in a batch are best effort. The habit to teach: before adding a second technique, ask which tokens it acts on and whether the first one already took them. Source: Claude Platform documentation, batch processing.</p></aside>
 </section>
@@ -272,9 +271,9 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Before it ships</div>
   <h2>A batch job needs the same controls as an interactive one</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Attribution</h4><p class="small mb0">The batch carries the tags of its application, or its spend lands in "unallocated" on the showback.</p></div>
-    <div class="card c-cyan"><h4>Budget</h4><p class="small mb0">One submitted file can hold a day's spend. The budget is checked before submission, not per request.</p></div>
-    <div class="card c-coral"><h4>Partial results</h4><p class="small mb0">Some requests of a batch fail or expire. The job resubmits those, and counts them.</p></div>
+    <div class="card c-teal"><h4>Attribution</h4><p class="small mb0">Tag the batch with its application, or it lands in "unallocated".</p></div>
+    <div class="card c-cyan"><h4>Budget</h4><p class="small mb0">One file can hold a day's spend: check the budget before submission.</p></div>
+    <div class="card c-coral"><h4>Partial results</h4><p class="small mb0">Some requests fail or expire: resubmit them, and count them.</p></div>
   </div>
   <aside class="notes"><p>This connects back to Day 1: the gateway's budgets and the showback table only see what passes through them with tags. Some gateways proxy batch endpoints and track their spend, some do not: check yours before moving a workload. A batch submitted with a provider key that bypasses the gateway is the direct key of Lab 1.1 again.</p></aside>
 </section>
@@ -283,14 +282,14 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Checkpoint</div>
   <h2>A report by the morning</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A job classifies 40,000 tickets a day. Its report is read the next morning, and 5% of the tickets are outage reports that an engineer must see within minutes. The batch tier costs half. What do you propose?</p>
+    <p class="lead">A job classifies 40,000 tickets a day for a report read next morning; 5% are outage reports an engineer must see within minutes. The batch tier costs half. What do you propose?</p>
     <div class="opts">
       <div class="opt" data-why="Applies the discount to work that cannot wait: an outage report would arrive hours late">Move every ticket to the batch tier, submitted once a day</div>
       <div class="opt" data-why="Gives up the saving on the 95% that can wait because 5% cannot">Keep every ticket on the interactive tier</div>
       <div class="opt" data-why="A faster schedule shortens the wait for submission; completion still takes minutes to hours">Move every ticket to the batch tier, submitted every five minutes</div>
-      <div class="opt" data-ok>Outage reports interactive, the rest in batches timed so the report is ready by the morning</div>
+      <div class="opt" data-ok>Outage reports interactive; the rest in batches finished by the morning</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Split by who is waiting. The saving is the discount times the share that can wait: here about 47% of the bill.</div>
+    <div class="callout tip why"><b>Why.</b> Split by who is waiting: the saving is about 47% of the bill.</div>
   </div>
   <aside class="notes"><p>Answer: D. Option C is tempting to engineers: it treats the batch tier as a slow interactive tier. The provider's completion time is outside your control however often you submit.</p></aside>
 </section>
@@ -304,19 +303,19 @@ cost_per_request = hourly_cost / served
 
 <section class="slide" id="three-denominators" data-label="Three units" data-lo="LO3 LO6">
   <div class="kicker">The unit that decides</div>
-  <h2>The same money over three denominators gives three different stories</h2>
+  <h2>The same money over three denominators tells three stories</h2>
   <div class="cols cols-3 gap-s">
     <div class="stat center"><div class="big">0.11</div><div class="lbl">SAR per request of the dispute agent</div></div>
     <div class="stat center"><div class="big">0.79</div><div class="lbl">SAR per session</div></div>
     <div class="stat center"><div class="big">1.05</div><div class="lbl">SAR per dispute resolved correctly</div></div>
   </div>
-  <p class="small mt">The billing operations lead, who owns Fasil, does not buy requests. He needs disputes resolved, correctly. The unit of the review is the outcome the business wanted.</p>
+  <p class="small mt">Fasil's owner, the billing operations lead, buys correct resolutions, not requests. The unit is the outcome the business wanted.</p>
   <aside class="notes"><p>From the Lab 3.3 solution run, on October's sessions that have a reviewed outcome. Day 1 moved the unit from request to session; today it moves from session to outcome. Each step divides the same money by fewer things. The FinOps Foundation calls this unit economics: cost per unit of business value, chosen with the people who own the value.</p></aside>
 </section>
 
 <section class="slide" id="what-did-not-join" data-label="The join" data-lo="LO6">
   <div class="kicker">Lab 3.3 · step 1</div>
-  <h2>Cost and outcomes live in two systems, and the join never matches completely</h2>
+  <h2>Cost and outcomes live in two systems that never join completely</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Rows</th><th class="num">Count</th></tr>
@@ -327,9 +326,9 @@ cost_per_request = hourly_cost / served
       <tr><td>Outcomes without a session</td><td class="num">60</td></tr>
     </table>
     <ul class="bullets small">
-      <li>The 124 unreviewed sessions cost <b>SAR 85.82</b>. They were paid for.</li>
-      <li>Cost in and outcome out makes the unit cost look worse; both out makes it look better.</li>
-      <li>Choose one, say which, and report the other number beside it.</li>
+      <li>The 124 unreviewed sessions were paid: <b>SAR 85.82</b>.</li>
+      <li>Cost in, outcome out looks worse; both out looks better.</li>
+      <li>Choose one, say which, show the other.</li>
     </ul>
   </div>
   <aside class="notes"><p>The 60 outcomes without a session are disputes handled on staging or entered by hand: real in the billing tool, absent from the production log. Every join between a cost system and a business system has both kinds of leftovers. A review that does not report them invites the question in the defence, and the assessor will ask it.</p></aside>
@@ -343,26 +342,26 @@ cost_per_request = hourly_cost / served
     <tr><td>A · large tier, high reasoning</td><td class="num">733</td><td class="num">0.917</td><td class="num">81.4%</td><td class="num">1.125</td></tr>
     <tr><td>B · medium tier, high reasoning</td><td class="num">748</td><td class="num">0.241</td><td class="num">65.0%</td><td class="num">0.371</td></tr>
   </table>
-  <p class="small mt">Same period for both: from the day B started, without the incident day. B has taken half of the sessions since then.</p>
+  <p class="small mt">Same period: from B's first day, incident day excluded.</p>
   <aside class="notes"><p>Compare like with like: B did not exist in the first half of the month, and the incident day's loops belong to neither configuration. Stop here and ask the room to vote: ship B to every dispute? On this table most rooms say yes. A third of the cost per resolved dispute, and it already counts the disputes B fails to resolve. Two more slides.</p></aside>
 </section>
 
 <section class="slide" id="the-floor-in-production" data-label="The floor" data-lo="LO3">
   <div class="kicker">The quality floor, in production</div>
-  <h2>B resolves fewer disputes, escalates twice as many and gets more of them wrong</h2>
+  <h2>B resolves fewer disputes, escalates twice as many and gets more wrong</h2>
   <div class="bars">
     <div class="row"><span>A · escalated to a person</span><div class="bar c-teal" style="--w:11.3%"></div><span class="val">11.3%</span></div>
     <div class="row"><span>B · escalated to a person</span><div class="bar c-coral" style="--w:24.9%"></div><span class="val">24.9%</span></div>
     <div class="row"><span>A · wrong, of those it resolved</span><div class="bar c-teal" style="--w:5.1%"></div><span class="val">5.1%</span></div>
     <div class="row"><span>B · wrong, of those it resolved</span><div class="bar c-coral" style="--w:10.5%"></div><span class="val">10.5%</span></div>
   </div>
-  <p class="small mt">The billing operations lead's floor for production: at most 6% of the disputes the agent resolves may be resolved wrongly. A holds it. B does not.</p>
+  <p class="small mt">The owner's floor: at most 6% of resolved disputes wrong. A holds it; B does not.</p>
   <aside class="notes"><p>A wrong resolution is a refund granted that was not due, or refused when it was. On Day 2 configuration B passed the offline floor by one task, 91% against 90%, and the slide said "not settled". This is what settling it looks like. An evaluation set is a sample taken on one day; outcomes are what happened to customers.</p></aside>
 </section>
 
 <section class="slide" id="the-people-in-the-cost" data-label="People" data-lo="LO3 LO6">
   <div class="kicker">Lab 3.3 · step 4</div>
-  <h2>With the people who handle its failures, the cheaper configuration costs twice as much</h2>
+  <h2>With the people who handle failures, the cheaper configuration costs twice as much</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Per resolved dispute</th><th class="num">A</th><th class="num">B</th></tr>
@@ -370,22 +369,22 @@ cost_per_request = hourly_cost / served
       <tr class="hl"><td>With escalations and rework, SAR</td><td class="num">6.99</td><td class="num">14.86</td></tr>
       <tr><td>The model's share of the total</td><td class="num">16%</td><td class="num">2%</td></tr>
     </table>
-    <div class="card c-coral flat"><h4>What a failure costs</h4><p class="small mb0">An escalated dispute is handled by a person: SAR 21. A wrong resolution comes back and is reworked: SAR 55. Figures from billing operations.</p></div>
+    <div class="card c-coral flat"><h4>What a failure costs</h4><p class="small mb0">An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.</p></div>
   </div>
-  <div class="callout warn small mt"><b>A review that stops at the invoice would have recommended B.</b> The saving moves to another team's budget, doubled.</div>
+  <div class="callout warn small mt"><b>A review that stops at the invoice recommends B</b>, and doubles another team's cost.</div>
   <aside class="notes"><p>The human costs are in data/outcomes/human_cost.json, synthetic; in an entity they come from the operations team and are always rough. They do not need to be precise: here B loses at any plausible figure. The stretch resamples sessions: B minus A is SAR 7.91 per resolved dispute, and the middle 95% runs from 5.11 to 10.70, far from zero. The model's bill is the smaller part of what a resolved dispute costs.</p></aside>
 </section>
 
 <section class="slide" id="choosing-the-outcome" data-label="Which outcome" data-lo="LO6">
   <div class="kicker">For your own applications</div>
-  <h2>Choose the outcome with the owner of the application, before you measure</h2>
+  <h2>Choose the outcome with the application's owner, before measuring</h2>
   <table class="t small">
     <tr><th>Application</th><th>A request is</th><th>The outcome is</th><th>Who records it</th></tr>
-    <tr><td>Anis</td><td>one answer</td><td>a conversation closed without a call to an agent</td><td>the contact centre</td></tr>
-    <tr><td>Khulasa</td><td>one summary</td><td>a summary an agent used without editing</td><td>the customer record tool</td></tr>
+    <tr><td>Anis</td><td>one answer</td><td>a conversation closed without an agent</td><td>the contact centre</td></tr>
+    <tr><td>Khulasa</td><td>one summary</td><td>a summary used unedited</td><td>the record tool</td></tr>
     <tr><td>Fasil</td><td>one step</td><td>a dispute resolved correctly</td><td>the billing review</td></tr>
   </table>
-  <div class="callout note small mt"><b>No outcome recorded, no unit cost.</b> When nobody records the outcome, the first recommendation of the review is to start recording it.</div>
+  <div class="callout note small mt"><b>No outcome recorded, no unit cost:</b> then the first recommendation is to record it.</div>
   <aside class="notes"><p>Only Fasil's outcomes exist in the lab's data, on purpose: most entities can produce cost per request today and cost per outcome for one application at most. Ask the participants for the outcome of one application of their own and who records it. The answer "nobody" is common and is a finding.</p></aside>
 </section>
 
@@ -393,14 +392,14 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Checkpoint</div>
   <h2>Half the price per session</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A new configuration of an agent costs SAR 0.40 per session against 0.80 today. It completes 60% of sessions correctly against 80%, and each failed session is finished by a person at SAR 10. Which costs less per correctly completed task, people included?</p>
+    <p class="lead">A new agent configuration costs SAR 0.40 a session against 0.80 today, and completes 60% correctly against 80%. A person finishes each failure at SAR 10. Which costs less per correct task, people included?</p>
     <div class="opts">
       <div class="opt" data-why="Stops at the invoice: 0.40 against 0.80 leaves out the sessions a person has to finish">The new one: it costs half per session</div>
       <div class="opt" data-ok>Today's: about SAR 3.50 against about SAR 7.30</div>
       <div class="opt" data-why="Divides model cost by successes only: 0.67 against 1.00 still leaves the people out">The new one: SAR 0.67 against 1.00 per success</div>
       <div class="opt" data-why="The figures are sufficient: cost per session, success rate and the cost of a failure give both totals">It cannot be said without the number of sessions</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Per 100 sessions: today 80 + 20 × 10 = 280 over 80 successes; new 40 + 40 × 10 = 440 over 60. The failures cost more than the model.</div>
+    <div class="callout tip why"><b>Why.</b> Per 100 sessions: today 80 + 20 × 10 = 280 over 80 successes; new 40 + 40 × 10 = 440 over 60.</div>
   </div>
   <aside class="notes"><p>Answer: B. Work it on the board per 100 sessions: SAR 3.50 and SAR 7.33. Option C is the careful wrong answer: it uses the right denominator and the wrong numerator. The supervised check of the course asks for exactly this arithmetic by hand.</p></aside>
 </section>
@@ -416,11 +415,11 @@ cost_per_request = hourly_cost / served
   <div class="kicker">The data science platform</div>
   <h2>Twelve small models, each on its own accelerator, all month</h2>
   <div class="cols cols-3 gap-s">
-    <div class="stat center"><div class="big">21,427</div><div class="lbl">SAR a month: twelve accelerator instances on demand</div></div>
-    <div class="stat center"><div class="big">2.1%</div><div class="lbl">busy on average over the day</div></div>
+    <div class="stat center"><div class="big">21,427</div><div class="lbl">SAR a month, twelve instances on demand</div></div>
+    <div class="stat center"><div class="big">2.1%</div><div class="lbl">busy, on average</div></div>
     <div class="stat center"><div class="big">24%</div><div class="lbl">the busiest model in its busiest hour</div></div>
   </div>
-  <p class="small mt">The router's language identifier, the semantic cache's embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.</p>
+  <p class="small mt">A language identifier, an embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.</p>
   <aside class="notes"><p>From the Lab 3.4 solution run, on the busiest day of October; synthetic. This is the platform team's cloud bill, not a line of Maabar's invoice. The pattern is common: a model ships, gets a replica of its own on the hardware the team knows, and nobody revisits it. Busy share here is requests a second over what the instance serves within the model's objective. The waste is not the price of an accelerator; it is twelve instances that each wait for traffic.</p></aside>
 </section>
 
@@ -434,7 +433,7 @@ cost_per_request = hourly_cost / served
     <tr class="hl"><td>Abuse filter, encoder</td><td class="num">40 ms</td><td class="num">65 ms</td><td class="num">5 ms</td><td>accelerator</td></tr>
     <tr class="hl"><td>Passage reranker</td><td class="num">80 ms</td><td class="num">310 ms</td><td class="num">24 ms</td><td>accelerator</td></tr>
   </table>
-  <p class="small mt">Latencies are the 95th percentile, one request at a time. Then size each model as in AE-205: requests a second within the objective. Nine of twelve meet theirs on a processor.</p>
+  <p class="small mt">95th percentile, one request at a time. Nine of twelve meet their objective on a processor; size each as in AE-205.</p>
   <aside class="notes"><p>The churn score is the clearest case: trees gain one millisecond on an accelerator that costs two and a half times the hour. The intent classifier is a transformer and still fits a processor with room to spare; "neural" is not the rule, the objective is. The three that need an accelerator sit on the path of a chat answer with objectives of 40 to 80 ms. Placing by requirement, still one instance per model, takes the bill from SAR 21,427 to 11,718 a month, 45% less, before any sharing. AE-205 covers capacity at the objective in depth; here it is one column of the benchmark.</p></aside>
 </section>
 
@@ -443,10 +442,10 @@ cost_per_request = hourly_cost / served
   <h2>Size a shared pool at the peak of the sum, not the sum of the peaks</h2>
   <div class="cols cols-3 gap-s">
     <div class="stat center"><div class="big">9</div><div class="lbl">instances, one per model</div></div>
-    <div class="stat center"><div class="big">4</div><div class="lbl">adding each model's peak, 2.08 instances, plus a spare</div></div>
-    <div class="stat center"><div class="big">3</div><div class="lbl">at the summed peak, 1.80 instances, plus a spare</div></div>
+    <div class="stat center"><div class="big">4</div><div class="lbl">sum of the peaks, 2.08, plus a spare</div></div>
+    <div class="stat center"><div class="big">3</div><div class="lbl">peak of the sum, 1.80, plus a spare</div></div>
   </div>
-  <p class="small mt">The call-centre models peak in the morning, the chat models in the evening. Every instance holds all nine models: 2.1 GB of 32.</p>
+  <p class="small mt">Call-centre models peak in the morning, chat models in the evening. Each instance holds all nine: 2.1 GB of 32.</p>
   <aside class="notes"><p>In each hour the pool needs the sum, over its models, of requests a second divided by each model's capacity at its objective; round up and add one spare for a failed instance and for bursts within the hour. At night the pool needs two instances, through the day three. Adding each model's own peak assumes they all peak in the same hour; they do not. A load balancer spreads requests over instances that all hold the same nine models, so no request waits for a model to load.</p></aside>
 </section>
 
@@ -454,11 +453,11 @@ cost_per_request = hourly_cost / served
   <div class="kicker">One accelerator pool for three models</div>
   <h2>Three models share two accelerators, and all three stay loaded</h2>
   <ul class="bullets small">
-    <li><b>Memory:</b> 3.2 GB together, on an instance with 24 GB.</li>
-    <li><b>Load:</b> a third of one instance at the summed peak, so one instance plus a spare.</li>
-    <li><b>Cold load:</b> 5 to 9 seconds to load a model, against objectives of 40 to 80 ms.</li>
+    <li><b>Memory:</b> 3.2 GB of 24.</li>
+    <li><b>Load:</b> a third of an instance at the summed peak; one plus a spare.</li>
+    <li><b>Cold load:</b> 5 to 9 seconds, against objectives of 40 to 80 ms.</li>
   </ul>
-  <div class="callout tip small mt"><b>Scale to zero only what can wait.</b> A batch job tolerates a cold load; a model on the path of a chat answer does not.</div>
+  <div class="callout tip small mt"><b>Scale to zero only what can wait:</b> a batch job, not a model on a chat's path.</div>
   <aside class="notes"><p>Serverless and scale-to-zero offers bill nothing for idle time and then load the model on the first request. For the nightly bill run that is fine. For the abuse filter, every first request after a quiet spell would wait seconds for a 40 ms objective. Memory is the other limit of sharing an accelerator: keep the models within 80% of its memory, leaving room for the work itself. Here the three use 13%.</p></aside>
 </section>
 
@@ -466,9 +465,9 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Before the pool ships</div>
   <h2>A shared pool trades idle hardware for three new risks</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-coral"><h4>Noisy neighbour</h4><p class="small mb0">The call-reason tagger takes three quarters of an instance at its peak, beside a 20 ms language identifier. Load-test at the summed peak.</p></div>
-    <div class="card c-amber"><h4>One failure domain</h4><p class="small mb0">One bad deployment stops nine models. Keep the spare and roll back one model at a time.</p></div>
-    <div class="card c-cyan"><h4>Who pays</h4><p class="small mb0">The pool is one bill. Split it by each model's share of busy time, as showback did on Day 1.</p></div>
+    <div class="card c-coral"><h4>Noisy neighbour</h4><p class="small mb0">A tagger at three quarters of an instance beside a 20 ms language identifier: load-test at the summed peak.</p></div>
+    <div class="card c-amber"><h4>One failure domain</h4><p class="small mb0">One bad deployment stops nine models: roll back one at a time.</p></div>
+    <div class="card c-cyan"><h4>Who pays</h4><p class="small mb0">One bill: split it by each model's busy time, as in Day 1's showback.</p></div>
   </div>
   <aside class="notes"><p>Read each model's 95th percentile in the load test, not the pool's: the pool can look healthy while its strictest model misses. Keep a model apart when its own traffic fills instances, when the register keeps its data in another environment, or when its team must deploy on its own schedule. A pool with no showback becomes a cost nobody owns.</p></aside>
 </section>
@@ -482,7 +481,7 @@ cost_per_request = hourly_cost / served
     <tr><td>Processor pool: the third, 14 busy hours a day</td><td class="num">434</td><td class="num">526</td><td>on demand</td></tr>
     <tr class="hl"><td>Accelerator pool: both instances</td><td class="num">744</td><td class="num">438</td><td>reserved</td></tr>
   </table>
-  <p class="small mt">Break-even hours are the monthly reservation over the hourly price, as in Session 1: SAR 500 / 0.95 and SAR 1,050 / 2.40.</p>
+  <p class="small mt">Break-even: the reservation over the hourly price, SAR 500 / 0.95 and SAR 1,050 / 2.40.</p>
   <aside class="notes"><p>The base is the flat demand: the instances a pool needs in its quietest hour run all 744 hours, well above break-even. The peak instance runs 14 hours a day, 434 hours a month, below the 526 at which its reservation would pay. The lab treats the busiest day as every day of the month, a cautious assumption; a real plan reads several months of hourly need, as the commitment slides of Session 1 did.</p></aside>
 </section>
 
@@ -496,7 +495,7 @@ cost_per_request = hourly_cost / served
     <tr><td>Two shared pools at peak size, on demand</td><td class="num">5,692</td><td class="num">−73%</td></tr>
     <tr class="hl"><td>Two shared pools, base reserved</td><td class="num">3,512</td><td class="num">−84%</td></tr>
   </table>
-  <div class="callout warn small mt"><b>Order matters.</b> A one-year reservation on twelve idle accelerators locks the waste in for a year.</div>
+  <div class="callout warn small mt"><b>Order matters:</b> reserving twelve idle accelerators locks the waste in.</div>
   <aside class="notes"><p>From the Lab 3.4 solution run. With the assumed power draws of the lab, the month falls from about 3,482 kWh to 955: 17.7 Wh per thousand predictions before, 4.9 after. Assumed figures, labelled so; they rank the options and are not a measurement. Each step needs the one before it: sharing a pool of accelerators that nine models do not need would still be waste, and a reservation is the last step, not the first.</p></aside>
 </section>
 
@@ -504,7 +503,7 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Checkpoint</div>
   <h2>Six idle accelerators</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A platform runs six small models on one accelerator instance each, busy 3% on average. Two miss their latency objective on a processor; four meet it easily. What do you do first?</p>
+    <p class="lead">Six small models each have an accelerator instance, busy 3% on average. On a processor two would miss their latency objective; four would not. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-why="A commitment on six idle instances locks the waste in; buying comes after placement">Reserve the six accelerator instances for a year to lower the hourly price</div>
       <div class="opt" data-why="Busy share says nothing about latency: two models miss their objective on a processor">Move all six to processors, since 3% busy shows accelerators are not needed</div>
@@ -524,9 +523,9 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Before capstone day</div>
   <h2>The two-page review: savings add across invoice lines, not on the same tokens</h2>
   <ul class="bullets small">
-    <li><b>Three options</b>, each with its measured saving, its quality in both languages, its risk and energy beside cost; one option you refuse, and why.</li>
-    <li><b>One total</b> the invoice can show: a layout, a router and a cache on one assistant are measured together, never added.</li>
-    <li><b>Guided self-study:</b> <code>C_cost_review.ipynb</code> drafts the review for October and generates your scenario.</li>
+    <li><b>Three options</b>, each with measured saving, quality in both languages, risk and energy; one refused option, and why.</li>
+    <li><b>One total</b> the invoice can show: a layout, router and cache on one assistant are measured together, never added.</li>
+    <li><b>Guided self-study:</b> <code>C_cost_review.ipynb</code> drafts October's review and generates your scenario.</li>
   </ul>
   <aside class="notes"><p>The drafting moved from Day 3 to the capstone's guided self-study. In the reference run of that notebook, seven candidates from the three days are ranked: the idle node, Anis's prompt layout and Khulasa's tier hold their floors and save SAR 4,841 a month together, 59% of October; configuration B of the dispute agent saves more on the invoice and fails its floor, so the review refuses it. Two readers: the finance business partner reads the total and the owners, the platform engineer reads how each figure was measured. The template is labs/review/review_template.md.</p></aside>
 </section>
@@ -534,10 +533,10 @@ cost_per_request = hourly_cost / served
 <!-- ======================= CLOSE ======================= -->
 <section class="slide" id="wrap-up" data-label="Wrap-up" data-lo="LO5 LO6">
   <div class="kicker">Day 3 · three things to keep</div>
-  <h2>Host or buy, and report</h2>
+  <h2>Host, place and buy</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Placement, floor, then price</h4><p class="small mb0">The register first. A node is a question of utilisation against the best allowed alternative.</p></div>
-    <div class="card c-cyan"><h4>The outcome is the unit</h4><p class="small mb0">Cost per resolved dispute, with the failures and the people who clean up after them.</p></div>
+    <div class="card c-teal"><h4>Placement, floor, then price</h4><p class="small mb0">The register first; a node must beat the best allowed alternative.</p></div>
+    <div class="card c-cyan"><h4>The outcome is the unit</h4><p class="small mb0">Cost per resolved dispute, people who handle failures included.</p></div>
     <div class="card c-coral"><h4>Hardware by requirement</h4><p class="small mb0">The objective picks processor or accelerator; pools sized at the summed peak; reserve only the base.</p></div>
   </div>
   <aside class="notes"><p>Close the board of three days: an invoice explained to within 1%, routing and caching measured against a floor in both languages, a node and twelve small models placed by requirement and bought by their hours, and one cost that goes up because the register says so. Then the capstone logistics on the next slide.</p></aside>
@@ -546,10 +545,10 @@ cost_per_request = hourly_cost / served
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Capstone day</div>
   <h1>Your review, defended</h1>
-  <p class="lead">An unseen month, a repository with measured results, two pages, and ten minutes in which you recompute one figure while the assessor watches.</p>
+  <p class="lead">An unseen month, measured results, two pages, and ten minutes to recompute one figure while the assessor watches.</p>
   <ul class="bullets small">
     <li>Work through <code>C_cost_review.ipynb</code>, generate your scenario and read <code>labs/capstone/README.md</code>.</li>
-    <li>Reconcile the cost model with the invoice first: no other number can be trusted before that.</li>
+    <li>Reconcile the cost model with the invoice before any other number.</li>
     <li>Rehearse the recomputation once, with a timer.</li>
   </ul>
   <aside class="notes"><p>The capstone repository counts for 60% of the result and the live defence for 20%; the supervised check without AI assistance is the other 20%. Remind participants that AI assistance is allowed for the capstone and that the defence is where authorship shows.</p></aside>
