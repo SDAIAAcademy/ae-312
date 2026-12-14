@@ -154,7 +154,7 @@ Lab 1.1 · 25 min
 
 Compute cost per request for the three applications and reconcile it with the synthetic invoice: from a naive model that is close for the wrong reasons to one that matches line by line, within 2% in total.
 
-[D1_1_cost_model.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D1_1_cost_model.ipynb)
+[D1_1_cost_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_1_cost_model.ipynb)
 
 - [ ] Price one request by hand from the price sheet (5 min)
 - [ ] The month with a naive model, against the invoice (5 min)
@@ -266,7 +266,7 @@ Lab 1.2 · 25 min
 
 Find the ten most expensive sessions and attribute their cost to steps, retries and context growth, then size a fix for each cause.
 
-[D1_2_expensive_sessions.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D1_2_expensive_sessions.ipynb)
+[D1_2_expensive_sessions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb)
 
 - [ ] Cost per session, and the top ten (5 min)
 - [ ] Split each session: base, context growth, extra steps, retries (9 min)
@@ -375,7 +375,7 @@ Lab 1.3 · 25 min
 
 Tag spend by team, application and environment through gateway keys and produce a showback table that adds up to the invoice.
 
-[D1_3_showback.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D1_3_showback.ipynb)
+[D1_3_showback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb)
 
 - [ ] Join the usage log to the key register (5 min)
 - [ ] Split the shared key by its tags (6 min)
@@ -478,7 +478,7 @@ Lab 1.4 · 25 min
 
 Set soft and hard budgets per application on the gateway and trip the hard limit with the replayed spike of day 17, without refusing the care assistant.
 
-[D1_4_budgets.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D1_4_budgets.ipynb)
+[D1_4_budgets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb)
 
 - [ ] Read the policy and replay a calm day (5 min)
 - [ ] Replay the spike under one global budget (5 min)

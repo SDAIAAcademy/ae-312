@@ -156,7 +156,7 @@ Lab 2.1 · 25 min
 
 Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, and rerun ten tasks live to check them.
 
-[D2_1_own_tasks.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D2_1_own_tasks.ipynb)
+[D2_1_own_tasks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
 
 - [ ] A grader for the care assistant (6 min)
 - [ ] Score six configurations: quality, latency, cost (7 min)
@@ -279,7 +279,7 @@ Lab 2.2 · 25 min
 
 Build a two-tier router with a quality check and fallback and measure cost per successful outcome against always using one tier.
 
-[D2_2_router.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D2_2_router.ipynb)
+[D2_2_router.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb)
 
 - [ ] Baselines: always small, always medium (4 min)
 - [ ] A quality check that needs no label (6 min)
@@ -384,7 +384,7 @@ Lab 2.3 · 25 min
 
 Move stable content to the front of the care assistant's prompt and measure the cache hit rate and cost on two hours of replayed traffic.
 
-[D2_3_prefix_cache.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D2_3_prefix_cache.ipynb)
+[D2_3_prefix_cache.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb)
 
 - [ ] Replay the current layout through the prefix cache (5 min)
 - [ ] Find what breaks the prefix (5 min)
@@ -500,7 +500,7 @@ Lab 2.4 · 25 min
 
 Add a semantic cache to the care assistant, measure hit and wrong-answer rates at three thresholds and test that no answer crosses customers.
 
-[D2_4_semantic_cache.ipynb](https://sdaiaacademy.github.io/ae-312/labs/D2_4_semantic_cache.ipynb)
+[D2_4_semantic_cache.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb)
 
 - [ ] An exact-match cache as the baseline (4 min)
 - [ ] A semantic cache at three thresholds (7 min)

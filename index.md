@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day1.md
   - Price one request from its token counts and a price sheet
   - Explain why cached, reasoning and failed tokens change the bill
   - Reconcile a cost model with an invoice line by line
-  - [Lab 1.1: A cost model that matches the invoice (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D1_1_cost_model.ipynb)
+  - [Lab 1.1: A cost model that matches the invoice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_1_cost_model.ipynb)
 - **Session 2: Agents, retries and long contexts**
   - Compute cost per session from request rows
   - Split a session into first attempts, retries, context growth and extra steps
   - Size the saving of a step budget and of a trimmed tool result
-  - [Lab 1.2: The ten most expensive sessions (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D1_2_expensive_sessions.ipynb)
+  - [Lab 1.2: The ten most expensive sessions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb)
 - **Session 3: Attribution and showback**
   - Attribute spend to team, application and environment through gateway keys and tags
   - Produce a showback table that adds up to the invoice, with an unallocated row
   - Compare two ways to allocate a cost that two teams share
-  - [Lab 1.3: A showback table from gateway keys (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D1_3_showback.ipynb)
+  - [Lab 1.3: A showback table from gateway keys (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb)
 - **Session 4: Budgets and limits**
   - Write soft and hard budgets per application and environment
   - Replay a spike and read which requests the gateway refused
   - Choose between a budget and a rate limit for a given failure
-  - [Lab 1.4: Soft and hard budgets, and a spike (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D1_4_budgets.ipynb)
+  - [Lab 1.4: Soft and hard budgets, and a spike (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb)
 
 ### Day 2: Route and cache
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day2.md
   - Write a code grader for the care assistant and score six configurations
   - Report quality, latency and cost per task, split by language
   - Check supplied results against a live rerun of ten tasks
-  - [Lab 2.1: Three tiers, two reasoning settings, your own tasks (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D2_1_own_tasks.ipynb)
+  - [Lab 2.1: Three tiers, two reasoning settings, your own tasks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
 - **Session 2: Routing and cascades**
   - Build a cascade with a quality check that needs no label and a fallback on errors
   - Measure cost per successful outcome, failed first attempts included
   - Write a router configuration that keeps the floor in Arabic and English
-  - [Lab 2.2: A two-tier router with a quality check (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D2_2_router.ipynb)
+  - [Lab 2.2: A two-tier router with a quality check (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb)
 - **Session 3: Prompt layout for prefix caching**
   - Explain how a prefix cache matches and how long it keeps an entry
   - Find what breaks the shared prefix of two prompts
   - Measure hit rate, cost and time to first token before and after a new layout
-  - [Lab 2.3: Prompt layout for prefix reuse (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D2_3_prefix_cache.ipynb)
+  - [Lab 2.3: Prompt layout for prefix reuse (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb)
 - **Session 4: Semantic caches and their risks**
   - Measure hit rate and wrong-answer rate of a semantic cache at several thresholds
   - Scope cache entries so that no answer crosses customers
   - Write the isolation test that proves it
-  - [Lab 2.4: A semantic cache and its wrong answers (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D2_4_semantic_cache.ipynb)
+  - [Lab 2.4: A semantic cache and its wrong answers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb)
 
 ### Day 3: Host or buy, and report
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day3.md
   - Compute cost per request of a self-hosted model as a function of utilisation
   - Find break-even utilisation against API prices and draw it
   - Apply the classification register before comparing prices
-  - [Lab 3.1: Break-even utilisation for self-hosting (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D3_1_break_even.ipynb)
+  - [Lab 3.1: Break-even utilisation for self-hosting (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb)
 - **Session 2: Batch versus interactive**
   - Recompute the cost of a job on a batch tier
   - Estimate turnaround under a submission schedule from completion times
   - Split a workload into what can wait and what cannot
-  - [Lab 3.2: The call-summary job on a batch tier (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D3_2_batch_tier.ipynb)
+  - [Lab 3.2: The call-summary job on a batch tier (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb)
 - **Session 3: Cost per successful outcome**
   - Join session cost with evaluation outcomes and report what did not join
   - Compute cost per request, per session and per resolved dispute
   - Compare two configurations at a quality floor, human escalations included
-  - [Lab 3.3: Cost per resolved dispute (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D3_3_cost_per_outcome.ipynb)
+  - [Lab 3.3: Cost per resolved dispute (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
 - **Session 4: The cost review**
   - Rank savings options by measured saving, quality effect and risk
   - Report energy per thousand requests beside cost
   - Draft a two-page cost review and choose the capstone scenario
-  - [Lab 3.4: The two-page cost review (25 min)](https://sdaiaacademy.github.io/ae-312/labs/D3_4_cost_review.ipynb)
+  - [Lab 3.4: The two-page cost review (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb)
 
 ### Capstone: Capstone: the cost review, defended
 
@@ -194,4 +194,4 @@ A cost review of an unseen scenario: a public repository with the notebook, meas
 
 SDAIA Academy · AI Engineering Track · AI Cost Engineering and Model Routing
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit 952d1a8
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 3c56c7b
