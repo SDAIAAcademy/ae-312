@@ -49,18 +49,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | A cost model that matches the invoice | [`D1_1_cost_model.ipynb`](labs/D1_1_cost_model.ipynb) |
-| 1.2 | Day 1 · Session 2 | The ten most expensive sessions | [`D1_2_expensive_sessions.ipynb`](labs/D1_2_expensive_sessions.ipynb) |
-| 1.3 | Day 1 · Session 3 | A showback table from gateway keys | [`D1_3_showback.ipynb`](labs/D1_3_showback.ipynb) |
-| 1.4 | Day 1 · Session 4 | Soft and hard budgets, and a spike | [`D1_4_budgets.ipynb`](labs/D1_4_budgets.ipynb) |
-| 2.1 | Day 2 · Session 1 | Three tiers, two reasoning settings, your own tasks | [`D2_1_own_tasks.ipynb`](labs/D2_1_own_tasks.ipynb) |
-| 2.2 | Day 2 · Session 2 | A two-tier router with a quality check | [`D2_2_router.ipynb`](labs/D2_2_router.ipynb) |
-| 2.3 | Day 2 · Session 3 | Prompt layout for prefix reuse | [`D2_3_prefix_cache.ipynb`](labs/D2_3_prefix_cache.ipynb) |
-| 2.4 | Day 2 · Session 4 | A semantic cache and its wrong answers | [`D2_4_semantic_cache.ipynb`](labs/D2_4_semantic_cache.ipynb) |
-| 3.1 | Day 3 · Session 1 | Break-even utilisation for self-hosting | [`D3_1_break_even.ipynb`](labs/D3_1_break_even.ipynb) |
-| 3.2 | Day 3 · Session 2 | The call-summary job on a batch tier | [`D3_2_batch_tier.ipynb`](labs/D3_2_batch_tier.ipynb) |
-| 3.3 | Day 3 · Session 3 | Cost per resolved dispute | [`D3_3_cost_per_outcome.ipynb`](labs/D3_3_cost_per_outcome.ipynb) |
-| 3.4 | Day 3 · Session 4 | The two-page cost review | [`D3_4_cost_review.ipynb`](labs/D3_4_cost_review.ipynb) |
+| 1.1 | Day 1 · Session 1 | A cost model that matches the invoice | [`D1_1_cost_model.ipynb`](labs/D1_1_cost_model.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_1_cost_model.ipynb) |
+| 1.2 | Day 1 · Session 2 | The ten most expensive sessions | [`D1_2_expensive_sessions.ipynb`](labs/D1_2_expensive_sessions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb) |
+| 1.3 | Day 1 · Session 3 | A showback table from gateway keys | [`D1_3_showback.ipynb`](labs/D1_3_showback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb) |
+| 1.4 | Day 1 · Session 4 | Soft and hard budgets, and a spike | [`D1_4_budgets.ipynb`](labs/D1_4_budgets.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb) |
+| 2.1 | Day 2 · Session 1 | Three tiers, two reasoning settings, your own tasks | [`D2_1_own_tasks.ipynb`](labs/D2_1_own_tasks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb) |
+| 2.2 | Day 2 · Session 2 | A two-tier router with a quality check | [`D2_2_router.ipynb`](labs/D2_2_router.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb) |
+| 2.3 | Day 2 · Session 3 | Prompt layout for prefix reuse | [`D2_3_prefix_cache.ipynb`](labs/D2_3_prefix_cache.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb) |
+| 2.4 | Day 2 · Session 4 | A semantic cache and its wrong answers | [`D2_4_semantic_cache.ipynb`](labs/D2_4_semantic_cache.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb) |
+| 3.1 | Day 3 · Session 1 | Break-even utilisation for self-hosting | [`D3_1_break_even.ipynb`](labs/D3_1_break_even.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb) |
+| 3.2 | Day 3 · Session 2 | The call-summary job on a batch tier | [`D3_2_batch_tier.ipynb`](labs/D3_2_batch_tier.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb) |
+| 3.3 | Day 3 · Session 3 | Cost per resolved dispute | [`D3_3_cost_per_outcome.ipynb`](labs/D3_3_cost_per_outcome.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb) |
+| 3.4 | Day 3 · Session 4 | The two-page cost review | [`D3_4_cost_review.ipynb`](labs/D3_4_cost_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
