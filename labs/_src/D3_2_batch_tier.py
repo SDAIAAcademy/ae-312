@@ -232,4 +232,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>The measured saving for this job with its urgent calls kept interactive,
 #    and the share of summaries that arrive on time under the chosen schedule.</details>
 #
-# **Carry forward.** The plan table goes into the review of Lab 3.4.
+# **Carry forward.** The plan table goes into the cost review of the capstone (`C_cost_review.ipynb`).

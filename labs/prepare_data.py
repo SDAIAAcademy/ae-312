@@ -713,6 +713,51 @@ def gen_outcomes(p, fasil):
     return rows
 
 
+# Twelve small models of the data science platform, each on its own accelerator today (Lab 3.4)
+SMALL_SHAPES = {
+    "chat": [0.30, 0.20, 0.12, 0.08, 0.07, 0.08, 0.15, 0.28, 0.42, 0.52, 0.58, 0.62, 0.64, 0.62, 0.60, 0.60, 0.64, 0.70, 0.80, 0.90, 1.00, 0.96, 0.82, 0.55],
+    "calls": [0.04, 0.03, 0.02, 0.02, 0.02, 0.03, 0.08, 0.30, 0.70, 0.92, 1.00, 0.98, 0.88, 0.80, 0.86, 0.90, 0.84, 0.70, 0.58, 0.48, 0.38, 0.28, 0.14, 0.07],
+    "flat": [0.55, 0.50, 0.45, 0.42, 0.42, 0.45, 0.55, 0.70, 0.85, 0.95, 1.00, 1.00, 0.98, 0.96, 0.96, 0.97, 0.98, 0.98, 0.97, 0.95, 0.92, 0.85, 0.75, 0.65],
+    "night": [0.30, 1.00, 1.00, 1.00, 0.90, 0.30, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.08],
+}
+# model, purpose, serves, kind, parameters (millions), memory GB, objective p95 ms, traffic shape, busiest requests a second,
+# processor p95 ms one request at a time, processor requests a second at the objective (0: cannot meet it),
+# accelerator p95 ms, accelerator requests a second at the objective, cold load s
+SMALL_MODELS = [
+    ("SM-01", "intent classifier", "care assistant chat", "distilled text encoder", 66, 0.3, 100, "chat", 30, 22, 45, 6, 900, 4.0),
+    ("SM-02", "language identifier", "router of the gateway", "character n-gram model", 2, 0.1, 20, "chat", 20, 2, 1500, 2, 4000, 0.5),
+    ("SM-03", "embedding model", "semantic cache", "text encoder", 335, 1.4, 50, "chat", 12, 140, 0, 11, 220, 9.0),
+    ("SM-04", "passage reranker", "care assistant retrieval", "cross-encoder", 300, 1.2, 80, "chat", 14, 310, 0, 24, 60, 8.0),
+    ("SM-05", "abuse filter", "care assistant chat", "text classifier", 125, 0.6, 40, "chat", 25, 65, 0, 5, 700, 5.0),
+    ("SM-06", "churn score", "care agents' account screen", "gradient-boosted trees", 1, 0.2, 200, "calls", 6, 9, 300, 8, 600, 1.0),
+    ("SM-07", "SIM-swap fraud score", "SIM replacement requests", "gradient-boosted trees", 1, 0.2, 150, "flat", 8, 7, 350, 6, 700, 1.0),
+    ("SM-08", "fault-ticket classifier", "fibre fault tickets", "linear text model", 1, 0.1, 300, "calls", 3, 12, 250, 10, 500, 0.8),
+    ("SM-09", "complaint priority", "complaint queue", "small text encoder", 22, 0.15, 500, "calls", 4, 35, 90, 7, 900, 2.0),
+    ("SM-10", "call-reason tagger", "call summaries", "text encoder", 110, 0.5, 1000, "calls", 9, 120, 12, 15, 160, 6.0),
+    ("SM-11", "entity masker", "transcripts before logging", "token classifier", 110, 0.5, 300, "calls", 11, 95, 20, 12, 240, 6.0),
+    ("SM-12", "bill anomaly detector", "nightly bill run", "isolation forest", 1, 0.05, 1000, "night", 2, 15, 400, 14, 500, 0.6),
+]
+
+
+def gen_small_models(p):
+    rng = random.Random(p["seed"] + 7)
+    models = [[m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[9], m[10], m[11], m[12], m[13], "dedicated accelerator"] for m in SMALL_MODELS]
+    hourly = []
+    for h in range(24):
+        for m in SMALL_MODELS:
+            hourly.append([h, m[0], int(round(m[8] * SMALL_SHAPES[m[7]][h] * 3600 * rng.uniform(0.97, 1.03)))])
+    prices = {
+        "synthetic": True, "currency": "SAR", "hours_per_month": 744, "days_in_month": 31,
+        "note": "instances for small models; the large node in price_sheets.json serves the 30-billion-parameter model",
+        "processor": {"description": "8 processor cores, 32 GB of memory", "memory_gb": 32, "on_demand_per_hour": 0.95, "reserved_per_month": 500.0},
+        "accelerator": {"description": "one small inference accelerator with 24 GB of memory, and 8 processor cores", "memory_gb": 24,
+                        "on_demand_per_hour": 2.40, "reserved_per_month": 1050.0},
+        "pool_rules": {"spare_instances": 1, "max_memory_share": 0.8, "note": "one spare instance in every pool, for a failure and for bursts within the hour"},
+        "power_kw_assumed": {"processor": 0.15, "accelerator": 0.30, "note": "assumed average draw at low load, before the data-centre overhead of energy.json"},
+    }
+    return models, hourly, prices
+
+
 # --------------------------------------------------------------------------------------------
 def build(out: Path, **overrides):
     p = dict(DEFAULTS, **overrides)
@@ -752,6 +797,12 @@ def build(out: Path, **overrides):
     files["hosting/khulasa_calls.csv"] = ("text", csv_text(["request_id", "session_id", "urgent", "call_minutes"], calls))
     files["outcomes/disputes.csv"] = ("text", csv_text(["session_id", "config", "outcome", "disputed_sar"], gen_outcomes(p, fasil)))
     files["outcomes/human_cost.json"] = ("text", json.dumps(human, indent=1) + "\n")
+    small, small_hourly, placement = gen_small_models(p)
+    files["hosting/small_models.csv"] = ("text", csv_text(["model", "purpose", "serves", "kind", "parameters_millions", "memory_gb", "objective_p95_ms",
+                                                           "processor_p95_ms", "processor_rps_at_objective", "accelerator_p95_ms",
+                                                           "accelerator_rps_at_objective", "cold_load_s", "placed_today"], small))
+    files["hosting/small_models_hourly.csv"] = ("text", csv_text(["hour", "model", "requests"], small_hourly))
+    files["hosting/placement_prices.json"] = ("text", json.dumps(placement, indent=1) + "\n")
     if out is None:
         return files
     for name, (kind, text) in files.items():

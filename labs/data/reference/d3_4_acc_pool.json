@@ -1,0 +1,11 @@
+{
+ "memory_gb": 3.2,
+ "fits": true,
+ "peak_share": 0.329,
+ "instances": 2,
+ "must_stay_loaded": [
+  "SM-03",
+  "SM-04",
+  "SM-05"
+ ]
+}

@@ -230,4 +230,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>Entries expire between requests, so most requests miss. Where writes cost a
 #    premium, caching can then cost more than it saves.</details>
 #
-# **Carry forward.** The stable layout and its measured saving go into the review of Lab 3.4.
+# **Carry forward.** The stable layout and its measured saving go into the cost review of the capstone (`C_cost_review.ipynb`).

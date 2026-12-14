@@ -1,0 +1,22 @@
+[
+ {
+  "placement": "today: one accelerator per model, on demand",
+  "sar_month": 21427.199999999997,
+  "vs_today_pct": 0.0
+ },
+ {
+  "placement": "by requirement: one instance per model, on demand",
+  "sar_month": 11717.999999999998,
+  "vs_today_pct": -45.3
+ },
+ {
+  "placement": "two shared pools at their peak size, on demand",
+  "sar_month": 5691.599999999999,
+  "vs_today_pct": -73.4
+ },
+ {
+  "placement": "two shared pools: base reserved, peak on demand",
+  "sar_month": 3512.3,
+  "vs_today_pct": -83.6
+ }
+]

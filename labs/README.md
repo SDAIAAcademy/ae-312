@@ -38,7 +38,8 @@ Run `00_setup_check.ipynb` once before Day 1.
 | 3 | Self-hosting economics | [`D3_1_break_even.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb) | no |
 | 3 | Batch versus interactive | [`D3_2_batch_tier.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb) | no |
 | 3 | Cost per successful outcome | [`D3_3_cost_per_outcome.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb) | no |
-| 3 | The cost review | [`D3_4_cost_review.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb) | no |
+| 3 | Many small models: placement and pools | [`D3_4_placement.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb) | no |
+| Capstone | Guided self-study: the two-page cost review | [`C_cost_review.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/C_cost_review.ipynb) | no |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in. Complete reference versions are in `solutions/`. Every exercise is followed by a check cell with a safety net: when an exercise is not done, the cells below it still run on the reference result from `data/reference/`. Cells marked **✱ Stretch** are optional. Self-checks print ✅ or ❌.
 
@@ -60,9 +61,9 @@ Synthetic and deterministic: October 2026, written by `prepare_data.py` with a f
 | Evaluation | `data/eval/` | 100 labelled tasks per application (50 English, 50 Arabic), recorded outputs for three tiers and two reasoning settings, the quality floors |
 | Prompts | `data/prompts/` | Anis's instructions and policy sections, two busy hours of requests and 45 quiet-hour requests to replay through a prefix cache |
 | Cache traffic | `data/cache/anis_queries.jsonl` | a month of questions with the right answer of each, the customer and whether the answer used account data |
-| Hosting | `data/hosting/` | a throughput benchmark of the node, price sheets, the classification register, batch completion times, assumed energy figures, Khulasa's calls |
+| Hosting | `data/hosting/` | a throughput benchmark of the node, price sheets, the classification register, batch completion times, assumed energy figures, Khulasa's calls; twelve small models with their benchmarks, hourly traffic and instance prices |
 | Outcomes | `data/outcomes/` | the reviewed outcome of each dispute, and what an escalation and a rework cost |
-| Reference results | `data/reference/` | what the reference solution of each exercise measured, for the safety nets and for Lab 3.4 |
+| Reference results | `data/reference/` | what the reference solution of each exercise measured, for the safety nets and for the capstone self-study notebook |
 
 ## Helpers
 
@@ -86,6 +87,6 @@ Synthetic and deterministic: October 2026, written by `prepare_data.py` with a f
 
 ## The capstone
 
-`capstone/README.md` is the brief and the rubric. `capstone/make_scenario.py a|b|c` generates another month at Mawj; set `MAWJ_DATA` to its folder before importing `mawj`. `review/review_template.md` is the two-page template of Lab 3.4.
+`capstone/README.md` is the brief and the rubric. `capstone/make_scenario.py a|b|c` generates another month at Mawj; set `MAWJ_DATA` to its folder before importing `mawj`. `C_cost_review.ipynb` is the guided self-study for the capstone: it drafts a two-page review of October from `review/review_template.md` and generates your scenario.
 
 **Windows and long folder paths.** If an import fails with "The filename or extension is too long", keep the virtual environment in a short folder: set `UV_PROJECT_ENVIRONMENT` to a short path (for example a folder at the root of your drive) before `uv sync`, and run `git config core.longpaths true` in the repository.

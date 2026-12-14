@@ -412,110 +412,123 @@ cost_per_request = hourly_cost / served
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="two-readers" data-label="Two readers" data-lo="LO6">
-  <div class="kicker">The cost review</div>
-  <h2>Two pages, two readers, one decision</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Finance business partner</h4><p class="small mb0">Reads the total, the three actions and their owners. Asks: is the saving real, and when does it show on the invoice?</p></div>
-    <div class="card c-cyan"><h4>Platform engineer</h4><p class="small mb0">Reads how each figure was measured. Asks: on which traffic, at which floor, and what was not measured?</p></div>
+<section class="slide" id="twelve-small-models" data-label="Twelve models" data-lo="LO5">
+  <div class="kicker">The data science platform</div>
+  <h2>Twelve small models, each on its own accelerator, all month</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="stat center"><div class="big">21,427</div><div class="lbl">SAR a month: twelve accelerator instances on demand</div></div>
+    <div class="stat center"><div class="big">2.1%</div><div class="lbl">busy on average over the day</div></div>
+    <div class="stat center"><div class="big">24%</div><div class="lbl">the busiest model in its busiest hour</div></div>
   </div>
-  <div class="callout tip small mt"><b>The review asks for a decision.</b> It names the actions, an owner for each, and what will be checked a month later.</div>
-  <aside class="notes"><p>Eleven notebooks are evidence; two pages are what gets read. This is the document the course outcome asks participants to deliver and defend. Its structure follows what the FinOps practice calls inform, optimise, operate: what the month cost and who spent it, what can be saved, and who acts. The template is labs/review/review_template.md.</p></aside>
+  <p class="small mt">The router's language identifier, the semantic cache's embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.</p>
+  <aside class="notes"><p>From the Lab 3.4 solution run, on the busiest day of October; synthetic. This is the platform team's cloud bill, not a line of Maabar's invoice. The pattern is common: a model ships, gets a replica of its own on the hardware the team knows, and nobody revisits it. Busy share here is requests a second over what the instance serves within the model's objective. The waste is not the price of an accelerator; it is twelve instances that each wait for traffic.</p></aside>
 </section>
 
-<section class="slide" id="seven-candidates" data-label="Candidates" data-lo="LO6">
-  <div class="kicker">Lab 3.4 · step 2</div>
-  <h2>Seven candidates from three days, ranked by what they save</h2>
+<section class="slide" id="requirement-first" data-label="Requirement" data-lo="LO5">
+  <div class="kicker">Processor or accelerator</div>
+  <h2>The latency objective picks the hardware, not the habit</h2>
   <table class="t small">
-    <tr><th>Candidate</th><th class="num">SAR a month</th><th class="num">% of the invoice</th><th>Holds its floor</th></tr>
-    <tr class="hl"><td>Return the leased node</td><td class="num">3,472</td><td class="num">42.1</td><td>yes</td></tr>
-    <tr><td>Fasil: configuration B for every dispute</td><td class="num">2,162</td><td class="num">26.2</td><td>no</td></tr>
-    <tr class="hl"><td>Anis: stable prompt layout</td><td class="num">749</td><td class="num">9.1</td><td>yes, to be retested</td></tr>
-    <tr class="hl"><td>Khulasa: small tier, in-Kingdom</td><td class="num">620</td><td class="num">7.5</td><td>yes, at the floor in Arabic</td></tr>
-    <tr><td>Anis: router, Arabic direct to the medium tier</td><td class="num">350</td><td class="num">4.2</td><td>yes</td></tr>
-    <tr><td>Anis: scoped semantic cache</td><td class="num">233</td><td class="num">2.8</td><td>yes</td></tr>
-    <tr><td>Khulasa: batch every 4 hours</td><td class="num">102</td><td class="num">1.2</td><td>yes</td></tr>
+    <tr><th>Model</th><th class="num">Objective</th><th class="num">Processor</th><th class="num">Accelerator</th><th>Place</th></tr>
+    <tr><td>Churn score, boosted trees</td><td class="num">200 ms</td><td class="num">9 ms</td><td class="num">8 ms</td><td>processor</td></tr>
+    <tr><td>Intent classifier, small encoder</td><td class="num">100 ms</td><td class="num">22 ms</td><td class="num">6 ms</td><td>processor</td></tr>
+    <tr class="hl"><td>Abuse filter, encoder</td><td class="num">40 ms</td><td class="num">65 ms</td><td class="num">5 ms</td><td>accelerator</td></tr>
+    <tr class="hl"><td>Passage reranker</td><td class="num">80 ms</td><td class="num">310 ms</td><td class="num">24 ms</td><td>accelerator</td></tr>
   </table>
-  <aside class="notes"><p>From the Lab 3.4 solution run, against an invoice of SAR 8,242.62. The largest saving needed no model work at all: an idle node. The second largest on the invoice is the one the review must refuse. The techniques that took most of Day 2, routing and semantic caching, are fifth and sixth at Mawj's volumes; at ten times the traffic the order would differ. Rank by measurement, not by how interesting the technique is.</p></aside>
+  <p class="small mt">Latencies are the 95th percentile, one request at a time. Then size each model as in AE-205: requests a second within the objective. Nine of twelve meet theirs on a processor.</p>
+  <aside class="notes"><p>The churn score is the clearest case: trees gain one millisecond on an accelerator that costs two and a half times the hour. The intent classifier is a transformer and still fits a processor with room to spare; "neural" is not the rule, the objective is. The three that need an accelerator sit on the path of a chat answer with objectives of 40 to 80 ms. Placing by requirement, still one instance per model, takes the bill from SAR 21,427 to 11,718 a month, 45% less, before any sharing. AE-205 covers capacity at the objective in depth; here it is one column of the benchmark.</p></aside>
 </section>
 
-<section class="slide" id="savings-do-not-add" data-label="Adding up" data-lo="LO6">
-  <div class="kicker">Before you write a total</div>
-  <h2>Savings add across invoice lines, not on the same tokens</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>These three add</h4><p class="small mb0">The node, Anis's layout and Khulasa's tier act on three different lines: SAR 4,841 a month together, 59% of October.</p></div>
-    <div class="card c-coral"><h4>These do not</h4><p class="small mb0">The layout, the router and the semantic cache all act on Anis's input tokens. 82% and 38% are not 120%. Each acts on what the one before left.</p></div>
-  </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A slide lists six savings measured separately and sums them. Finance books the sum, and the invoice never shows it.</div>
-  <aside class="notes"><p>For options on the same application, measure them together, in the order they would ship, or report only the first. The batch saving on this slide's table was already computed after the move to the small tier, for that reason: 47% of SAR 218, not of 838. A total in a review is a promise; make it one the invoice can keep.</p></aside>
-</section>
-
-<section class="slide" id="energy-beside-cost" data-label="Energy" data-lo="LO6">
-  <div class="kicker">Energy per thousand requests</div>
-  <h2>Report energy beside cost, and say where the figure comes from</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Application</th><th class="num">SAR per 1,000 requests</th><th class="num">Wh per 1,000 requests</th></tr>
-      <tr><td>Anis</td><td class="num">24.48</td><td class="num">327</td></tr>
-      <tr><td>Khulasa</td><td class="num">33.72</td><td class="num">467</td></tr>
-      <tr><td>Fasil</td><td class="num">109.90</td><td class="num">2,257</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>The leased node drew about <b>451 kWh</b> in October for 4,500 summaries served: 100 Wh each, against under half a watt-hour on the hosted tier.</li>
-      <li>The option that saves the most money saves the most energy, for the same reason: idle capacity.</li>
-    </ul>
-  </div>
-  <div class="callout note small mt"><b>Assumed, and labelled so.</b> The watt-hours per thousand tokens are assumptions in <code>data/hosting/energy.json</code>. They rank the options; they are not a measurement.</div>
-  <aside class="notes"><p>Few providers publish energy per request. One published measurement puts a median text prompt of a large production model at 0.24 Wh, with the method described; use a figure like that to check that an assumption is in the right range, and replace assumptions with the provider's numbers or a meter on your own node when you have them. The course outcome asks for energy beside cost in the review: a column, with its source, is enough. Source: Elsworth et al., Measuring the environmental impact of delivering AI at Google scale, arXiv 2508.15734.</p></aside>
-</section>
-
-<section class="slide" id="anatomy-of-the-review" data-label="The two pages" data-lo="LO6">
-  <div class="kicker">Lab 3.4 · step 3</div>
-  <h2>Six short sections, in the order the readers ask their questions</h2>
+<section class="slide" id="peak-of-the-sum" data-label="Peak of the sum" data-lo="LO5">
+  <div class="kicker">One processor pool for nine models</div>
+  <h2>Size a shared pool at the peak of the sum, not the sum of the peaks</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>1 · What the month cost</h4><p class="small mb0">The invoice, how closely the model explains it, the showback by team, what could not be attributed.</p></div>
-    <div class="card c-teal"><h4>2 · Three options</h4><p class="small mb0">Each with its saving, its quality in both languages and its risk.</p></div>
-    <div class="card c-coral"><h4>3 · What we refuse</h4><p class="small mb0">The option someone will find on the invoice, and why it fails.</p></div>
-    <div class="card c-cyan"><h4>4 · Energy beside cost</h4><p class="small mb0">Before and after, per option, with the source of the figures.</p></div>
-    <div class="card c-cyan"><h4>5 · What was not measured</h4><p class="small mb0">In your own words. At least two things.</p></div>
-    <div class="card c-navy"><h4>6 · The decision</h4><p class="small mb0">The total, a date, and for each action an owner and a check.</p></div>
+    <div class="stat center"><div class="big">9</div><div class="lbl">instances, one per model</div></div>
+    <div class="stat center"><div class="big">4</div><div class="lbl">adding each model's peak, 2.08 instances, plus a spare</div></div>
+    <div class="stat center"><div class="big">3</div><div class="lbl">at the summed peak, 1.80 instances, plus a spare</div></div>
   </div>
-  <aside class="notes"><p>Section 3 is what separates a review from a list of savings. Section 5 is what makes the platform engineer trust section 2. In the reference review: the quality of Anis's answers with the new prompt order has not been measured, the energy figures are assumed, and no figure comes from a live model call. The review also states the cost that goes up: Fasil in the in-Kingdom region, about SAR 755 a month.</p></aside>
+  <p class="small mt">The call-centre models peak in the morning, the chat models in the evening. Every instance holds all nine models: 2.1 GB of 32.</p>
+  <aside class="notes"><p>In each hour the pool needs the sum, over its models, of requests a second divided by each model's capacity at its objective; round up and add one spare for a failed instance and for bursts within the hour. At night the pool needs two instances, through the day three. Adding each model's own peak assumes they all peak in the same hour; they do not. A load balancer spreads requests over instances that all hold the same nine models, so no request waits for a model to load.</p></aside>
 </section>
 
-<section class="slide" id="the-capstone" data-label="Capstone" data-lo="LO6">
-  <div class="kicker">Lab 3.4 · step 4</div>
-  <h2>The capstone is another month at Mawj: nothing you measured carries over</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>A · The care assistant doubles</h4><p class="small mb0">A campaign doubles Anis's traffic, and more spend bypasses the gateway.</p></div>
-    <div class="card c-cyan"><h4>B · The summary job triples</h4><p class="small mb0">Three times the calls, a larger pilot, a node leased twelve hours a night.</p></div>
-    <div class="card c-coral"><h4>C · The dispute agent rolls out</h4><p class="small mb0">Twice the disputes, most of them on the cheaper configuration.</p></div>
-  </div>
-  <ul class="bullets small mt">
-    <li><b>You submit</b> a public repository: the notebook, the measured results and the two-page review.</li>
-    <li><b>You defend it in ten minutes</b>: you recompute one savings figure the assessor picks and explain one routing decision.</li>
+<section class="slide" id="one-accelerator-pool" data-label="Accelerator pool" data-lo="LO5">
+  <div class="kicker">One accelerator pool for three models</div>
+  <h2>Three models share two accelerators, and all three stay loaded</h2>
+  <ul class="bullets small">
+    <li><b>Memory:</b> 3.2 GB together, on an instance with 24 GB.</li>
+    <li><b>Load:</b> a third of one instance at the summed peak, so one instance plus a spare.</li>
+    <li><b>Cold load:</b> 5 to 9 seconds to load a model, against objectives of 40 to 80 ms.</li>
   </ul>
-  <aside class="notes"><p>Each scenario is generated with another seed and other volumes by labs/capstone/make_scenario.py; the brief and the rubric are in labs/capstone/README.md. The scenario has no reference state and no check cells: participants write their own checks. The rubric: cost model accuracy 20, routing evaluation 25, caching evidence 20, hosting analysis 20, review quality 15. Tell them the stretch of this lab is a rehearsal of the defence.</p></aside>
+  <div class="callout tip small mt"><b>Scale to zero only what can wait.</b> A batch job tolerates a cold load; a model on the path of a chat answer does not.</div>
+  <aside class="notes"><p>Serverless and scale-to-zero offers bill nothing for idle time and then load the model on the first request. For the nightly bill run that is fine. For the abuse filter, every first request after a quiet spell would wait seconds for a 40 ms objective. Memory is the other limit of sharing an accelerator: keep the models within 80% of its memory, leaving room for the work itself. Here the three use 13%.</p></aside>
 </section>
 
-<section class="slide" id="check-review" data-lo="LO6">
-  <div class="kicker">Checkpoint</div>
-  <h2>The total on page one</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A draft review lists a prompt layout change (82% off the assistant's spend), a router (38% off) and a semantic cache (25% off), each measured alone on the same assistant, and promises finance the three together. What do you change?</p>
-    <div class="opts">
-      <div class="opt" data-ok>Measure the three applied together in shipping order, or promise only the first</div>
-      <div class="opt" data-why="Adds percentages of the same tokens: the sum is above 100% of the spend">Nothing: the three percentages add up to the total saving</div>
-      <div class="opt" data-why="Averaging has no meaning here: each option acts on what the one before left">Report the average of the three, 48%</div>
-      <div class="opt" data-why="Drops two measured options that may still be worth shipping after the first">Keep the largest and delete the other two from the review</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> All three act on the same input tokens. After the layout change the router and the cache have a fifth of the spend left to work on.</div>
+<section class="slide" id="what-a-pool-can-break" data-label="Pool risks" data-lo="LO5">
+  <div class="kicker">Before the pool ships</div>
+  <h2>A shared pool trades idle hardware for three new risks</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>Noisy neighbour</h4><p class="small mb0">The call-reason tagger takes three quarters of an instance at its peak, beside a 20 ms language identifier. Load-test at the summed peak.</p></div>
+    <div class="card c-amber"><h4>One failure domain</h4><p class="small mb0">One bad deployment stops nine models. Keep the spare and roll back one model at a time.</p></div>
+    <div class="card c-cyan"><h4>Who pays</h4><p class="small mb0">The pool is one bill. Split it by each model's share of busy time, as showback did on Day 1.</p></div>
   </div>
-  <aside class="notes"><p>Answer: A. Option D is half right and loses information: the other two stay in the review as candidates, with the note that their saving after the first has not been measured.</p></aside>
+  <aside class="notes"><p>Read each model's 95th percentile in the load test, not the pool's: the pool can look healthy while its strictest model misses. Keep a model apart when its own traffic fills instances, when the register keeps its data in another environment, or when its team must deploy on its own schedule. A pool with no showback becomes a cost nobody owns.</p></aside>
+</section>
+
+<section class="slide" id="base-and-peak" data-label="Base and peak" data-lo="LO5">
+  <div class="kicker">Buying the pools</div>
+  <h2>Reserve the base that runs every hour; leave the peak on demand</h2>
+  <table class="t small">
+    <tr><th>Instances</th><th class="num">Hours a month</th><th class="num">Break-even</th><th>Buy</th></tr>
+    <tr class="hl"><td>Processor pool: the two base instances</td><td class="num">744</td><td class="num">526</td><td>reserved</td></tr>
+    <tr><td>Processor pool: the third, 14 busy hours a day</td><td class="num">434</td><td class="num">526</td><td>on demand</td></tr>
+    <tr class="hl"><td>Accelerator pool: both instances</td><td class="num">744</td><td class="num">438</td><td>reserved</td></tr>
+  </table>
+  <p class="small mt">Break-even hours are the monthly reservation over the hourly price, as in Session 1: SAR 500 / 0.95 and SAR 1,050 / 2.40.</p>
+  <aside class="notes"><p>The base is the flat demand: the instances a pool needs in its quietest hour run all 744 hours, well above break-even. The peak instance runs 14 hours a day, 434 hours a month, below the 526 at which its reservation would pay. The lab treats the busiest day as every day of the month, a cautious assumption; a real plan reads several months of hourly need, as the commitment slides of Session 1 did.</p></aside>
+</section>
+
+<section class="slide" id="four-placements" data-label="Result" data-lo="LO5">
+  <div class="kicker">Lab 3.4 · step 5</div>
+  <h2>Placement, then sharing, then the purchase</h2>
+  <table class="t small">
+    <tr><th>Placement</th><th class="num">SAR a month</th><th class="num">Against today</th></tr>
+    <tr><td>Today: one accelerator per model, on demand</td><td class="num">21,427</td><td class="num">-</td></tr>
+    <tr><td>By requirement: one instance per model</td><td class="num">11,718</td><td class="num">−45%</td></tr>
+    <tr><td>Two shared pools at peak size, on demand</td><td class="num">5,692</td><td class="num">−73%</td></tr>
+    <tr class="hl"><td>Two shared pools, base reserved</td><td class="num">3,512</td><td class="num">−84%</td></tr>
+  </table>
+  <div class="callout warn small mt"><b>Order matters.</b> A one-year reservation on twelve idle accelerators locks the waste in for a year.</div>
+  <aside class="notes"><p>From the Lab 3.4 solution run. With the assumed power draws of the lab, the month falls from about 3,482 kWh to 955: 17.7 Wh per thousand predictions before, 4.9 after. Assumed figures, labelled so; they rank the options and are not a measurement. Each step needs the one before it: sharing a pool of accelerators that nine models do not need would still be waste, and a reservation is the last step, not the first.</p></aside>
+</section>
+
+<section class="slide" id="check-placement" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Six idle accelerators</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A platform runs six small models on one accelerator instance each, busy 3% on average. Two miss their latency objective on a processor; four meet it easily. What do you do first?</p>
+    <div class="opts">
+      <div class="opt" data-why="A commitment on six idle instances locks the waste in; buying comes after placement">Reserve the six accelerator instances for a year to lower the hourly price</div>
+      <div class="opt" data-why="Busy share says nothing about latency: two models miss their objective on a processor">Move all six to processors, since 3% busy shows accelerators are not needed</div>
+      <div class="opt" data-why="A cold load of seconds breaks millisecond objectives for models that answer users">Scale every instance to zero when idle, so idle hours cost nothing</div>
+      <div class="opt" data-ok>Pool the four on processors at their summed peak, and the two on shared accelerators</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The objective decides where each model can run; the summed peak decides how many instances; the purchase comes last.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Option B is the most common wrong answer: idle hardware is a reason to share, not a proof that a processor meets the objective.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>No model and no key. The lab reads the reference results of Labs 1.1 to 3.3, so it runs for anyone who missed a lab; participants whose own numbers differ use theirs and say why. Typical problems: ranking without the floor column; a "not measured" paragraph that says nothing was left out. The last step generates the capstone scenario into labs/artifacts/capstone and takes about ten seconds. Make sure everyone leaves with a scenario chosen.</p></aside>
+  <aside class="notes"><p>No model and no key; the lab reads three small files and runs in seconds. Typical problems: placing by "neural or not" instead of the objective; sizing the pool by adding each model's peak; reserving the peak instance as well. The stretch reports energy with assumed figures. Before capstone day, point everyone to the self-study notebook on the next slide.</p></aside>
+</section>
+
+<section class="slide" id="the-review-ahead" data-label="The review" data-lo="LO6">
+  <div class="kicker">Before capstone day</div>
+  <h2>The two-page review: savings add across invoice lines, not on the same tokens</h2>
+  <ul class="bullets small">
+    <li><b>Three options</b>, each with its measured saving, its quality in both languages, its risk and energy beside cost; one option you refuse, and why.</li>
+    <li><b>One total</b> the invoice can show: a layout, a router and a cache on one assistant are measured together, never added.</li>
+    <li><b>Guided self-study:</b> <code>C_cost_review.ipynb</code> drafts the review for October and generates your scenario.</li>
+  </ul>
+  <aside class="notes"><p>The drafting moved from Day 3 to the capstone's guided self-study. In the reference run of that notebook, seven candidates from the three days are ranked: the idle node, Anis's prompt layout and Khulasa's tier hold their floors and save SAR 4,841 a month together, 59% of October; configuration B of the dispute agent saves more on the invoice and fails its floor, so the review refuses it. Two readers: the finance business partner reads the total and the owners, the platform engineer reads how each figure was measured. The template is labs/review/review_template.md.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
@@ -525,9 +538,9 @@ cost_per_request = hourly_cost / served
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>Placement, floor, then price</h4><p class="small mb0">The register first. A node is a question of utilisation against the best allowed alternative.</p></div>
     <div class="card c-cyan"><h4>The outcome is the unit</h4><p class="small mb0">Cost per resolved dispute, with the failures and the people who clean up after them.</p></div>
-    <div class="card c-coral"><h4>Two pages that ask for a decision</h4><p class="small mb0">Three measured options, one refusal, energy beside cost, and what was not measured.</p></div>
+    <div class="card c-coral"><h4>Hardware by requirement</h4><p class="small mb0">The objective picks processor or accelerator; pools sized at the summed peak; reserve only the base.</p></div>
   </div>
-  <aside class="notes"><p>Close the board of three days: an invoice explained to within 1%, SAR 4,841 a month of savings that hold their floors, one option refused, and one cost that goes up because the register says so. Then the capstone logistics on the next slide.</p></aside>
+  <aside class="notes"><p>Close the board of three days: an invoice explained to within 1%, routing and caching measured against a floor in both languages, a node and twelve small models placed by requirement and bought by their hours, and one cost that goes up because the register says so. Then the capstone logistics on the next slide.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
@@ -535,7 +548,7 @@ cost_per_request = hourly_cost / served
   <h1>Your review, defended</h1>
   <p class="lead">An unseen month, a repository with measured results, two pages, and ten minutes in which you recompute one figure while the assessor watches.</p>
   <ul class="bullets small">
-    <li>Generate your scenario and read <code>labs/capstone/README.md</code> before you start.</li>
+    <li>Work through <code>C_cost_review.ipynb</code>, generate your scenario and read <code>labs/capstone/README.md</code>.</li>
     <li>Reconcile the cost model with the invoice first: no other number can be trusted before that.</li>
     <li>Rehearse the recomputation once, with a timer.</li>
   </ul>

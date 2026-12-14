@@ -247,4 +247,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>B did not exist before day 16, and the incident day's loops are not a
 #    property of either configuration. Same period, same conditions.</details>
 #
-# **Carry forward.** The two unit costs per configuration go into the review of Lab 3.4.
+# **Carry forward.** The two unit costs per configuration go into the cost review of the capstone (`C_cost_review.ipynb`).

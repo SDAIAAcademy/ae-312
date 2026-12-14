@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ae-312",
   "code": "AE-312",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "AI Cost Engineering and Model Routing",
     "ar": "هندسة تكلفة الذكاء الاصطناعي وتوجيه النماذج"
   },
   "tagline": "Make the cost of language model applications measurable, attributable and smaller, without losing quality",
-  "description": "Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.",
+  "description": "Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving, place many small models on processors, accelerators and shared pools, and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.",
   "track": "ai-engineering",
   "level": 300,
   "badge": {
@@ -56,9 +56,9 @@
     },
     {
       "id": "LO5",
-      "text": "Decide between hosted APIs and a self-hosted open-weight model with a break-even analysis that includes utilisation and data-placement rules, given price sheets, a throughput benchmark and the operator's classification register",
+      "text": "Decide between hosted APIs and self-hosted models, and place and buy serving capacity, with break-even, utilisation, latency-objective and data-placement rules and committed against on-demand hours, given price sheets, throughput benchmarks and the operator's classification register",
       "level": "Performance",
-      "evidence": "a break-even chart and a recommendation"
+      "evidence": "a break-even chart, a placement of twelve small models and a recommendation"
     },
     {
       "id": "LO6",
@@ -415,7 +415,7 @@
     {
       "id": "day3",
       "kind": "day",
-      "title": "Host or buy, and report",
+      "title": "Host, place and buy",
       "deck": "slides/day3.html",
       "sessions": [
         {
@@ -534,42 +534,46 @@
           "summary": "The unit that decides is the outcome the business wanted, with the failures and the people who clean up after them in the cost"
         },
         {
-          "title": "The cost review",
+          "title": "Many small models: placement and pools",
           "outcomes": [
-            "Rank savings options by measured saving, quality effect and risk",
-            "Report energy per thousand requests beside cost",
-            "Draft a two-page cost review and choose the capstone scenario"
+            "Choose a processor or an accelerator for each model by its latency objective",
+            "Size a shared pool at the peak of its summed traffic, with a spare, and keep latency-bound models loaded",
+            "Reserve the flat base and buy the peak on demand"
           ],
           "lo": [
-            "LO6"
+            "LO5"
           ],
           "lab": {
             "id": "3.4",
-            "title": "The two-page cost review",
-            "summary": "Draft a two-page review with three measured savings options from the numbers of the three days, then choose the capstone scenario and generate its data.",
+            "title": "Twelve small models, one placement each",
+            "summary": "Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base.",
             "minutes": 25,
-            "href": "D3_4_cost_review.ipynb",
+            "href": "D3_4_placement.ipynb",
             "steps": [
               {
-                "text": "Collect the measured numbers of the three days",
+                "text": "Today's bill, and how busy each model is",
+                "minutes": 4
+              },
+              {
+                "text": "Which models need an accelerator",
+                "minutes": 6
+              },
+              {
+                "text": "A processor pool at the peak of the sum",
                 "minutes": 5
               },
               {
-                "text": "Three options: saving, quality effect, risk, energy",
-                "minutes": 8
+                "text": "An accelerator pool: memory and cold loads",
+                "minutes": 5
               },
               {
-                "text": "Write the two pages from the template",
-                "minutes": 7
-              },
-              {
-                "text": "Choose the capstone scenario and generate its data",
+                "text": "Reserve the base and compare the placements",
                 "minutes": 5
               }
             ],
-            "stretch": "Recompute one savings figure live, as in the defence"
+            "stretch": "Energy per thousand predictions (assumed figures)"
           },
-          "summary": "Two pages for engineering and finance: three measured options, what each does to quality, risk and energy"
+          "summary": "Twelve small models on idle accelerators: processor or accelerator by objective, shared pools sized at the summed peak, a reservation for the base only"
         }
       ],
       "subtitle": "Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review"

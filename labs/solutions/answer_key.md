@@ -92,7 +92,15 @@ resolved dispute. From day 16 without day 17: A 733 sessions, 0.917 per session,
 escalated, 5.1% of resolutions wrong, 1.125 per resolved dispute. B 748 sessions, 0.241, 65.0%, 24.9%, 10.5%, 0.371.
 With people (escalation 21, rework 55): A 6.99, B 14.86. Stretch: B minus A is 7.91, middle 95% from 5.11 to 10.70.
 
-**Lab 3.4.** Savings in SAR a month: the node 3,472.00; Fasil's configuration B 2,162.13 (fails its floor); Anis's layout
+**Lab 3.4.** Twelve accelerator instances on demand: SAR 21,427.20 a month, busy 2.1% on average, the busiest model in its
+busiest hour 24%. Three models need an accelerator (SM-03, SM-04, SM-05); nine meet their objective on a processor. One
+instance per model by requirement: SAR 11,718.00. Processor pool: peak of the summed shares 1.80, sum of the peaks 2.08;
+3 instances at the busiest hour, 4 if sized by adding the peaks, 2 at night. Accelerator pool: 3.2 GB, peak share 0.329,
+2 instances, all three kept loaded. Shared pools on demand SAR 5,691.60; base reserved and the peak on demand SAR
+3,512.30 (83.6% less). Break-even hours: processor 526.3, accelerator 437.5; the third processor instance runs 434
+hours. Stretch (assumed draw): 3,482 kWh and 17.7 Wh per thousand predictions today, 955 kWh and 4.9 Wh pooled.
+
+**Capstone self-study (`C_cost_review.ipynb`).** Savings in SAR a month: the node 3,472.00; Fasil's configuration B 2,162.13 (fails its floor); Anis's layout
 749.11; Khulasa on the small tier in-Kingdom 620.28; Anis's router 349.95; Anis's semantic cache 233.15; Khulasa's
 batch plan 101.56. The three recommended: node, layout, Khulasa's tier: SAR 4,841.39 together. Per thousand requests:
 Anis SAR 24.48 and 327 Wh, Khulasa 33.72 and 467 Wh, Fasil 109.90 and 2,257 Wh. The node: about 451 kWh in the month,

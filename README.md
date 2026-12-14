@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-312 · Level 300
 
 Make the cost of language model applications measurable, attributable and smaller, without losing quality
 
-Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.
+Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving, place many small models on processors, accelerators and shared pools, and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -32,7 +32,7 @@ Participants make the cost of language model applications measurable, attributab
 |---|---|---|---|
 | Day 1 | Where the money goes | The token cost model; Agents, retries and long contexts; Attribution and showback; Budgets and limits | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Route and cache | Own tasks, several settings; Routing and cascades; Prompt layout for prefix caching; Semantic caches and their risks | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Host or buy, and report | Self-hosting economics; Batch versus interactive; Cost per successful outcome; The cost review | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Host, place and buy | Self-hosting economics; Batch versus interactive; Cost per successful outcome; Many small models: placement and pools | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the cost review, defended |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -60,7 +60,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.1 | Day 3 · Session 1 | Break-even utilisation for self-hosting | [`D3_1_break_even.ipynb`](labs/D3_1_break_even.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb) |
 | 3.2 | Day 3 · Session 2 | The call-summary job on a batch tier | [`D3_2_batch_tier.ipynb`](labs/D3_2_batch_tier.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb) |
 | 3.3 | Day 3 · Session 3 | Cost per resolved dispute | [`D3_3_cost_per_outcome.ipynb`](labs/D3_3_cost_per_outcome.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb) |
-| 3.4 | Day 3 · Session 4 | The two-page cost review | [`D3_4_cost_review.ipynb`](labs/D3_4_cost_review.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb) |
+| 3.4 | Day 3 · Session 4 | Twelve small models, one placement each | [`D3_4_placement.ipynb`](labs/D3_4_placement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone

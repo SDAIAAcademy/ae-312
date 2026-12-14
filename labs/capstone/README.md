@@ -16,7 +16,8 @@ All data is synthetic. Use no personal data and no internal document of your ent
 | **b** | The call-summary job triples | Khulasa summarises three times as many calls, the pilot on the leased node has grown with it, and the node is leased twelve hours a night. Finance asks again whether Mawj should host the model itself. |
 | **c** | The dispute agent rolls out | Fasil handles twice as many disputes, and the cheaper configuration has been taking most of them since the second week. Billing operations reports more reopened disputes. |
 
-You choose one in Lab 3.4. The trainer may assign them so that the three are spread over the cohort.
+You choose one in the guided self-study notebook `C_cost_review.ipynb`, which first drafts a two-page review of October as a
+model. The trainer may assign the scenarios so that the three are spread over the cohort.
 
 ## Getting started
 

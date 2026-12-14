@@ -1,0 +1,88 @@
+{
+ "__frame__": [
+  {
+   "model": "SM-01",
+   "peak_rps": 29.3225,
+   "place": "processor",
+   "cap": 45,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-02",
+   "peak_rps": 20.5369444444,
+   "place": "processor",
+   "cap": 1500,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-03",
+   "peak_rps": 11.7177777778,
+   "place": "accelerator",
+   "cap": 220,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-04",
+   "peak_rps": 14.3702777778,
+   "place": "accelerator",
+   "cap": 60,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-05",
+   "peak_rps": 25.4191666667,
+   "place": "accelerator",
+   "cap": 700,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-06",
+   "peak_rps": 5.9844444444,
+   "place": "processor",
+   "cap": 300,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-07",
+   "peak_rps": 8.1952777778,
+   "place": "processor",
+   "cap": 350,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-08",
+   "peak_rps": 2.9583333333,
+   "place": "processor",
+   "cap": 250,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-09",
+   "peak_rps": 4.0944444444,
+   "place": "processor",
+   "cap": 90,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-10",
+   "peak_rps": 9.1894444444,
+   "place": "processor",
+   "cap": 12,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-11",
+   "peak_rps": 10.8566666667,
+   "place": "processor",
+   "cap": 20,
+   "own_instances": 1
+  },
+  {
+   "model": "SM-12",
+   "peak_rps": 2.0533333333,
+   "place": "processor",
+   "cap": 400,
+   "own_instances": 1
+  }
+ ]
+}

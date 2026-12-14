@@ -1,7 +1,7 @@
 # %% [markdown]
-# # Lab 3.4 · The two-page cost review
+# # Capstone self-study · The two-page cost review
 #
-# Day 3 · Session 4 (The cost review) · 25 min.
+# Guided self-study after Day 3, before the capstone · about 25 min.
 #
 # The finance business partner and the platform engineer who owns Maabar will read two pages, not eleven notebooks.
 # You collect the measured numbers of the three days, put seven candidate options in one table, keep the three
@@ -43,7 +43,7 @@ import pandas as pd
 
 import mawj as M
 
-OUT = M.lab_dir("D3_4")
+OUT = M.lab_dir("capstone_review")
 u = M.add_energy(M.add_cost(M.attribute(M.usage())))
 prod = u[u.env == "prod"]
 ENERGY = M.load_json("hosting/energy.json")
@@ -85,8 +85,8 @@ def collect():
 try:
     n = collect()
 except NotImplementedError:
-    n = M.reference("d3_4_numbers")
-M.keep("d3_4_numbers", n)
+    n = M.reference("c_review_numbers")
+M.keep("c_review_numbers", n)
 for k, v in n.items():
     print(f"  {k:24s} {v}")
 M.check(len(n) == 11 and n["gap_pct"] < 2, "eleven measured numbers, and a cost model within 2% of the invoice: without that, none of the others can be trusted")
@@ -129,8 +129,8 @@ def savings(n, prod):
 try:
     s = savings(n, prod)
 except NotImplementedError:
-    s = M.reference("d3_4_savings")
-M.keep("d3_4_savings", s)
+    s = M.reference("c_review_savings")
+M.keep("c_review_savings", s)
 full = n["full_cost_per_resolved"]
 options = pd.DataFrame([
     ("node", "Return the leased node", "none: the pilot never served production", True, "low: revisit at about ten times today's volume"),
@@ -162,8 +162,8 @@ def top_three(options):
 try:
     top = top_three(options)
 except NotImplementedError:
-    top = options[options.key.isin(M.reference("d3_4_top"))].sort_values("saving_sar_month", ascending=False)
-M.keep("d3_4_top", top.key.tolist())
+    top = options[options.key.isin(M.reference("c_review_top"))].sort_values("saving_sar_month", ascending=False)
+M.keep("c_review_top", top.key.tolist())
 print(top[["option", "saving_sar_month", "quality", "risk"]].to_string(index=False))
 M.check(top.key.tolist() == ["node", "anis_layout", "khulasa_small"], "three options that hold their floor; configuration B is not among them")
 
@@ -194,8 +194,8 @@ def per_thousand(prod):
 try:
     e = per_thousand(prod)
 except NotImplementedError:
-    e = M.reference("d3_4_per_thousand")
-M.keep("d3_4_per_thousand", e)
+    e = M.reference("c_review_per_thousand")
+M.keep("c_review_per_thousand", e)
 e = e[e.app.isin(["anis", "khulasa", "fasil"])]
 print(e.round(2).to_string(index=False))
 
@@ -212,7 +212,7 @@ energy = pd.DataFrame([("Return the leased node", node_kwh, 0.0), ("Anis: stable
 print("\n" + energy.round(1).to_string(index=False))
 print(f"\nthe node: {node_kwh:,.0f} kWh for {pilot_requests:,} pilot summaries is {1000 * node_kwh / pilot_requests:,.0f} Wh per summary; "
       f"Khulasa on the hosted medium tier: {e.set_index('app').wh_per_1k['khulasa'] / 1000:.2f} Wh per summary")
-M.keep("d3_4_energy", energy)
+M.keep("c_review_energy", energy)
 M.check(e.set_index("app").wh_per_1k.idxmax() == "fasil" and node_kwh > kh.energy_wh.sum() / 1000,
         "the agent uses the most energy per thousand requests, and the idle node more than the whole production job")
 
@@ -364,5 +364,5 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>It ranks the options and shows the idle node; it is labelled as assumed so
 #    nobody quotes it as a measurement. Replace it with the provider's figures when they exist.</details>
 #
-# **Carry forward.** `artifacts/D3_4/review.md` is the model for the two pages of your capstone, and the scenario
+# **Carry forward.** `artifacts/capstone_review/review.md` is the model for the two pages of your capstone, and the scenario
 # data is its starting point.
