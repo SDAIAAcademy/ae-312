@@ -110,8 +110,17 @@
     <tr class="hl"><td>Duplicated rules removed</td><td class="num">−23%</td><td class="num">96%</td><td class="num">94%</td></tr>
     <tr><td>Three sections, chosen from English logs</td><td class="num">−63%</td><td class="num">96%</td><td class="num">82%</td></tr>
   </table>
-  <p class="small mt">Rerun the same 100 tasks in each language before a trim ships.</p>
   <aside class="notes"><p>From the Lab 2.1 solution run, on recorded outputs of the medium tier without reasoning. The first trim removes the list of rules by topic, which repeated the fee and working days of every policy section: 21% less per task, the floor held. The second kept only the three sections cited most in English conversations: 58% less per task, and 41 of 50 in Arabic. Measured in English alone it looks free. The same rule holds for any change of the prompt: a new layout (Session 3), new instructions, a new tier.</p></aside>
+</section>
+
+<section class="slide" id="what-to-trim" data-label="What to trim" data-lo="LO3">
+  <div class="kicker">Prompt trimming</div>
+  <h2>Cut text paid at the full price; keep what one language needs</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Cut first</h4><p class="small mb0">Repeated rules, sections no task cites, history the question does not use.</p></div>
+    <div class="card c-coral"><h4>Test before cutting</h4><p class="small mb0">Examples only one language relies on; text the cache already makes cheap.</p></div>
+  </div>
+  <aside class="notes"><p>Two traps beside the language one. Cached text is billed at about a tenth of the input price, so cutting 1,000 cached tokens saves what 100 uncached tokens do. A trim can also push the stable prefix below the provider's caching minimum, which raises the bill. And a cut saves less than its share of tokens because the output does not change: in Lab 2.1, 23% fewer input tokens and 21% less per task. Whatever is cut, the same tasks run again in each language before the prompt ships.</p></aside>
 </section>
 
 <section class="slide" id="one-task-is-two-points" data-label="Noise" data-lo="LO3">
