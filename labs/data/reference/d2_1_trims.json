@@ -1,0 +1,28 @@
+{
+ "__frame__": [
+  {
+   "prompt": "dedup",
+   "input_tokens": 6042.45,
+   "sar_per_task": 0.02025879,
+   "en": 0.96,
+   "ar": 0.94,
+   "meets_floor": true
+  },
+  {
+   "prompt": "full",
+   "input_tokens": 7861.97,
+   "sar_per_task": 0.02574099,
+   "en": 0.96,
+   "ar": 0.94,
+   "meets_floor": true
+  },
+  {
+   "prompt": "top3",
+   "input_tokens": 2883.6,
+   "sar_per_task": 0.01082688,
+   "en": 0.96,
+   "ar": 0.82,
+   "meets_floor": false
+  }
+ ]
+}

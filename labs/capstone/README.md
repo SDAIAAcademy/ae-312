@@ -1,7 +1,8 @@
 # Capstone · The cost review, defended
 
-The capstone is individual. You receive **another month at Mawj Telecom**: the same three applications on the same
-gateway, with other volumes, another incident and another seed. Nothing you measured in the three teaching days
+The capstone is individual. You receive **another month at the case organisation**, the regional mobile and fibre
+operator of the labs: the same three applications on the same gateway, with other volumes, another incident and
+another seed. Nothing you measured in the three teaching days
 carries over. You publish a **public repository** with a notebook, its measured results and a **two-page cost
 review** with three savings options. Then you defend it in a **ten-minute live defence**: you recompute one savings
 figure the assessor picks, and you explain one routing decision the assessor selects.
@@ -12,11 +13,12 @@ All data is synthetic. Use no personal data and no internal document of your ent
 
 | | Scenario | What changed |
 |---|---|---|
-| **a** | The care assistant doubles | A campaign doubles the traffic of Anis for the month. A larger share of the spend bypasses the gateway, and the incident falls early in the month. |
-| **b** | The call-summary job triples | Khulasa summarises three times as many calls, the pilot on the leased node has grown with it, and the node is leased twelve hours a night. Finance asks again whether Mawj should host the model itself. |
-| **c** | The dispute agent rolls out | Fasil handles twice as many disputes, and the cheaper configuration has been taking most of them since the second week. Billing operations reports more reopened disputes. |
+| **a** | The care assistant doubles | A campaign doubles the traffic of the care assistant for the month. A larger share of the spend bypasses the gateway, and the incident falls early in the month. |
+| **b** | The call-summary job triples | The call-summary job summarises three times as many calls, the pilot on the leased node has grown with it, and the node is leased twelve hours a night. Finance asks again whether the operator should host the model itself. |
+| **c** | The dispute agent rolls out | The dispute agent handles twice as many disputes, and the cheaper configuration has been taking most of them since the second week. Billing operations reports more reopened disputes. |
 
-You choose one in Lab 3.4. The trainer may assign them so that the three are spread over the cohort.
+You choose one in the guided self-study notebook `C_cost_review.ipynb`, which first drafts a two-page review of October as a
+model. The trainer may assign the scenarios so that the three are spread over the cohort.
 
 ## Getting started
 
@@ -29,12 +31,12 @@ Point the course helpers at your scenario before you import them:
 
 ```python
 import os
-os.environ["MAWJ_DATA"] = "../my-review/data"   # the folder make_scenario.py wrote
-import mawj as M                                  # M.usage(), M.invoice(), M.add_cost(...) now read your month
+os.environ["AE312_DATA"] = "../my-review/data"   # the folder make_scenario.py wrote
+import telecom as M                                  # M.usage(), M.invoice(), M.add_cost(...) now read your month
 ```
 
 The scenario has **no reference state and no check cells**: `M.reference` has nothing to return. You write your own
-checks. The helpers (`mawj.py`, `maabar.py`) and the price sheet are the same as in the labs.
+checks. The helpers (`telecom.py`, `gateway.py`) and the price sheet are the same as in the labs.
 
 ## Minimum requirements
 

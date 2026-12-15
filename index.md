@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-312/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 3 teaching days + capstone day · 21 hours · Level 300
 
 Make the cost of language model applications measurable, attributable and smaller, without losing quality
 
-Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.
+Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving, place many small models on processors, accelerators and shared pools, and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
@@ -23,7 +23,7 @@ Participants make the cost of language model applications measurable, attributab
 
 ## The case study
 
-**Mawj Telecom.** Mawj Telecom is a fictional regional mobile and fibre operator that runs three applications behind one model gateway, Maabar: Anis, a bilingual care assistant; Khulasa, a job that summarises calls; and Fasil, an agent that handles billing disputes. Participants work as its AI cost engineer on one month of synthetic gateway logs (about 97,000 rows), a provider invoice, a key register, price sheets, 100 labelled tasks per application and a data classification register, all generated with a fixed seed and holding no real personal data.
+**A regional mobile and fibre operator.** The case organisation is a fictional regional mobile and fibre operator that runs three applications behind one model gateway: a bilingual care assistant, a job that summarises calls, and an agent that handles billing disputes. Participants work as its AI cost engineer on one month of synthetic gateway logs (about 97,000 rows), a provider invoice, a key register, price sheets, 100 labelled tasks per application and a data classification register, all generated with a fixed seed and holding no real personal data.
 
 ## The course
 
@@ -59,17 +59,17 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day2.md
 - **Session 1: Own tasks, several settings**
   - Write a code grader for the care assistant and score six configurations
   - Report quality, latency and cost per task, split by language
-  - Check supplied results against a live rerun of ten tasks
+  - Validate a shorter prompt in both languages, and check supplied results against a live rerun
   - [Lab 2.1: Three tiers, two reasoning settings, your own tasks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
 - **Session 2: Routing and cascades**
   - Build a cascade with a quality check that needs no label and a fallback on errors
   - Measure cost per successful outcome, failed first attempts included
-  - Write a router configuration that keeps the floor in Arabic and English
+  - Write a router configuration that keeps the floor in Arabic and English, judged on the traffic it keeps on the cheap tier
   - [Lab 2.2: A two-tier router with a quality check (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb)
 - **Session 3: Prompt layout for prefix caching**
   - Explain how a prefix cache matches and how long it keeps an entry
   - Find what breaks the shared prefix of two prompts
-  - Measure hit rate, cost and time to first token before and after a new layout
+  - Measure hit rate, cost, time to first token and total time before and after a new layout
   - [Lab 2.3: Prompt layout for prefix reuse (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb)
 - **Session 4: Semantic caches and their risks**
   - Measure hit rate and wrong-answer rate of a semantic cache at several thresholds
@@ -77,7 +77,7 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day2.md
   - Write the isolation test that proves it
   - [Lab 2.4: A semantic cache and its wrong answers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb)
 
-### Day 3: Host or buy, and report
+### Day 3: Host, place and buy
 
 Slides: https://sdaiaacademy.github.io/ae-312/slides/day3.md
 
@@ -96,11 +96,11 @@ Slides: https://sdaiaacademy.github.io/ae-312/slides/day3.md
   - Compute cost per request, per session and per resolved dispute
   - Compare two configurations at a quality floor, human escalations included
   - [Lab 3.3: Cost per resolved dispute (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
-- **Session 4: The cost review**
-  - Rank savings options by measured saving, quality effect and risk
-  - Report energy per thousand requests beside cost
-  - Draft a two-page cost review and choose the capstone scenario
-  - [Lab 3.4: The two-page cost review (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb)
+- **Session 4: Many small models: placement and pools**
+  - Choose a processor or an accelerator for each model by its latency objective
+  - Size a shared pool at the peak of its summed traffic, with a spare, and keep latency-bound models loaded
+  - Reserve the flat base and buy the peak on demand
+  - [Lab 3.4: Twelve small models, one placement each (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
 
 ### Capstone: Capstone: the cost review, defended
 
@@ -126,7 +126,7 @@ A cost review of an unseen scenario: a public repository with the notebook, meas
 - **LO2** Configure attribution, budgets and limits per team, application and environment on a model gateway, given three applications sharing one gateway (Applied) Evidence: a showback table and a replayed spike that trips the hard limit
 - **LO3** Evaluate model tiers, reasoning settings and a routing policy on the operator's own tasks, choosing by cost per successful outcome at a fixed quality floor, given 100 labelled tasks per application (Performance) Evidence: a results table and a router configuration with its measured savings
 - **LO4** Measure how prefix and semantic caching change cost, latency and answer correctness, including isolation between customers, given replayed traffic for the care assistant (Applied) Evidence: hit rates, a wrong-answer rate and a passing cross-customer isolation test
-- **LO5** Decide between hosted APIs and a self-hosted open-weight model with a break-even analysis that includes utilisation and data-placement rules, given price sheets, a throughput benchmark and the operator's classification register (Performance) Evidence: a break-even chart and a recommendation
+- **LO5** Decide between hosted APIs and self-hosted models, and place and buy serving capacity, with break-even, utilisation, latency-objective and data-placement rules and committed against on-demand hours, given price sheets, throughput benchmarks and the operator's classification register (Performance) Evidence: a break-even chart, a placement of twelve small models and a recommendation
 - **LO6** Deliver a cost review with three measured savings options to engineering and finance stakeholders, given an unseen capstone scenario (Performance) Evidence: a notebook and a two-page review reporting energy beside cost, defended in ten minutes
 
 ## Tools
@@ -194,4 +194,4 @@ A cost review of an unseen scenario: a public repository with the notebook, meas
 
 SDAIA Academy · AI Engineering Track · AI Cost Engineering and Model Routing
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 3c56c7b
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit f8e1d2f

@@ -1,0 +1,9 @@
+{
+ "synthetic": true,
+ "app": "assistant",
+ "tier": "tier-m",
+ "reasoning": "off",
+ "full": "the instructions of version 7, as in outputs.jsonl.gz",
+ "dedup": "the list of rules by topic removed: it repeated the fee and the working days of every policy section",
+ "top3": "only the three policy sections cited most often in English conversations kept"
+}

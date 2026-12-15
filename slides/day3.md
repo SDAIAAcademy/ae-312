@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -11,11 +11,11 @@ source: "https://sdaiaacademy.github.io/ae-312/slides/day3.html"
 
 # AI Cost Engineering and Model Routing
 
-## Day 3: Host or buy, and report
+## Day 3: Host, place and buy
 
 Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review
 
-#### [day3#title] Host or buy, and report
+#### [day3#title] Host, place and buy
 
 *SDAIA Academy · AI Cost Engineering and Model Routing*
 
@@ -23,22 +23,22 @@ Day 3: Self-hosting against API prices after the data rules, a batch tier, cost 
 
 AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs · AE-312
 
-#### [day3#agenda] Host or buy, and report
+#### [day3#agenda] Host, place and buy
 
 *Today*
 
 - **Session 1 · Self-hosting economics**: A leased accelerator costs the same used or idle: self-hosting is a question of utilisation, after the data rules
 - **Session 2 · Batch versus interactive**: Work that can wait costs half: what waiting means for a job, and which requests cannot wait
 - **Session 3 · Cost per successful outcome**: The unit that decides is the outcome the business wanted, with the failures and the people who clean up after them in the cost
-- **Session 4 · The cost review**: Two pages for engineering and finance: three measured options, what each does to quality, risk and energy
+- **Session 4 · Many small models: placement and pools**: Twelve small models on idle accelerators: processor or accelerator by objective, shared pools sized at the summed peak, a reservation for the base only
 
 #### [day3#review-day-2] A hit rate of zero
 
 *Review of Day 2*
 
-**Question:** An assistant sends 8,400 tokens per request, 8,000 of them identical for every customer. The provider reports no cached tokens. The prompt begins with the current time in seconds. What do you change first?
+**Question:** An assistant's prompt of 8,400 tokens has 8,000 identical for every customer, yet nothing is cached. It begins with the current time in seconds. What do you change first?
 
-- A. Move the time to the end of the prompt, so the identical part comes first
+- A. Move the time to the end, so the identical part comes first
 - B. Add a semantic cache in front of the model
 - C. Shorten the instructions to 6,000 tokens
 - D. Ask the provider for a longer cache lifetime
@@ -59,23 +59,23 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 | Dataset | Application | Classification | Placement rule | Transfer assessment |
 | --- | --- | --- | --- | --- |
-| Plan sheet and policy sections | Anis | Public | any region | not needed |
-| Profile line and chat history | Anis | Restricted | in-Kingdom, or outside with an approved assessment | approved |
-| Call transcripts | Khulasa | Restricted | in-Kingdom, or outside with an approved assessment | not approved |
-| Itemised bills and payment records | Fasil | Restricted | in-Kingdom, or outside with an approved assessment | not approved |
-| Dispute decisions and refunds | Fasil | Restricted | in-Kingdom only | not applicable |
+| Plan sheet, policy text | Care assistant | Public | any region | - |
+| Profile, chat history | Care assistant | Restricted | in-Kingdom, or outside if assessed | approved |
+| Call transcripts | Call-summary job | Restricted | in-Kingdom, or outside if assessed | not approved |
+| Bills and payments | Dispute agent | Restricted | in-Kingdom, or outside if assessed | not approved |
+| Dispute decisions | Dispute agent | Restricted | in-Kingdom only | - |
 
-Mawj's classification register, kept by the data protection officer. Synthetic, like every file of the case.
+The data protection officer's register; synthetic, like the whole case.
 
 #### [day3#what-the-register-rules-out] October's placement of two applications is not allowed
 
 *Reading the register against the log*
 
-- **Anis.** Global region or in-Kingdom: its transfer assessment was approved in September.
-- **Khulasa.** In-Kingdom only. In October every transcript went to the global region.
-- **Fasil.** In-Kingdom only. In October every bill went to the global region.
+- **Care assistant.** Either region: its transfer assessment is approved.
+- **Call-summary job.** In-Kingdom only; in October, the global region.
+- **Dispute agent.** In-Kingdom only; in October, the global region.
 
-> **A cost review can raise a cost.** The in-Kingdom region is priced 30% above the global one on Mawj's sheet. Moving Fasil adds about SAR 755 a month, and it is not an option to decline.
+> **A cost review can raise a cost.** The in-Kingdom region costs 30% more: moving the dispute agent adds about SAR 755 a month, and is not optional.
 
 #### [day3#a-node-bills-hours] A leased accelerator bills hours, used or idle
 
@@ -83,15 +83,15 @@ Mawj's classification register, kept by the data protection officer. Synthetic, 
 
 - **14.00** SAR an hour, on demand
 - **8.33** SAR an hour, reserved for the month (SAR 6,200)
-- **3.36** SAR an hour of operations (SAR 2,500 a month of an engineer's time)
+- **3.36** SAR an hour of operations (SAR 2,500 a month)
 
-An API bills tokens: no traffic, no bill. A node bills time: the cost per request is the hourly cost divided by the requests served in that hour.
+Synthetic prices of the case. An API bills tokens; a node bills time, divided over the requests it serves.
 
-#### [day3#commit-or-on-demand] A commitment is paid every month of its term; on-demand hours only when leased
+#### [day3#commit-or-on-demand] A commitment is paid every month; on-demand hours only when leased
 
 *Committed capacity*
 
-A parallel team, not Mawj. A node costs SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commitment.
+Another team: SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commitment.
 
 | Workload | Leased hours, last six months | Lowest | Average |
 | --- | --- | --- | --- |
@@ -99,9 +99,9 @@ A parallel team, not Mawj. A node costs SAR 20 an hour on demand, or SAR 8,400 a
 | B · evaluation runs | 610, 150, 520, 90, 380, 330 | 90 | 347 |
 | C · a model being retired | 560, 510, 455, 430, 390, 350 | 350 | 449 |
 
-Which workload should take the commitment for the next twelve months?
+Which one should commit for twelve months?
 
-#### [day3#commitment-break-even] Commit when every month of the term stays above the break-even hours
+#### [day3#commitment-break-even] Commit when every month of the term stays above break-even
 
 *The break-even calculation*
 
@@ -112,12 +112,12 @@ break_even_hours = commitment_per_month / on_demand_per_hour
 ```
 
 - **A:** lowest month 470. Commit: six months cost SAR 50,400, not 58,580.
-- **B:** average 347. On demand: two busy months do not pay for four quiet ones.
+- **B:** four months under 420. On demand.
 - **C:** falling to 350. On demand: SAR 8,400 a month for SAR 7,000 of hours.
 
-> **Stable means above break-even for the whole term.** Commit the hours you are sure of; buy the peaks on demand.
+> **Commit the hours you are sure of** for the whole term; buy the peaks on demand.
 
-#### [day3#capacity-at-the-objective] Capacity is what the node serves while it still meets the latency objective
+#### [day3#capacity-at-the-objective] Capacity is what the node serves within the latency objective
 
 *The throughput benchmark*
 
@@ -129,7 +129,7 @@ break_even_hours = commitment_per_month / on_demand_per_hour
 | 32 | 84.0 | 26.0 s |
 | 64 | 96.0 | 48.0 s |
 
-Objective: 95% of summaries within 20 seconds. Capacity at the objective: **3,600 an hour**. A nightly job with no objective can take 5,760.
+Objective: 95% within 20 seconds, so **3,600 an hour**. A nightly job with no objective can take 5,760.
 
 #### [day3#cost-against-utilisation] Cost per request falls with utilisation, and only with utilisation
 
@@ -150,7 +150,7 @@ cost_per_request = hourly_cost / served
 | 50% | 0.0065 |
 | 90% | 0.0036 |
 
-Reserved node with operations, SAR 11.69 an hour. The API price of the same summary: SAR 0.0434 on the medium tier and 0.0087 on the small tier, both in-Kingdom.
+Reserved node with operations: SAR 11.69 an hour. The same summary by API, in-Kingdom: 0.0434 medium, 0.0087 small.
 
 #### [day3#break-even] Break-even depends on which API price the node has to beat
 
@@ -163,9 +163,9 @@ Reserved node with operations, SAR 11.69 an hour. The API price of the same summ
 | Small tier, global | 48.6% | 1,302,000 | 51.9 |
 | Small tier, in-Kingdom | 37.4% | 1,002,000 | 39.9 |
 
-> **Compare with the right alternative.** Yesterday the small tier passed Khulasa's floor. The node has to beat that price, and it needs forty times today's volume to do it.
+> **Compare with the right alternative.** The small tier passed the call-summary job's floor: the node must beat it, at forty times today's volume.
 
-#### [day3#khulasa-four-options] Four options for Khulasa: placement, floor, then price
+#### [day3#summary-four-options] Four options for the call-summary job: placement, floor, then price
 
 *Lab 3.1 · step 4*
 
@@ -176,22 +176,22 @@ Reserved node with operations, SAR 11.69 an hour. The API price of the same summ
 | API, small tier, in-Kingdom | 218 | 92% | yes |
 | Self-hosted, reserved node with operations | 8,700 | 94% | yes |
 
-Floor: 92% in each language. The recommendation: the small tier in the in-Kingdom region, SAR 218 a month, with no margin in Arabic.
+Recommended: the small tier, in-Kingdom, SAR 218 a month, exactly at the floor in Arabic.
 
-#### [day3#when-to-host-anyway] Three reasons to host that the chart does not show, and three costs
+#### [day3#when-to-host-anyway] Three reasons to host that the chart misses, and three costs
 
 *Beyond the break-even*
 
-- **Reasons.** A dataset no outside processor may see. A latency or availability need the provider does not meet. Steady volume near the node's capacity, day and night.
-- **Costs.** The open-weight model has to pass the same floor, in both languages. Someone operates it. Every new model release reopens the comparison.
+- **Reasons.** Data no outside processor may see; a latency or availability need; steady volume near capacity.
+- **Costs.** The open model must pass the floor in both languages; someone runs it; releases reopen the comparison.
 
-> **Write the conditions down.** "API today; revisit at 200,000 summaries a month or if the classification changes" is a recommendation. "Self-hosting is too expensive" is not.
+> **Write the conditions down.** "API today; revisit at 200,000 summaries a month" is a recommendation.
 
 #### [day3#check-break-even] A node at 15%
 
 *Checkpoint*
 
-**Question:** A team's leased node runs at 15% utilisation. Its break-even against the API tier the team uses today is 10%. A cheaper tier passed the quality floor last week; against it the break-even is 45%. What do you recommend?
+**Question:** A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?
 
 - A. Keep the node: it is above its break-even
 - B. Lease a second node to bring the cost per request down
@@ -226,21 +226,19 @@ Fill a cost model for serving an open-weight model and find break-even utilisati
 
 *Batch tiers*
 
-- You submit a file of requests; the provider answers them when it has spare capacity.
-- The published terms of the large providers: **half the price**, results **within 24 hours**.
-- No streaming and no conversation: each request stands alone and is matched to its answer by an identifier you set.
+- You submit a file of requests; the provider answers when it has capacity.
+- Large providers' published terms: **half the price**, results **within 24 hours**.
+- No streaming: each request stands alone, matched to its answer by an identifier.
 
-- **At Mawj.** Khulasa summarises a call after it has ended. Nobody is waiting on the line. It has run on the interactive tier since its first day.
+- **At the operator.** The call-summary job summarises ended calls; nobody waits. It has always run on the interactive tier.
 
-#### [day3#the-month-on-batch] The same month on the batch tier: half, and the failed attempts disappear
+#### [day3#the-month-on-batch] The same month on the batch tier: half, and no failed attempts
 
 *Lab 3.2 · steps 1 and 2*
 
-- **1,132** SAR, 26,000 calls on the interactive tier, in-Kingdom
+- **1,132** SAR, 26,000 calls, interactive tier, in-Kingdom
 - **561** SAR, the same calls on the batch tier
 - **546** failed interactive attempts that were billed: SAR 10
-
-A batch has no client waiting, so no client times out and pays for an answer it never read.
 
 #### [day3#within-24-hours] The promise is a ceiling; what you plan with is a distribution
 
@@ -250,9 +248,9 @@ A batch has no client waiting, so no client times out and pays for an answer it 
 - **2 h 43** 95th percentile
 - **6 h 49** the longest of the month
 
-> **What goes wrong.** A team tests one batch, sees it finish in half an hour and promises that to the business. One batch in twenty takes more than five times as long.
+> **What goes wrong.** One test batch finishes in half an hour and becomes the promise; one in twenty takes five times as long.
 
-#### [day3#turnaround] Turnaround is the wait for the next submission plus the completion time
+#### [day3#turnaround] Turnaround is the wait to submit plus the completion time
 
 *Lab 3.2 · step 3*
 
@@ -262,46 +260,46 @@ A batch has no client waiting, so no client times out and pays for an answer it 
 | Every 4 hours | 2.6 h | 4.6 h | 100% |
 | Once a day | 11.1 h | 15.9 h | 58% |
 
-The contact-centre analytics lead's need: a summary in the customer's record within 12 hours of the call. The price is the same under all three schedules.
+The need: a summary in the customer's record within 12 hours. The price is the same for all three.
 
 #### [day3#what-cannot-wait] Split the workload: 8% of the calls cannot wait
 
 *Lab 3.2 · step 4*
 
-1. **Urgent · 7.8%** complaints flagged for a call back: interactive tier, answer in seconds
+1. **Urgent · 7.8%** complaints flagged for a call back: interactive tier
 2. **The rest · 92.2%** batch tier, submitted every 4 hours
 3. **SAR 605 a month** 47% less than interactive, every summary on time
 
-> **The headline discount is a ceiling.** What you save is the discount times the share of work that can wait.
+> **The headline discount is a ceiling:** the saving is the discount times the share that can wait.
 
 #### [day3#stacking-discounts] Discounts stack only on the tokens they both touch
 
 *Lab 3.2 · stretch*
 
-- Batch halves every token. A cached prefix discounts the **stable part of the input** only.
-- Khulasa's stable part is its instructions: about 1,000 tokens, **10% of an average prompt**. The transcript is the rest and never repeats.
-- Batch plus cache: **7.8% more** off the batch price. Worth an afternoon, and it does not change the decision.
+- Batch halves every token; a cached prefix only the **stable input**.
+- The call-summary job's stable part, its instructions, is **10% of a prompt**; the transcript never repeats.
+- Batch plus cache: **7.8% more** off the batch price.
 
-- **Compare with Anis.** Nearly all of Anis's prompt is stable, and the layout change saved 82%. The same technique, a different prompt, a different answer.
+- **Compare with the care assistant.** Nearly all of the care assistant's prompt is stable: the layout saved 82%.
 
 #### [day3#batch-in-operation] A batch job needs the same controls as an interactive one
 
 *Before it ships*
 
-- **Attribution.** The batch carries the tags of its application, or its spend lands in "unallocated" on the showback.
-- **Budget.** One submitted file can hold a day's spend. The budget is checked before submission, not per request.
-- **Partial results.** Some requests of a batch fail or expire. The job resubmits those, and counts them.
+- **Attribution.** Tag the batch with its application, or it lands in "unallocated".
+- **Budget.** One file can hold a day's spend: check the budget before submission.
+- **Partial results.** Some requests fail or expire: resubmit them, and count them.
 
 #### [day3#check-batch] A report by the morning
 
 *Checkpoint*
 
-**Question:** A job classifies 40,000 tickets a day. Its report is read the next morning, and 5% of the tickets are outage reports that an engineer must see within minutes. The batch tier costs half. What do you propose?
+**Question:** A job classifies 40,000 tickets a day for a report read next morning; 5% are outage reports an engineer must see within minutes. The batch tier costs half. What do you propose?
 
 - A. Move every ticket to the batch tier, submitted once a day
 - B. Keep every ticket on the interactive tier
 - C. Move every ticket to the batch tier, submitted every five minutes
-- D. Outage reports interactive, the rest in batches timed so the report is ready by the morning
+- D. Outage reports interactive; the rest in batches finished by the morning
 
 #### [day3#lab-3-2] The call-summary job on a batch tier
 
@@ -327,7 +325,7 @@ Move the call-summary job to a batch tier and recompute cost and turnaround unde
 - Compute cost per request, per session and per resolved dispute
 - Compare two configurations at a quality floor, human escalations included
 
-#### [day3#three-denominators] The same money over three denominators gives three different stories
+#### [day3#three-denominators] The same money over three denominators tells three stories
 
 *The unit that decides*
 
@@ -335,9 +333,9 @@ Move the call-summary job to a batch tier and recompute cost and turnaround unde
 - **0.79** SAR per session
 - **1.05** SAR per dispute resolved correctly
 
-The billing operations lead, who owns Fasil, does not buy requests. He needs disputes resolved, correctly. The unit of the review is the outcome the business wanted.
+The dispute agent's owner, the billing operations lead, buys correct resolutions, not requests. The unit is the outcome the business wanted.
 
-#### [day3#what-did-not-join] Cost and outcomes live in two systems, and the join never matches completely
+#### [day3#what-did-not-join] Cost and outcomes live in two systems that never join completely
 
 *Lab 3.3 · step 1*
 
@@ -349,9 +347,9 @@ The billing operations lead, who owns Fasil, does not buy requests. He needs dis
 | Sessions without an outcome | 124 |
 | Outcomes without a session | 60 |
 
-- The 124 unreviewed sessions cost **SAR 85.82**. They were paid for.
-- Cost in and outcome out makes the unit cost look worse; both out makes it look better.
-- Choose one, say which, and report the other number beside it.
+- The 124 unreviewed sessions were paid: **SAR 85.82**.
+- Cost in, outcome out looks worse; both out looks better.
+- Choose one, say which, show the other.
 
 #### [day3#two-configurations] On the invoice, configuration B resolves a dispute for a third of the price
 
@@ -362,9 +360,9 @@ The billing operations lead, who owns Fasil, does not buy requests. He needs dis
 | A · large tier, high reasoning | 733 | 0.917 | 81.4% | 1.125 |
 | B · medium tier, high reasoning | 748 | 0.241 | 65.0% | 0.371 |
 
-Same period for both: from the day B started, without the incident day. B has taken half of the sessions since then.
+Same period: from B's first day, incident day excluded.
 
-#### [day3#the-floor-in-production] B resolves fewer disputes, escalates twice as many and gets more of them wrong
+#### [day3#the-floor-in-production] B resolves fewer disputes, escalates twice as many and gets more wrong
 
 *The quality floor, in production*
 
@@ -375,9 +373,9 @@ Same period for both: from the day B started, without the incident day. B has ta
 | A · wrong, of those it resolved | 5.1% |
 | B · wrong, of those it resolved | 10.5% |
 
-The billing operations lead's floor for production: at most 6% of the disputes the agent resolves may be resolved wrongly. A holds it. B does not.
+The owner's floor: at most 6% of resolved disputes wrong. A holds it; B does not.
 
-#### [day3#the-people-in-the-cost] With the people who handle its failures, the cheaper configuration costs twice as much
+#### [day3#the-people-in-the-cost] With the people who handle failures, the cheaper configuration costs twice as much
 
 *Lab 3.3 · step 4*
 
@@ -387,27 +385,27 @@ The billing operations lead's floor for production: at most 6% of the disputes t
 | With escalations and rework, SAR | 6.99 | 14.86 |
 | The model's share of the total | 16% | 2% |
 
-- **What a failure costs.** An escalated dispute is handled by a person: SAR 21. A wrong resolution comes back and is reworked: SAR 55. Figures from billing operations.
+- **What a failure costs.** An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.
 
-> **A review that stops at the invoice would have recommended B.** The saving moves to another team's budget, doubled.
+> **A review that stops at the invoice recommends B**, and doubles another team's cost.
 
-#### [day3#choosing-the-outcome] Choose the outcome with the owner of the application, before you measure
+#### [day3#choosing-the-outcome] Choose the outcome with the application's owner, before measuring
 
 *For your own applications*
 
 | Application | A request is | The outcome is | Who records it |
 | --- | --- | --- | --- |
-| Anis | one answer | a conversation closed without a call to an agent | the contact centre |
-| Khulasa | one summary | a summary an agent used without editing | the customer record tool |
-| Fasil | one step | a dispute resolved correctly | the billing review |
+| Care assistant | one answer | a conversation closed without an agent | the contact centre |
+| Call-summary job | one summary | a summary used unedited | the record tool |
+| Dispute agent | one step | a dispute resolved correctly | the billing review |
 
-> **No outcome recorded, no unit cost.** When nobody records the outcome, the first recommendation of the review is to start recording it.
+> **No outcome recorded, no unit cost:** then the first recommendation is to record it.
 
 #### [day3#check-cost-per-outcome] Half the price per session
 
 *Checkpoint*
 
-**Question:** A new configuration of an agent costs SAR 0.40 per session against 0.80 today. It completes 60% of sessions correctly against 80%, and each failed session is finished by a person at SAR 10. Which costs less per correctly completed task, people included?
+**Question:** A new agent configuration costs SAR 0.40 a session against 0.80 today, and completes 60% correctly against 80%. A person finishes each failure at SAR 10. Which costs less per correct task, people included?
 
 - A. The new one: it costs half per session
 - B. Today's: about SAR 3.50 against about SAR 7.30
@@ -428,124 +426,140 @@ Join cost with evaluation outcomes and report cost per resolved dispute for two 
 - [ ] Add the cost of human escalations (6 min)
 - [ ] ✱ Stretch: An interval for the difference, by resampling sessions
 
-### Session 4: The cost review
+### Session 4: Many small models: placement and pools
 
-#### [day3#s4] The cost review
+#### [day3#s4] Many small models: placement and pools
 
 *Session 4*
 
-- Rank savings options by measured saving, quality effect and risk
-- Report energy per thousand requests beside cost
-- Draft a two-page cost review and choose the capstone scenario
+- Choose a processor or an accelerator for each model by its latency objective
+- Size a shared pool at the peak of its summed traffic, with a spare, and keep latency-bound models loaded
+- Reserve the flat base and buy the peak on demand
 
-#### [day3#two-readers] Two pages, two readers, one decision
+#### [day3#twelve-small-models] Twelve small models, each on its own accelerator, all month
 
-*The cost review*
+*The data science platform*
 
-- **Finance business partner.** Reads the total, the three actions and their owners. Asks: is the saving real, and when does it show on the invoice?
-- **Platform engineer.** Reads how each figure was measured. Asks: on which traffic, at which floor, and what was not measured?
+- **21,427** SAR a month, twelve instances on demand
+- **2.1%** busy, on average
+- **24%** the busiest model in its busiest hour
 
-> **The review asks for a decision.** It names the actions, an owner for each, and what will be checked a month later.
+A language identifier, an embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.
 
-#### [day3#seven-candidates] Seven candidates from three days, ranked by what they save
+#### [day3#requirement-first] The latency objective picks the hardware, not the habit
 
-*Lab 3.4 · step 2*
+*Processor or accelerator*
 
-| Candidate | SAR a month | % of the invoice | Holds its floor |
+| Model | Objective | Processor | Accelerator | Place |
+| --- | --- | --- | --- | --- |
+| Churn score, boosted trees | 200 ms | 9 ms | 8 ms | processor |
+| Intent classifier, small encoder | 100 ms | 22 ms | 6 ms | processor |
+| Abuse filter, encoder | 40 ms | 65 ms | 5 ms | accelerator |
+| Passage reranker | 80 ms | 310 ms | 24 ms | accelerator |
+
+Synthetic benchmark: 95th percentile, one request at a time. Nine of twelve meet their objective on a processor; size each as in AE-205.
+
+#### [day3#peak-of-the-sum] Size a shared pool at the peak of the sum, not the sum of the peaks
+
+*One processor pool for nine models*
+
+- **9** instances, one per model
+- **4** sum of the peaks, 2.08, plus a spare
+- **3** peak of the sum, 1.80, plus a spare
+
+Call-centre models peak in the morning, chat models in the evening. Each instance holds all nine: 2.1 GB of 32.
+
+#### [day3#one-accelerator-pool] Three models share two accelerators, and all three stay loaded
+
+*One accelerator pool for three models*
+
+- **Memory:** 3.2 GB of 24.
+- **Load:** a third of an instance at the summed peak; one plus a spare.
+- **Cold load:** 5 to 9 seconds, against objectives of 40 to 80 ms.
+
+> **Scale to zero only what can wait:** a batch job, not a model on a chat's path.
+
+#### [day3#what-a-pool-can-break] A shared pool trades idle hardware for three new risks
+
+*Before the pool ships*
+
+- **Noisy neighbour.** A tagger at three quarters of an instance beside a 20 ms language identifier: load-test at the summed peak.
+- **One failure domain.** One bad deployment stops nine models: roll back one at a time.
+- **Who pays.** One bill: split it by each model's busy time, as in Day 1's showback.
+
+#### [day3#base-and-peak] Reserve the base that runs every hour; leave the peak on demand
+
+*Buying the pools*
+
+| Instances | Hours a month | Break-even | Buy |
 | --- | --- | --- | --- |
-| Return the leased node | 3,472 | 42.1 | yes |
-| Fasil: configuration B for every dispute | 2,162 | 26.2 | no |
-| Anis: stable prompt layout | 749 | 9.1 | yes, to be retested |
-| Khulasa: small tier, in-Kingdom | 620 | 7.5 | yes, at the floor in Arabic |
-| Anis: router, Arabic direct to the medium tier | 350 | 4.2 | yes |
-| Anis: scoped semantic cache | 233 | 2.8 | yes |
-| Khulasa: batch every 4 hours | 102 | 1.2 | yes |
+| Processor pool: the two base instances | 744 | 526 | reserved |
+| Processor pool: the third, 14 busy hours a day | 434 | 526 | on demand |
+| Accelerator pool: both instances | 744 | 438 | reserved |
 
-#### [day3#savings-do-not-add] Savings add across invoice lines, not on the same tokens
+Break-even: the reservation over the hourly price, SAR 500 / 0.95 and SAR 1,050 / 2.40 (synthetic prices).
 
-*Before you write a total*
+#### [day3#four-placements] Placement, then sharing, then the purchase
 
-- **These three add.** The node, Anis's layout and Khulasa's tier act on three different lines: SAR 4,841 a month together, 59% of October.
-- **These do not.** The layout, the router and the semantic cache all act on Anis's input tokens. 82% and 38% are not 120%. Each acts on what the one before left.
+*Lab 3.4 · step 5*
 
-> **What goes wrong.** A slide lists six savings measured separately and sums them. Finance books the sum, and the invoice never shows it.
-
-#### [day3#energy-beside-cost] Report energy beside cost, and say where the figure comes from
-
-*Energy per thousand requests*
-
-| Application | SAR per 1,000 requests | Wh per 1,000 requests |
+| Placement | SAR a month | Against today |
 | --- | --- | --- |
-| Anis | 24.48 | 327 |
-| Khulasa | 33.72 | 467 |
-| Fasil | 109.90 | 2,257 |
+| Today: one accelerator per model, on demand | 21,427 | - |
+| By requirement: one instance per model | 11,718 | −45% |
+| Two shared pools at peak size, on demand | 5,692 | −73% |
+| Two shared pools, base reserved | 3,512 | −84% |
 
-- The leased node drew about **451 kWh** in October for 4,500 summaries served: 100 Wh each, against under half a watt-hour on the hosted tier.
-- The option that saves the most money saves the most energy, for the same reason: idle capacity.
+> **Order matters:** reserving twelve idle accelerators locks the waste in.
 
-> **Assumed, and labelled so.** The watt-hours per thousand tokens are assumptions in `data/hosting/energy.json`. They rank the options; they are not a measurement.
-
-#### [day3#anatomy-of-the-review] Six short sections, in the order the readers ask their questions
-
-*Lab 3.4 · step 3*
-
-- **1 · What the month cost.** The invoice, how closely the model explains it, the showback by team, what could not be attributed.
-- **2 · Three options.** Each with its saving, its quality in both languages and its risk.
-- **3 · What we refuse.** The option someone will find on the invoice, and why it fails.
-- **4 · Energy beside cost.** Before and after, per option, with the source of the figures.
-- **5 · What was not measured.** In your own words. At least two things.
-- **6 · The decision.** The total, a date, and for each action an owner and a check.
-
-#### [day3#the-capstone] The capstone is another month at Mawj: nothing you measured carries over
-
-*Lab 3.4 · step 4*
-
-- **A · The care assistant doubles.** A campaign doubles Anis's traffic, and more spend bypasses the gateway.
-- **B · The summary job triples.** Three times the calls, a larger pilot, a node leased twelve hours a night.
-- **C · The dispute agent rolls out.** Twice the disputes, most of them on the cheaper configuration.
-
-- **You submit** a public repository: the notebook, the measured results and the two-page review.
-- **You defend it in ten minutes**: you recompute one savings figure the assessor picks and explain one routing decision.
-
-#### [day3#check-review] The total on page one
+#### [day3#check-placement] Six idle accelerators
 
 *Checkpoint*
 
-**Question:** A draft review lists a prompt layout change (82% off the assistant's spend), a router (38% off) and a semantic cache (25% off), each measured alone on the same assistant, and promises finance the three together. What do you change?
+**Question:** Six small models each have an accelerator instance, busy 3% on average. On a processor two would miss their latency objective; four would not. What do you do first?
 
-- A. Measure the three applied together in shipping order, or promise only the first
-- B. Nothing: the three percentages add up to the total saving
-- C. Report the average of the three, 48%
-- D. Keep the largest and delete the other two from the review
+- A. Reserve the six accelerator instances for a year to lower the hourly price
+- B. Move all six to processors, since 3% busy shows accelerators are not needed
+- C. Scale every instance to zero when idle, so idle hours cost nothing
+- D. Pool the four on processors at their summed peak, and the two on shared accelerators
 
-#### [day3#lab-3-4] The two-page cost review
+#### [day3#lab-3-4] Twelve small models, one placement each
 
 Lab 3.4 · 25 min
 
-Draft a two-page review with three measured savings options from the numbers of the three days, then choose the capstone scenario and generate its data.
+Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base.
 
-[D3_4_cost_review.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_cost_review.ipynb)
+[D3_4_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
 
-- [ ] Collect the measured numbers of the three days (5 min)
-- [ ] Three options: saving, quality effect, risk, energy (8 min)
-- [ ] Write the two pages from the template (7 min)
-- [ ] Choose the capstone scenario and generate its data (5 min)
-- [ ] ✱ Stretch: Recompute one savings figure live, as in the defence
+- [ ] Today's bill, and how busy each model is (4 min)
+- [ ] Which models need an accelerator (6 min)
+- [ ] A processor pool at the peak of the sum (5 min)
+- [ ] An accelerator pool: memory and cold loads (5 min)
+- [ ] Reserve the base and compare the placements (5 min)
+- [ ] ✱ Stretch: Energy per thousand predictions (assumed figures)
 
-#### [day3#wrap-up] Host or buy, and report
+#### [day3#the-review-ahead] The two-page review: savings add across invoice lines, not on the same tokens
+
+*Before capstone day*
+
+- **Three options**, each with measured saving, quality in both languages, risk and energy; one refused option, and why.
+- **One total** the invoice can show: a layout, router and cache on one assistant are measured together, never added.
+- **Guided self-study:** `C_cost_review.ipynb` drafts October's review and generates your scenario.
+
+#### [day3#wrap-up] Host, place and buy
 
 *Day 3 · three things to keep*
 
-- **Placement, floor, then price.** The register first. A node is a question of utilisation against the best allowed alternative.
-- **The outcome is the unit.** Cost per resolved dispute, with the failures and the people who clean up after them.
-- **Two pages that ask for a decision.** Three measured options, one refusal, energy beside cost, and what was not measured.
+- **Placement, floor, then price.** The register first; a node must beat the best allowed alternative.
+- **The outcome is the unit.** Cost per resolved dispute, people who handle failures included.
+- **Hardware by requirement.** The objective picks processor or accelerator; pools sized at the summed peak; reserve only the base.
 
 #### [day3#next] Your review, defended
 
 *Capstone day*
 
-An unseen month, a repository with measured results, two pages, and ten minutes in which you recompute one figure while the assessor watches.
+An unseen month, measured results, two pages, and ten minutes to recompute one figure while the assessor watches.
 
-- Generate your scenario and read `labs/capstone/README.md` before you start.
-- Reconcile the cost model with the invoice first: no other number can be trusted before that.
+- Work through `C_cost_review.ipynb`, generate your scenario and read `labs/capstone/README.md`.
+- Reconcile the cost model with the invoice before any other number.
 - Rehearse the recomputation once, with a timer.

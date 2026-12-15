@@ -1,0 +1,14 @@
+{
+ "__frame__": [
+  {
+   "layout": "before",
+   "first_token_ms": 577.604,
+   "whole_answer_ms": 1713.77
+  },
+  {
+   "layout": "after",
+   "first_token_ms": 307.002,
+   "whole_answer_ms": 1441.078
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** The dispute agent sends a prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider has written 300 tokens. How is this attempt billed?
+**Question:** A prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider wrote 300 tokens. How is this attempt billed?
 
 - A. Not at all, because no answer arrived
 - B. 800 input tokens at the input price, 19,200 at the cached price, 300 at the output price
@@ -51,7 +51,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 - Write a code grader for the care assistant and score six configurations
 - Report quality, latency and cost per task, split by language
-- Check supplied results against a live rerun of ten tasks
+- Validate a shorter prompt in both languages, and check supplied results against a live rerun
 
 #### [day2#floor-first] Set the quality floor first, then cut cost
 
@@ -61,17 +61,17 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 2. **2 · Measure** every candidate on your own tasks
 3. **3 · Choose** the cheapest candidate above the floor
 
-> **What goes wrong.** Prices are compared first, a cheap configuration is chosen, and the floor is then set wherever that configuration happens to land.
+> **What goes wrong.** The floor is set wherever a cheap choice lands.
 
 #### [day2#own-tasks] A leaderboard does not know your plans or your customers' Arabic
 
 *Own-task evaluation*
 
-- **100 labelled tasks per application**, half in English and half in Arabic, each with the facts a right answer must hold.
-- **A grader in code**: the facts are there and the answer is in the customer's language.
-- **Every candidate on the same tasks**: three tiers, two reasoning settings, with tokens and latency recorded.
+- **100 labelled tasks per application**, half English, half Arabic.
+- **A grader in code**: the required facts, in the customer's language.
+- **Every candidate on the same tasks**, with tokens and latency recorded.
 
-- **One task of Anis.** كم سعر باقة Mawj 55 في الشهر وماذا تشمل؟
+- **One task of the care assistant.** كم سعر باقة Data 55 في الشهر وماذا تشمل؟
   Must include: 55, 10. Language: Arabic.
 
 #### [day2#six-configurations] Six configurations on 100 tasks: quality, latency, cost
@@ -98,16 +98,14 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 | tier-m · English | 96% |
 | tier-m · Arabic | 94% |
 
-Floor: 92% in each language. An average of 83% says "a bit low"; the split says who pays for it. Six in ten of Anis's customers write in Arabic.
+Floor: 92% in each language. The average of 83% hides who pays: six in ten of the care assistant's customers write in Arabic.
 
-#### [day2#what-reasoning-buys] Reasoning is paid in output tokens and in seconds: buy it where it helps
+#### [day2#what-reasoning-buys] Reasoning is paid in tokens and seconds: buy it where it helps
 
 *Reasoning settings*
 
-- **Anis, a lookup.** High reasoning on the medium tier: 95% to 96%, one task. Cost up 30%, latency from 1.8 s to 6.7 s.
-- **Fasil, a decision in several steps.** High reasoning on the medium tier: 76% to 91%. Without it, no tier reaches the floor of 90%.
-
-> **A setting per application.** The reasoning setting is a second dial beside the tier, and the right position differs by task.
+- **The care assistant, a lookup.** Medium tier: 95% to 96%, one task, for 30% more cost and 1.8 s to 6.7 s.
+- **The dispute agent, a decision in steps.** Medium tier: 76% to 91%. Without reasoning, no tier reaches the floor of 90%.
 
 #### [day2#three-applications-three-answers] Three applications, three different answers
 
@@ -115,35 +113,51 @@ Floor: 92% in each language. An average of 83% says "a bit low"; the split says 
 
 | Application | Runs on | Cheapest above the floor | Finding |
 | --- | --- | --- | --- |
-| Anis | tier-m, off | tier-m, off | right-sized as one tier; routing is the next step |
-| Khulasa | tier-m, off | tier-s, off: 94%, SAR 0.0067 a task | 79% cheaper per task at the floor |
-| Fasil | tier-l, high | tier-m, high: 91%, SAR 0.21 a task | passes the floor by one task: not settled |
+| Care assistant | tier-m, off | tier-m, off | right-sized; routing is next |
+| Call-summary job | tier-m, off | tier-s, off: 94%, SAR 0.0067 a task | 79% cheaper per task at the floor |
+| Dispute agent | tier-l, high | tier-m, high: 91%, SAR 0.21 a task | at the floor: not settled |
+
+#### [day2#trim-then-retest] A shorter prompt ships only after the evaluation passes in each language
+
+*Lab 2.1 · step 4*
+
+| The care assistant's prompt, medium tier | Input tokens | English | Arabic |
+| --- | --- | --- | --- |
+| Full | 7,862 | 96% | 94% |
+| Duplicated rules removed | −23% | 96% | 94% |
+| Three sections, chosen from English logs | −63% | 96% | 82% |
+
+#### [day2#what-to-trim] Cut text paid at the full price; keep what one language needs
+
+*Prompt trimming*
+
+- **Cut first.** Repeated rules, sections no task cites, history the question does not use.
+- **Test before cutting.** Examples only one language relies on; text the cache already makes cheap.
 
 #### [day2#one-task-is-two-points] With 50 tasks per language, one task is two points
 
 *How much a table can say*
 
 - 94% and 92% differ by **one task**. Do not rank on that.
-- A configuration exactly on the floor has passed once, on this sample.
-- More tasks, repeated runs, or a paired comparison narrow it. The size of the saving says how much care it deserves.
+- A configuration on the floor has passed once, on this sample.
 
-- **Report it this way.** "45 of 50 in Arabic, floor 46 of 50" is harder to misread than "90%".
+- **Report it this way.** "45 of 50, floor 46" is harder to misread than "90%".
 
 #### [day2#check-the-recording] Supplied outputs are a recording: check a sample of it live
 
-*Lab 2.1 · step 4*
+*Lab 2.1 · step 5*
 
 1. **1 · Sample** ten tasks, five per language
-2. **2 · Rerun** the same prompt against a live model
+2. **2 · Rerun** the same prompt, live
 3. **3 · Compare** the same grader; read each disagreement
 
-> **What it proves.** That the prompt, the task and the grader work on a real model. A free hosted model is not the provider's tier, so it does not confirm the pass rates.
+> **What it proves.** The prompt, task and grader work live. A free model does not confirm the tier's pass rates.
 
 #### [day2#check-floor-language] 95% overall
 
 *Checkpoint*
 
-**Question:** A cheaper configuration scores 95% on 100 tasks: 50 of 50 in English, 45 of 50 in Arabic. The floor is 92% in each language. Most customers write in Arabic. What do you report?
+**Question:** A cheaper configuration scores 50 of 50 in English and 45 of 50 in Arabic. The floor is 92% in each language. What do you report?
 
 - A. It passes: 95% is above the floor
 - B. It passes if the floor for Arabic is lowered to 90%
@@ -154,14 +168,15 @@ Floor: 92% in each language. An average of 83% says "a bit low"; the split says 
 
 Lab 2.1 · 25 min
 
-Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, and rerun ten tasks live to check them.
+Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, test two shorter prompts against the floor, and rerun ten tasks live.
 
 [D2_1_own_tasks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
 
-- [ ] A grader for the care assistant (6 min)
-- [ ] Score six configurations: quality, latency, cost (7 min)
+- [ ] A grader for the care assistant (5 min)
+- [ ] Score six configurations: quality, latency, cost (6 min)
 - [ ] Split by language and apply the quality floor (5 min)
-- [ ] Rerun ten tasks live and compare (7 min)
+- [ ] Two shorter prompts, checked in both languages (4 min)
+- [ ] Rerun ten tasks live and compare (5 min)
 - [ ] ✱ Stretch: The same table for the call-summary job and the dispute agent
 
 ### Session 2: Routing and cascades
@@ -172,36 +187,36 @@ Score supplied outputs of three model tiers at two reasoning settings on 100 tas
 
 - Build a cascade with a quality check that needs no label and a fallback on errors
 - Measure cost per successful outcome, failed first attempts included
-- Write a router configuration that keeps the floor in Arabic and English
+- Write a router configuration that keeps the floor in Arabic and English, judged on the traffic it keeps on the cheap tier
 
 #### [day2#not-every-request] Most requests do not need the tier that the hardest ones need
 
 *Routing*
 
 - **5x** the price of tier-m over tier-s
-- **46 of 50** English tasks of Anis the small tier answers right
+- **46 of 50** English tasks the small tier gets right
 - **37 of 50** Arabic tasks it answers right
 
-One tier for everything pays the high price on every easy request. A router sends each request to the cheapest tier that can do it, and has to know which that is.
+A router sends each request to the cheapest tier that can do it.
 
 #### [day2#three-kinds-of-router] Three ways to decide where a request goes
 
 *Tiers, cascades and learned routers*
 
-- **A rule before the call.** By something known up front: language, application, intent. Costs nothing. As good as the measurement behind it.
-- **A cascade.** Try the cheap tier, check the answer, escalate when the check fails. Pays twice for escalated requests.
-- **A learned router.** A small model predicts whether the cheap tier will do. Needs training data and its own evaluation.
+- **A rule before the call.** By language, application or intent. As good as the measurement behind it.
+- **A cascade.** Try the cheap tier, check, escalate on failure. Pays twice for escalations.
+- **A learned router.** A small model predicts whether the cheap tier will do. Needs its own evaluation.
 
-Lab 2.2 builds the first two. Whichever you use, it is judged the same way: cost per successful outcome at the floor.
+Lab 2.2 builds the first two. All are judged by cost per successful outcome.
 
 #### [day2#check-without-label] In production nobody tells the router that an answer was wrong
 
 *The quality check of a cascade*
 
-- **What a check can see.** The call errored. The answer is empty. It is not in the language of the question. It hedges. It does not parse or breaks the schema.
-- **What it cannot see.** A fluent answer, in the right language, with the wrong fee. Seeing that needs the right answer, or a grader as good as the large tier.
+- **What a check can see.** An error, an empty answer, the wrong language, a hedge, a broken schema.
+- **What it cannot see.** A fluent answer, in the right language, with the wrong fee.
 
-> **Measure the check too.** On labelled tasks, count the failures it catches, the failures it lets through and the right answers it rejects.
+> **Measure the check too.** On labelled tasks: failures caught, failures let through, right answers rejected.
 
 #### [day2#what-the-check-misses] The check catches the visible failures; in Arabic most are not visible
 
@@ -213,7 +228,7 @@ Lab 2.2 builds the first two. Whichever you use, it is judged the same way: cost
 | Let through: confident and wrong | 2 | 8 |
 | Right answers rejected | 0 | 0 |
 
-A plain cascade therefore ends at 48 of 50 in English and **42 of 50 in Arabic**: below the floor in the language of most customers.
+A plain cascade ends at 48 of 50 in English and **42 of 50 in Arabic**: below the floor.
 
 #### [day2#cost-per-successful-outcome] Failed first attempts are paid: divide all spend by the successes
 
@@ -226,7 +241,7 @@ successes = number of requests whose final answer was right
 cost_per_successful_outcome = spend / successes
 ```
 
-> **Two ways to fool yourself.** Counting only the final attempt's cost flatters a cascade. Dividing by requests instead of successes flatters a tier that is cheap and wrong.
+> **Two ways to fool yourself.** Counting only the final attempt flatters a cascade; dividing by requests flatters a tier that is cheap and wrong.
 
 #### [day2#router-results] The router that keeps both floors costs 38% less per success
 
@@ -239,17 +254,26 @@ cost_per_successful_outcome = spend / successes
 | Cascade, s then m | 96% | 84% | 0.0075 | fails |
 | Cascade for English, Arabic direct to m | 96% | 94% | 0.0167 | holds |
 
-100 tasks of the care assistant, half in each language; supplied outputs.
+100 tasks, half in each language; supplied outputs.
+
+#### [day2#judge-the-routed-traffic] Judge a router on the traffic it sends to the cheap tier
+
+*Lab 2.2 · after the router*
+
+- **83%** the small tier on all 100 tasks
+- **46 of 48** answers the router keeps on it, all English
+- **92%** the floor
+
+The average includes requests the router never sends there. Grade a monthly sample of the kept answers, by language.
 
 #### [day2#fallback-is-not-escalation] A fallback answers an outage; an escalation answers a doubt
 
 *Two reasons to call a second model*
 
-- **Fallback.** The first model errored or timed out after its retries. The gateway calls another model. Protects availability.
-- **Escalation.** The first model answered and the check rejected the answer. The router calls a stronger tier. Protects quality.
+- **Fallback.** The first model errored after its retries; the gateway calls another. Protects availability.
+- **Escalation.** The check rejected the answer; the router calls a stronger tier. Protects quality.
 
-- A fallback target must have passed the same floor, or an outage quietly becomes a quality incident.
-- Both are extra calls: both belong in cost per successful outcome.
+- A fallback target must pass the same floor, or an outage becomes a quality incident.
 
 #### [day2#switching-costs-cache] A cache belongs to one model: a switch in mid-conversation starts cold
 
@@ -258,15 +282,14 @@ cost_per_successful_outcome = spend / successes
 - **0.0047** SAR, a turn on tier-m with a warm cache
 - **0.0247** SAR, the same turn right after a switch
 
-- The tier that takes over has never seen the prompt: 7,600 input tokens at the full price, **5.3 times** a warm turn.
-- Route a conversation once, at its start, when you can.
-- For an agent, a switch at step 20 repays the whole history.
+- The new tier has never seen the prompt: **5.3 times** a warm turn.
+- Route a conversation once, at its start.
 
 #### [day2#check-cascade-cost] What the cascade costs
 
 *Checkpoint*
 
-**Question:** A cascade sends 100 requests to a tier at SAR 0.005 each. 20 fail the check and go to a tier at SAR 0.025. In the end 95 answers are right. What is the cost per successful outcome?
+**Question:** A cascade sends 100 requests to a tier at SAR 0.005; 20 fail the check and go on to one at SAR 0.025. 95 final answers are right. What is the cost per successful outcome?
 
 - A. SAR 0.0105: all 120 calls are paid, divided by 95 successes
 - B. SAR 0.0100: total spend divided by 100 requests
@@ -295,9 +318,9 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 
 - Explain how a prefix cache matches and how long it keeps an entry
 - Find what breaks the shared prefix of two prompts
-- Measure hit rate, cost and time to first token before and after a new layout
+- Measure hit rate, cost, time to first token and total time before and after a new layout
 
-#### [day2#nothing-cached] Anis resends 8,400 tokens per request and none of them is cached
+#### [day2#nothing-cached] The care assistant resends 8,400 tokens per request and none of them is cached
 
 *The care assistant in October*
 
@@ -309,19 +332,16 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 | Policy sections | 6,706 |
 | History and question | 13 and up |
 
-- 99% of the prompt is the same text for every customer.
-- The provider caches prefixes and the log shows **0** cached tokens for Anis.
-- The parts are in the order above.
+- 99% of the prompt is the same for every customer.
+- The log shows **0** cached tokens for the care assistant.
 
 #### [day2#how-a-prefix-cache-matches] A prompt is reused only as far as it is identical from its first token
 
 *How a prefix cache works*
 
-- **From the start.** The cache compares prompts from token 1. The first difference ends the match.
-- **A minimum, in steps.** One large provider caches from 1,024 tokens and reports cached tokens in multiples of 128.
-- **For minutes.** An unused entry expires after about 5 minutes with two large providers; a use refreshes it. Longer lifetimes exist, at a price.
-
-> **Prices differ too.** With one large provider a cached read costs a tenth of the input price and writing a 5-minute entry costs 1.25 times it.
+- **From the start.** Compared from token 1; the first difference ends the match.
+- **A minimum, in steps.** One provider caches from 1,024 tokens, in steps of 128.
+- **For minutes.** An unused entry expires after about 5 minutes; a use refreshes it.
 
 #### [day2#three-breakers] Three things break the shared prefix, and one is invisible in the template
 
@@ -342,7 +362,7 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 2. **2 · Same in a conversation** profile, then history
 3. **3 · New each request** the question, then the clock
 
-> **History is a prefix too.** Turn 2 extends turn 1, so a conversation reuses its own earlier turns, if nothing that changes sits in front of them.
+> **History is a prefix too:** turn 2 extends turn 1.
 
 #### [day2#before-and-after] The same words in another order: 82% cheaper and first token sooner
 
@@ -353,7 +373,25 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 - **10.73** SAR after
 - **-47%** median time to first token, 578 to 307 ms
 
-2,219 replayed requests of two evening hours through the cache model. Every request hits once the cache is warm.
+2,219 replayed requests of two evening hours.
+
+#### [day2#first-token-or-last] Streaming moves the first token, not the last one, and not the bill
+
+*Streaming and time to first token*
+
+| Median, two busy hours | First token | Whole answer |
+| --- | --- | --- |
+| Before the new layout | 578 ms | 1,714 ms |
+| After | 307 ms | 1,441 ms |
+
+Every output token is still generated and billed: about 7 ms each.
+
+#### [day2#which-time-to-promise] A chat promises the first token; a summary promises the whole answer
+
+*Choosing the objective*
+
+- **The care assistant, streamed.** The objective is time to first token. A cached prefix shortens it; a shorter answer does not.
+- **The call-summary job, read whole.** The objective is total time. Fewer output tokens shorten it; streaming does not.
 
 #### [day2#when-caching-loses] A cache pays when entries are reused before they expire
 
@@ -365,13 +403,13 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 | 5-minute entries, writes at 1.25 times input | 16% | 1.297 |
 | One-hour entries, writes at 2 times input | 98% | 0.282 |
 
-> **Do not multiply the peak by the month.** At night most entries expire between requests. With a write premium, a short-lived cache then costs more than no cache.
+> **Do not multiply the peak by the month.** At night entries expire unread; with a write premium the cache costs more than none.
 
 #### [day2#check-prefix] The template looks right
 
 *Checkpoint*
 
-**Question:** A prompt template puts 6,000 tokens of instructions and retrieved policy text first and the user's question last. Traffic is steady. The provider reports cached tokens on almost no request. What do you check first?
+**Question:** A template puts 6,000 tokens of instructions and retrieved policy text first and the question last. Traffic is steady; almost no request shows cached tokens. What do you check first?
 
 - A. Whether the cache lifetime is too short
 - B. Whether the prompt is too short to be cached
@@ -406,11 +444,11 @@ Move stable content to the front of the care assistant's prompt and measure the 
 
 *The other kind of cache*
 
-- **Prefix cache.** At the provider. The model still answers; it reads less. Cannot return a wrong answer.
-- **Exact response cache.** In your application. The same question, word for word, gets the stored answer.
-- **Semantic response cache.** A question that is close enough to a stored one gets its answer. "Close enough" is a threshold on similarity.
+- **Prefix cache.** At the provider. The model still answers; it cannot return a wrong answer.
+- **Exact response cache.** The same question, word for word, gets the stored answer.
+- **Semantic response cache.** A question close enough to a stored one, by a similarity threshold, gets its answer.
 
-> **A new kind of failure.** A response cache can serve an answer that was right for another question, another day or another customer.
+> **A new failure.** An answer that was right for another question, day or customer.
 
 #### [day2#hits-and-wrong-answers] A hit rate is half of a measurement
 
@@ -419,9 +457,9 @@ Move stable content to the front of the care assistant's prompt and measure the 
 | Cache | Hit rate | Wrong answers, of all questions | Another customer's answer |
 | --- | --- | --- | --- |
 | Exact match | 44.6% | 20.5% | 490 |
-| Semantic, threshold 0.80 | 74.8% | 40.4% | 490 |
-| Semantic, threshold 0.90 | 54.4% | 24.2% | 490 |
-| Semantic, threshold 0.95 | 45.7% | 20.8% | 490 |
+| Semantic, threshold 0.80 | 74.8% | 42.2% | 490 |
+| Semantic, threshold 0.90 | 54.8% | 25.2% | 490 |
+| Semantic, threshold 0.95 | 45.5% | 20.7% | 490 |
 
 2,400 labelled questions to the care assistant over a month.
 
@@ -429,21 +467,20 @@ Move stable content to the front of the care assistant's prompt and measure the 
 
 *What a wrong hit looks like*
 
-**Asked:** بعد الانتقال والهاتف الثابت في الطائف: لا توجد بيانات. ماذا أفعل؟
+**Asked:** بعد الانتقال والهاتف الثابت في القرية: لا توجد بيانات. ماذا أفعل؟
 
-**Served from the cache (weak example):** The answer stored for: بعد الانتقال والهاتف الثابت في الطائف: رمز الخطأ 31. ماذا أفعل؟
+**Served from the cache (weak example):** The answer stored for: بعد الانتقال والهاتف الثابت في القرية: رمز الخطأ 31. ماذا أفعل؟
 
-Same device, same city, same wording; one says "no data", the other "error code 31". At threshold 0.80 they are close enough. Plans that differ by a number and "activate" against "deactivate" fail the same way.
+"No data" and "error code 31" are close enough at 0.80.
 
 #### [day2#isolation-is-not-a-threshold] No threshold stops one customer's answer reaching another
 
 *Isolation between customers*
 
-- "What is my current balance?" from two customers is the **same question**: similarity 1, and an exact match too.
-- The answers differ because the **data** differs, not the words.
-- 490 answers crossed at every threshold, and with the exact cache.
+- "What is my current balance?" from two customers is the **same question**: similarity 1.
+- The **data** differs: 490 answers crossed at every threshold.
 
-- **This is a disclosure.** A balance or a bill shown to the wrong person is personal data disclosed. It is an incident to report to the data protection officer, not a quality metric.
+- **This is a disclosure.** A balance shown to the wrong person is personal data disclosed: an incident for the data protection officer, not a quality metric.
 
 #### [day2#scope-the-entries] Scope every entry by whose data produced it, and test that nothing crosses
 
@@ -458,8 +495,8 @@ def test_no_answer_crosses_customers(served):
     assert served.crossed.sum() == 0
 ```
 
-- An answer that read the customer's account lives in that customer's partition; everything else is shared.
-- The test needs no labels. It fails on the unscoped cache and passes on the scoped one, at every threshold.
+- An answer that read the account lives in that customer's partition.
+- The test needs no labels: it fails unscoped and passes scoped.
 
 #### [day2#choose-the-threshold] With isolation fixed, the threshold trades hits for wrong answers
 
@@ -467,27 +504,27 @@ def test_no_answer_crosses_customers(served):
 
 | Scoped cache, threshold | Hit rate | Wrong answers, of all questions | Crossed |
 | --- | --- | --- | --- |
-| 0.80 | 54.7% | 20.0% | 0 |
-| 0.90 | 34.3% | 3.8% | 0 |
-| 0.95 | 25.6% | 0.3% | 0 |
+| 0.80 | 54.7% | 21.8% | 0 |
+| 0.90 | 34.6% | 4.8% | 0 |
+| 0.95 | 25.4% | 0.3% | 0 |
 
-With at most 1% wrong answers allowed, 0.95 is the choice: a quarter of the questions served without the model, about SAR 233 of Anis's SAR 911 a month.
+At most 1% wrong allowed: 0.95, a quarter of questions served without the model.
 
 #### [day2#stale-answers] A cached answer is right until the world changes
 
 *Staleness*
 
-- On day 15 the price of one plan changed. At 0.95 the cache served the **old price twice**, on days 23 and 25.
-- A 3-day lifetime on every entry removes both, and cuts the hit rate from 25.6% to **9.0%**.
-- Better: tie entries to the version of what they were built from, and drop them when it changes.
+- A plan's price changed on day 15; the cache served the **old price twice** after it.
+- A 3-day lifetime removes both and cuts hits from 25.4% to **8.9%**.
+- Better: tag each entry with the plan sheet's version; a new version drops those entries at once.
 
-- **Three questions for any cache.** Whose data is in the entry? How long is it true? What tells the cache that it no longer is?
+- **Ask of any cache.** Whose data is in it? How long is it true? What tells it the truth changed?
 
 #### [day2#check-semantic-cache] The balance of another customer
 
 *Checkpoint*
 
-**Question:** A semantic cache at threshold 0.90 served one customer the account balance of another. The team proposes to raise the threshold to 0.97. What do you answer?
+**Question:** A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?
 
 - A. Agreed: at 0.97 only near-identical questions match
 - B. It will not help: partition entries by customer when the answer used account data, and test it
@@ -512,15 +549,15 @@ Add a semantic cache to the care assistant, measure hit and wrong-answer rates a
 
 *Day 2 · three things to keep*
 
-- **The floor first, per language.** Own tasks, counts beside percentages, and no choice on a one-task difference.
-- **Cost per successful outcome.** Every attempt is paid. A router is a result with a date and a traffic mix.
-- **Measure a cache before trusting it.** Layout for the prefix cache; wrong answers, isolation and staleness for a response cache.
+- **The floor first, per language.** Own tasks, counts beside percentages; every prompt change retested.
+- **Cost per successful outcome.** Every attempt is paid; a router is judged on the traffic it keeps.
+- **Measure a cache before trusting it.** Layout for a prefix cache; wrong answers, isolation and staleness for a response cache.
 
-#### [day2#next] Host or buy, and report
+#### [day2#next] Host, place and buy
 
 *Tomorrow*
 
-Where each dataset may be processed comes before any price. Then utilisation, a batch tier, the cost of a resolved dispute, and two pages for engineering and finance.
+Data placement before any price; then utilisation, a batch tier, the cost of a resolved dispute, and where twelve small models run.
 
 - Read `labs/data/hosting/classification_register.csv`: six rows.
-- Think of one saving from today you would defend to a finance partner, and what you would say about its risk.
+- Pick one saving from today you would defend to a finance partner, with its risk.

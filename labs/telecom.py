@@ -1,8 +1,8 @@
-"""Helpers for the AE-312 labs (import mawj as M).
+"""Helpers for the AE-312 labs (import telecom as M).
 
-Loading the Mawj Telecom data, the reference cost model, a prefix-cache model, a small local
+Loading the case data, the reference cost model, a prefix-cache model, a small local
 embedding, graders for the three applications, one call to a free hosted model with a stand-in,
-and the reference values behind the safety-net cells. Everything about Mawj is synthetic.
+and the reference values behind the safety-net cells. Everything about the operator is synthetic.
 """
 from __future__ import annotations
 
@@ -20,15 +20,15 @@ import numpy as np
 import pandas as pd
 
 LABS = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("MAWJ_DATA") or LABS / "data")   # the capstone points this at its scenario
+DATA = Path(os.environ.get("AE312_DATA") or LABS / "data")   # the capstone points this at its scenario
 REF = DATA / "reference"
 ARTIFACTS = LABS / "artifacts"
-QUICK = os.environ.get("MAWJ_QUICK", "0") == "1"
+QUICK = os.environ.get("AE312_QUICK", "0") == "1"
 TIERS = ["tier-s", "tier-m", "tier-l"]
 
 
 def pick(full, quick):
-    """The small value in quick mode (MAWJ_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (AE312_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -110,8 +110,8 @@ def _plain(v):
 
 
 def keep(name, value):
-    """Write a reference value. Only the course author's solution run does this (MAWJ_WRITE_REF=1)."""
-    if os.environ.get("MAWJ_WRITE_REF") == "1":
+    """Write a reference value. Only the course author's solution run does this (AE312_WRITE_REF=1)."""
+    if os.environ.get("AE312_WRITE_REF") == "1":
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_bytes((json.dumps(_plain(value), ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     return value
@@ -163,7 +163,7 @@ def attribute(df):
 
 
 def tag(df, name):
-    """The value of one tag ("app=khulasa;caller=fasil" -> tag(df, "caller") is "fasil"), "" when absent."""
+    """The value of one tag ("app=call-summary;caller=billing-agent" -> tag(df, "caller") is "billing-agent"), "" when absent."""
     return df["tags"].str.extract(rf"(?:^|;){name}=([^;]*)", expand=False).fillna("")
 
 
@@ -189,7 +189,7 @@ def count_tokens(text):
 
 @lru_cache(maxsize=None)
 def _prompt_parts():
-    return ((DATA / "prompts" / "anis_instructions.md").read_text(encoding="utf-8"), load_json("prompts/policy_sections.json"))
+    return ((DATA / "prompts" / "assistant_instructions.md").read_text(encoding="utf-8"), load_json("prompts/policy_sections.json"))
 
 
 def render_part(req, part, sort_policies=False):
@@ -328,7 +328,7 @@ def language_of(text):
 def grade(app, task, text):
     """Pass or fail for one output of an application, by code (Lab 2.1 writes the first one by hand)."""
     exp = task["expected"]
-    if app == "anis":
+    if app == "assistant":
         return bool(text) and all(s in text + " " for s in exp["must_include"]) \
             and language_of(text) == exp["lang"]
     try:
@@ -352,24 +352,24 @@ def _load_env():
 
 _load_env()
 LIVE_MODELS = {
-    "tier-s": os.environ.get("MAWJ_TIER_S", "liquid/lfm-3-1.7b:free"),
-    "tier-m": os.environ.get("MAWJ_TIER_M", "google/gemma-4-26b-a4b-it:free"),
-    "tier-l": os.environ.get("MAWJ_TIER_L", "google/gemma-4-31b-it:free"),
+    "tier-s": os.environ.get("AE312_TIER_S", "liquid/lfm-3-1.7b:free"),
+    "tier-m": os.environ.get("AE312_TIER_M", "google/gemma-4-26b-a4b-it:free"),
+    "tier-l": os.environ.get("AE312_TIER_L", "google/gemma-4-31b-it:free"),
 }
-BASE_URL = os.environ.get("MAWJ_BASE_URL", "https://openrouter.ai/api/v1")
+BASE_URL = os.environ.get("AE312_BASE_URL", "https://openrouter.ai/api/v1")
 
 
 _REFUSED = []
 
 
 def live():
-    return bool(os.environ.get("OPENROUTER_API_KEY")) and os.environ.get("MAWJ_LIVE", "1") != "0" and not _REFUSED
+    return bool(os.environ.get("OPENROUTER_API_KEY")) and os.environ.get("AE312_LIVE", "1") != "0" and not _REFUSED
 
 
 def chat(tier, system, user, stand_in=None, max_tokens=300):
     """One chat call to the free hosted model that plays `tier`. Returns a dict.
 
-    Without a key (or with MAWJ_LIVE=0, or when the free model does not answer) the supplied
+    Without a key (or with AE312_LIVE=0, or when the free model does not answer) the supplied
     output `stand_in` is returned and marked source="stand-in", so the lab still runs.
     """
     if live():

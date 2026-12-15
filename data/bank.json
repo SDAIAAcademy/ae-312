@@ -6,13 +6,13 @@
     "code": "AE-312",
     "title": "AI Cost Engineering and Model Routing",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
       "id": "check-cost-model-q1",
       "type": "single",
-      "prompt": "A colleague's cost model sums the successful rows of the log and lands 1% under the invoice in a calm month. The next month has a two-hour provider incident. What happens to the gap?",
+      "prompt": "A cost model sums the log's successful rows and lands 1% under the invoice in a calm month. The next month has a two-hour provider incident. What happens to the gap?",
       "options": [
         "It stays near 1%, because failed calls are not billed",
         "It shrinks, because fewer requests succeed",
@@ -22,7 +22,7 @@
       "correct": [
         2
       ],
-      "explanation": "The model was close because the calm month had few timeouts. Billed failures come in bursts, so the error is largest in the month someone asks about the bill.",
+      "explanation": "Billed failures come in bursts: the error peaks in the month someone asks about the bill.",
       "misconceptions": [
         "Assumes failed calls are free: the provider bills a request it started to answer",
         "Reverses the direction: the invoice grows with billed timeouts while the model ignores them",
@@ -42,7 +42,7 @@
     {
       "id": "check-agent-cost-q1",
       "type": "single",
-      "prompt": "After a change to a tool, the dispute agent takes 12 steps per session where it took 6. Nothing else changed and the prefix cache still works. What happens to the cost of a session?",
+      "prompt": "After a tool change, the dispute agent takes 12 steps per session instead of 6. The prefix cache still works. What happens to a session's cost?",
       "options": [
         "It more than doubles, because each added step also resends a longer history",
         "It doubles, because cost is proportional to steps",
@@ -52,7 +52,7 @@
       "correct": [
         0
       ],
-      "explanation": "Steps 7 to 12 each read a longer prompt than steps 1 to 6 did, and each writes new output and reasoning tokens at the full output price. Caching lowers the slope; it does not flatten it.",
+      "explanation": "Steps 7 to 12 read longer prompts and write new output at full price. Caching lowers the slope; it does not flatten it.",
       "misconceptions": [
         "",
         "Counts steps as equal: later steps carry longer prompts than earlier ones",
@@ -82,7 +82,7 @@
       "correct": [
         3
       ],
-      "explanation": "The table must add up to the invoice and must not claim knowledge it lacks. A visible unallocated row is what gets tags and keys fixed.",
+      "explanation": "The table adds up to the invoice without claiming knowledge it lacks; a visible row gets tags fixed.",
       "misconceptions": [
         "Guesses an owner: the key's owner may be paying for another team's requests, as the experiment showed",
         "Spreads the unknown: the table adds up and nobody has a reason to fix the tags",
@@ -112,7 +112,7 @@
       "correct": [
         1
       ],
-      "explanation": "A hard budget refuses every request in its scope once the scope's spend reaches the level. To protect one application from another, give each its own budget.",
+      "explanation": "A hard budget refuses everything in its scope; give each application its own.",
       "misconceptions": [
         "Assumes a budget knows who caused the overspend: it only counts what is inside its scope",
         "",
@@ -132,7 +132,7 @@
     {
       "id": "review-day-1-q1",
       "type": "single",
-      "prompt": "The dispute agent sends a prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider has written 300 tokens. How is this attempt billed?",
+      "prompt": "A prompt of 20,000 tokens, 19,200 of them cached. The client times out after the provider wrote 300 tokens. How is this attempt billed?",
       "options": [
         "Not at all, because no answer arrived",
         "800 input tokens at the input price, 19,200 at the cached price, 300 at the output price",
@@ -142,12 +142,12 @@
       "correct": [
         1
       ],
-      "explanation": "A timeout is billed for what the provider did. Input includes cached tokens, so only the 800 uncached ones pay the full input price.",
+      "explanation": "Billed for what the provider did; only 800 tokens pay the full input price.",
       "misconceptions": [
-        "Assumes a failed attempt is free: the provider bills what it started to answer",
+        "The provider bills what it started to answer",
         "",
-        "Forgets the cached discount: input tokens include the cached ones, at a lower price",
-        "Counts cached tokens twice: they are part of the 20,000, not on top of them"
+        "Forgets the cached discount",
+        "Counts cached tokens twice: they are part of the 20,000"
       ],
       "lo": [
         "LO1"
@@ -161,7 +161,7 @@
     {
       "id": "check-floor-language-q1",
       "type": "single",
-      "prompt": "A cheaper configuration scores 95% on 100 tasks: 50 of 50 in English, 45 of 50 in Arabic. The floor is 92% in each language. Most customers write in Arabic. What do you report?",
+      "prompt": "A cheaper configuration scores 50 of 50 in English and 45 of 50 in Arabic. The floor is 92% in each language. What do you report?",
       "options": [
         "It passes: 95% is above the floor",
         "It passes if the floor for Arabic is lowered to 90%",
@@ -171,11 +171,11 @@
       "correct": [
         3
       ],
-      "explanation": "The floor holds per language: 45 of 50 is 90%. The result is still useful: a router can send English there, which is the next session.",
+      "explanation": "45 of 50 is 90%. A router can still send English there: the next session.",
       "misconceptions": [
-        "Averages over languages: the overall rate hides the language that fails",
-        "Moves the floor to fit the candidate: the owner set it before prices were compared",
-        "Discards a usable result: the configuration does meet the floor in English",
+        "The overall rate hides the language that fails",
+        "Moves the floor to fit the candidate",
+        "It does meet the floor in English",
         ""
       ],
       "lo": [
@@ -191,7 +191,7 @@
     {
       "id": "check-cascade-cost-q1",
       "type": "single",
-      "prompt": "A cascade sends 100 requests to a tier at SAR 0.005 each. 20 fail the check and go to a tier at SAR 0.025. In the end 95 answers are right. What is the cost per successful outcome?",
+      "prompt": "A cascade sends 100 requests to a tier at SAR 0.005; 20 fail the check and go on to one at SAR 0.025. 95 final answers are right. What is the cost per successful outcome?",
       "options": [
         "SAR 0.0105: all 120 calls are paid, divided by 95 successes",
         "SAR 0.0100: total spend divided by 100 requests",
@@ -201,12 +201,12 @@
       "correct": [
         0
       ],
-      "explanation": "100 calls at 0.005 plus 20 at 0.025 is SAR 1.00. Divided by the 95 right answers: SAR 0.0105.",
+      "explanation": "SAR 0.50 plus 0.50, over 95 right answers.",
       "misconceptions": [
         "",
-        "Divides by requests: the five wrong answers were paid for and are not outcomes",
-        "Drops the rejected first attempts: they were billed like any other call",
-        "Averages the two prices: ignores how many requests took each path"
+        "Divides by requests: five wrong answers are not outcomes",
+        "Drops the rejected first attempts, which were billed",
+        "Ignores how many requests took each path"
       ],
       "lo": [
         "LO3"
@@ -221,7 +221,7 @@
     {
       "id": "check-prefix-q1",
       "type": "single",
-      "prompt": "A prompt template puts 6,000 tokens of instructions and retrieved policy text first and the user's question last. Traffic is steady. The provider reports cached tokens on almost no request. What do you check first?",
+      "prompt": "A template puts 6,000 tokens of instructions and retrieved policy text first and the question last. Traffic is steady; almost no request shows cached tokens. What do you check first?",
       "options": [
         "Whether the cache lifetime is too short",
         "Whether the prompt is too short to be cached",
@@ -231,12 +231,12 @@
       "correct": [
         2
       ],
-      "explanation": "A template shows the order of the parts, not their content. Text assembled in a varying order, or a value that changes near the top, breaks the prefix on every request.",
+      "explanation": "A template shows the order of parts, not their content.",
       "misconceptions": [
-        "Blames the lifetime: with steady traffic entries are refreshed long before they expire",
-        "Blames the size: 6,000 tokens is well above a minimum of about a thousand",
+        "With steady traffic entries are refreshed before they expire",
+        "6,000 tokens is well above the minimum",
         "",
-        "Changes the model before finding the cause: the cache follows the prompt, whatever the tier"
+        "The cache follows the prompt, whatever the tier"
       ],
       "lo": [
         "LO4"
@@ -251,7 +251,7 @@
     {
       "id": "check-semantic-cache-q1",
       "type": "single",
-      "prompt": "A semantic cache at threshold 0.90 served one customer the account balance of another. The team proposes to raise the threshold to 0.97. What do you answer?",
+      "prompt": "A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?",
       "options": [
         "Agreed: at 0.97 only near-identical questions match",
         "It will not help: partition entries by customer when the answer used account data, and test it",
@@ -261,12 +261,12 @@
       "correct": [
         1
       ],
-      "explanation": "The questions are the same; the data behind the answers differs. Only the scope of the entry can keep them apart, and a test must prove that it does.",
+      "explanation": "The questions are the same; the data differs. Only the entry's scope keeps them apart, and a test proves it.",
       "misconceptions": [
-        "Treats isolation as similarity: two customers asking for their balance use identical words",
+        "Two customers asking for their balance use identical words",
         "",
-        "Changes the embedding, not the cause: any model places identical questions at similarity 1",
-        "Shortens the exposure without removing it: within the lifetime the answer still crosses"
+        "Any model places identical questions at similarity 1",
+        "Within the lifetime the answer still crosses"
       ],
       "lo": [
         "LO4"
@@ -281,9 +281,9 @@
     {
       "id": "review-day-2-q1",
       "type": "single",
-      "prompt": "An assistant sends 8,400 tokens per request, 8,000 of them identical for every customer. The provider reports no cached tokens. The prompt begins with the current time in seconds. What do you change first?",
+      "prompt": "An assistant's prompt of 8,400 tokens has 8,000 identical for every customer, yet nothing is cached. It begins with the current time in seconds. What do you change first?",
       "options": [
-        "Move the time to the end of the prompt, so the identical part comes first",
+        "Move the time to the end, so the identical part comes first",
         "Add a semantic cache in front of the model",
         "Shorten the instructions to 6,000 tokens",
         "Ask the provider for a longer cache lifetime"
@@ -291,7 +291,7 @@
       "correct": [
         0
       ],
-      "explanation": "A prefix is reused only as far as it is identical from the first token. A clock in the first line makes every prompt unique.",
+      "explanation": "A clock in the first line makes every prompt unique from token 1.",
       "misconceptions": [
         "",
         "Adds a second cache before the first one works: a prefix cache needs identical leading tokens",
@@ -310,7 +310,7 @@
     {
       "id": "check-break-even-q1",
       "type": "single",
-      "prompt": "A team's leased node runs at 15% utilisation. Its break-even against the API tier the team uses today is 10%. A cheaper tier passed the quality floor last week; against it the break-even is 45%. What do you recommend?",
+      "prompt": "A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?",
       "options": [
         "Keep the node: it is above its break-even",
         "Lease a second node to bring the cost per request down",
@@ -320,7 +320,7 @@
       "correct": [
         2
       ],
-      "explanation": "The node must beat the best allowed alternative that holds the floor. Against that one it needs three times its present traffic.",
+      "explanation": "The node must beat the best alternative that holds the floor: three times today's traffic.",
       "misconceptions": [
         "Compares with the price paid today, not with the cheapest option that holds the floor",
         "Utilisation is requests served over capacity: a second node halves it and doubles the bill",
@@ -340,17 +340,17 @@
     {
       "id": "check-batch-q1",
       "type": "single",
-      "prompt": "A job classifies 40,000 tickets a day. Its report is read the next morning, and 5% of the tickets are outage reports that an engineer must see within minutes. The batch tier costs half. What do you propose?",
+      "prompt": "A job classifies 40,000 tickets a day for a report read next morning; 5% are outage reports an engineer must see within minutes. The batch tier costs half. What do you propose?",
       "options": [
         "Move every ticket to the batch tier, submitted once a day",
         "Keep every ticket on the interactive tier",
         "Move every ticket to the batch tier, submitted every five minutes",
-        "Outage reports interactive, the rest in batches timed so the report is ready by the morning"
+        "Outage reports interactive; the rest in batches finished by the morning"
       ],
       "correct": [
         3
       ],
-      "explanation": "Split by who is waiting. The saving is the discount times the share that can wait: here about 47% of the bill.",
+      "explanation": "Split by who is waiting: the saving is about 47% of the bill.",
       "misconceptions": [
         "Applies the discount to work that cannot wait: an outage report would arrive hours late",
         "Gives up the saving on the 95% that can wait because 5% cannot",
@@ -370,7 +370,7 @@
     {
       "id": "check-cost-per-outcome-q1",
       "type": "single",
-      "prompt": "A new configuration of an agent costs SAR 0.40 per session against 0.80 today. It completes 60% of sessions correctly against 80%, and each failed session is finished by a person at SAR 10. Which costs less per correctly completed task, people included?",
+      "prompt": "A new agent configuration costs SAR 0.40 a session against 0.80 today, and completes 60% correctly against 80%. A person finishes each failure at SAR 10. Which costs less per correct task, people included?",
       "options": [
         "The new one: it costs half per session",
         "Today's: about SAR 3.50 against about SAR 7.30",
@@ -380,7 +380,7 @@
       "correct": [
         1
       ],
-      "explanation": "Per 100 sessions: today 80 + 20 × 10 = 280 over 80 successes; new 40 + 40 × 10 = 440 over 60. The failures cost more than the model.",
+      "explanation": "Per 100 sessions: today 80 + 20 × 10 = 280 over 80 successes; new 40 + 40 × 10 = 440 over 60.",
       "misconceptions": [
         "Stops at the invoice: 0.40 against 0.80 leaves out the sessions a person has to finish",
         "",
@@ -398,31 +398,31 @@
       "timer": 30
     },
     {
-      "id": "check-review-q1",
+      "id": "check-placement-q1",
       "type": "single",
-      "prompt": "A draft review lists a prompt layout change (82% off the assistant's spend), a router (38% off) and a semantic cache (25% off), each measured alone on the same assistant, and promises finance the three together. What do you change?",
+      "prompt": "Six small models each have an accelerator instance, busy 3% on average. On a processor two would miss their latency objective; four would not. What do you do first?",
       "options": [
-        "Measure the three applied together in shipping order, or promise only the first",
-        "Nothing: the three percentages add up to the total saving",
-        "Report the average of the three, 48%",
-        "Keep the largest and delete the other two from the review"
+        "Reserve the six accelerator instances for a year to lower the hourly price",
+        "Move all six to processors, since 3% busy shows accelerators are not needed",
+        "Scale every instance to zero when idle, so idle hours cost nothing",
+        "Pool the four on processors at their summed peak, and the two on shared accelerators"
       ],
       "correct": [
-        0
+        3
       ],
-      "explanation": "All three act on the same input tokens. After the layout change the router and the cache have a fifth of the spend left to work on.",
+      "explanation": "The objective decides where each model can run; the summed peak decides how many instances; the purchase comes last.",
       "misconceptions": [
-        "",
-        "Adds percentages of the same tokens: the sum is above 100% of the spend",
-        "Averaging has no meaning here: each option acts on what the one before left",
-        "Drops two measured options that may still be worth shipping after the first"
+        "A commitment on six idle instances locks the waste in; buying comes after placement",
+        "Busy share says nothing about latency: two models miss their objective on a processor",
+        "A cold load of seconds breaks millisecond objectives for models that answer users",
+        ""
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 3,
       "session": 4,
-      "slide": "check-review",
+      "slide": "check-placement",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -430,7 +430,7 @@
     {
       "id": "q-cost-01",
       "type": "numeric",
-      "prompt": "A request sends 12,000 input tokens, 9,000 of them read from the cache, and receives 500 output tokens with no reasoning. Prices per million tokens: input SAR 4, cached input SAR 0.40, output SAR 16. Input tokens include the cached ones. What do 1,000 such requests cost, in SAR?",
+      "prompt": "A finance partner asks what a support assistant's requests cost before a price change is approved. The gateway log shows a typical request: 12,000 input tokens, of which 9,000 were read from the provider's prefix cache, and 500 output tokens with no reasoning tokens. Prices per million tokens are input SAR 4, cached input SAR 0.40 and output SAR 16. Input tokens include the cached ones. What do 1,000 such requests cost, in SAR?",
       "answer": 23.6,
       "tolerance": 0.1,
       "unit": "SAR",
@@ -450,12 +450,12 @@
     {
       "id": "q-cost-02",
       "type": "single",
-      "prompt": "A team's cost model is 12% below the invoice. The model multiplies the column output_tokens by the output price. The application runs with high reasoning, and the log holds no failed request. What explains the gap?",
+      "prompt": "A team builds a cost model from its gateway log and finds it 12% below the provider's invoice for the month. The model multiplies the column output_tokens by the output price, and the uncached and cached input tokens by their own prices. The application runs with high reasoning, and the log keeps each kind of token in its own column. The month had no failed or timed-out request. What explains the gap?",
       "options": [
-        "Cached tokens are priced at the full input price in the model",
-        "Reasoning tokens are billed as output and are not summed",
-        "The provider rounds every request up to 1,000 tokens",
-        "Input tokens are counted twice, once more as cached"
+        "The model prices cached input tokens at the full input price instead of the cached price",
+        "The model leaves out reasoning tokens, which the provider bills at the output price",
+        "The provider rounds every request up to the next 1,000 tokens before pricing it",
+        "The model counts cached input tokens twice, once inside input and once on their own"
       ],
       "correct": [
         1
@@ -481,7 +481,7 @@
     {
       "id": "q-cost-03",
       "type": "numeric",
-      "prompt": "A node is leased 10 hours a night for 30 nights at SAR 12 an hour. In that month it served 9,000 requests. What did one request cost on the node, in SAR?",
+      "prompt": "A team leases an accelerator node for a nightly summarisation job: 10 hours a night for 30 nights, at SAR 12 an hour, billed whether the node is busy or idle. In that month the node served 9,000 summary requests. The team wants to compare the result with the price per request of a hosted model. What did one request cost on the node, in SAR?",
       "answer": 0.4,
       "tolerance": 0.005,
       "unit": "SAR",
@@ -499,14 +499,45 @@
       "timer": 90
     },
     {
+      "id": "q-cost-04",
+      "type": "single",
+      "prompt": "A cost engineer checks one request in a gateway log against the invoice. Prices per million tokens: input SAR 2.00; cached input SAR 0.20; output SAR 8.00. Input includes cached tokens; output excludes reasoning tokens.\nAttempt 1: status timeout, after the provider began to answer; input 10,000; cached 8,000; output 100; reasoning 0.\nAttempt 2: status error, refused by the provider; input 10,000; cached 0; output 0; reasoning 0.\nAttempt 3: status ok; input 10,000; cached 8,000; output 400; reasoning 600.\nWhat does this request cost in total?",
+      "options": [
+        "SAR 0.0136, because only the attempt that returned an answer to the client is billed",
+        "SAR 0.0152, because both billed attempts count while reasoning tokens are not billed at all",
+        "SAR 0.0200, because the timeout and the successful attempt are billed, reasoning as output",
+        "SAR 0.0400, because all three attempts are billed at their full token counts and prices"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Attempt 1: 2,000 × 2.00 + 8,000 × 0.20 + 100 × 8.00 = 6,400. Attempt 2 was refused and is not billed. Attempt 3: 4,000 + 1,600 + (400 + 600) × 8.00 = 13,600. Together 20,000 per million: SAR 0.0200.",
+      "misconceptions": [
+        "Leaves out the timeout, which the provider started to answer and bills",
+        "Leaves out reasoning tokens, which are billed at the output price",
+        "",
+        "Bills the refused attempt, which the provider never started"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "what-a-failure-costs",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-agent-01",
       "type": "single",
-      "prompt": "An agent resends its whole history at every step, and the history grows by 1,500 tokens per step. Nothing is cached. A session of 20 steps becomes a session of 40 steps. How do the input tokens of the session change?",
+      "prompt": "A support agent resends its whole history at every step: the instructions, every earlier tool result and every earlier answer. The history grows by about 1,500 tokens per step, and nothing is cached because a time stamp at the top changes on each step. After a tool change, a typical session takes 40 steps where it took 20. How do the input tokens of a typical session change?",
       "options": [
-        "They double, like the number of steps",
-        "They grow by 30,000 tokens in total",
-        "They grow to about four times",
-        "They stay the same after step 20"
+        "They double, because the session now has twice as many steps as it had before",
+        "They grow by about 30,000 tokens in total, the 20 extra steps times 1,500 tokens",
+        "They grow to about four times, since input grows with the square of the steps",
+        "They stay about the same after step 20, because the history stops growing at that point"
       ],
       "correct": [
         2
@@ -532,12 +563,12 @@
     {
       "id": "q-agent-02",
       "type": "single",
-      "prompt": "A client sends a request and, after a timeout, retries up to 3 more times. The provider bills a request it started to answer, also when the client gave up. During an incident every attempt times out. A step normally costs SAR 0.05. What does one step cost during the incident?",
+      "prompt": "A dispute agent's client sends each request and, after a timeout, retries up to 3 more times at once. The provider bills a request it started to answer, also when the client gave up waiting. During a two-hour provider incident, every attempt times out after the provider has begun to answer. A step normally costs SAR 0.05. What does one step cost during the incident?",
       "options": [
-        "SAR 0.00",
-        "SAR 0.05",
-        "SAR 0.15",
-        "SAR 0.20"
+        "SAR 0.00, because no answer reached the client at any point during the incident",
+        "SAR 0.05, because a step is billed once whatever the number of attempts",
+        "SAR 0.15, because each of the three retries is billed at the normal price",
+        "SAR 0.20, because the first attempt and all three retries are billed, four times 0.05"
       ],
       "correct": [
         3
@@ -563,12 +594,12 @@
     {
       "id": "q-agent-03",
       "type": "single",
-      "prompt": "Of the ten most expensive sessions of an agent, eight have more than 60 steps and repeat the same tool call. Two have 6 steps, with one tool result of 80,000 tokens. Which pair of fixes addresses both kinds?",
+      "prompt": "A cost engineer reviews the ten most expensive sessions of a billing agent last month. Eight of them have more than 60 steps and repeat the same tool call with the same arguments. The other two have only 6 steps, but in each one a tool result holds 80,000 tokens of itemised bills that every later step resends. Which pair of fixes addresses both kinds of expensive session?",
       "options": [
-        "A step limit per session, and a size limit on tool results",
-        "A cheaper model tier for the agent, and a longer timeout",
-        "A daily budget for the team, and more retries per step",
-        "A semantic cache for the agent, and a higher rate limit"
+        "A step limit per session, and a size limit with paging on each tool result",
+        "A cheaper model tier for the whole agent, and a longer client timeout per step",
+        "A daily budget for the owning team, and more retries for each failed step",
+        "A semantic cache in front of the agent, and a higher gateway rate limit"
       ],
       "correct": [
         0
@@ -592,14 +623,45 @@
       "timer": 60
     },
     {
+      "id": "q-agent-04",
+      "type": "single",
+      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality floor last month. The team has time for one change this month. Which change should it make first?",
+      "options": [
+        "Add a stop rule at 10 steps, since looping sessions are the usual cause of overspend",
+        "Page the meter-reading tool, since it removes about SAR 1,840, the largest saving",
+        "Add a pause and a circuit breaker to retries, since failed attempts give nothing",
+        "Move the agent to the cheaper tier, since the base is the largest of the four parts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the floor, so it is not an option.",
+      "misconceptions": [
+        "Picks the fix that sounds most urgent without sizing it against the others",
+        "",
+        "Sizes nothing: retries are the smallest part of the bill",
+        "Ignores the floor that the cheaper tier failed"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "four-parts-of-a-session",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-showback-01",
       "type": "single",
-      "prompt": "A gateway spent SAR 10,000 in a month. Keys that belong to one team account for SAR 9,200. A shared key spent SAR 800, and tags identify the application for SAR 650 of it. Where do the remaining SAR 150 go in the showback table?",
+      "prompt": "A gateway spent SAR 10,000 last month, and finance asks for a showback table by team. Keys issued to a single team account for SAR 9,200. A shared legacy key spent SAR 800, and tags on its requests identify the application for SAR 650 of that. The remaining SAR 150 has no tag. Where does the SAR 150 go in the showback table?",
       "options": [
-        "Spread over the teams in proportion to their spend",
-        "On the row of the platform team that runs the gateway",
-        "Nowhere: the amount is under 2% of the total",
-        "On a row named unallocated, with an owner to chase it"
+        "Spread over all teams in proportion to their share of the attributed spend",
+        "On the row of the platform team that operates the gateway and owns the key",
+        "Nowhere, because the amount is under 2% of the total and changes no decision",
+        "On its own row named unallocated, with an owner who works to shrink it each month"
       ],
       "correct": [
         3
@@ -625,12 +687,12 @@
     {
       "id": "q-showback-02",
       "type": "single",
-      "prompt": "It is the first month of cost attribution on a gateway, and 6% of the spend is unallocated. Finance wants to charge each team's budget from next month. What do you advise?",
+      "prompt": "A gateway has just finished its first month of cost attribution. The showback table adds up to the invoice, but 6% of the spend is still unallocated, and two teams have already said that some rows are not theirs. The platform team expects the key and tag fixes to take about two months. Finance wants to charge each team's budget from next month. What do you advise?",
       "options": [
-        "Charge from next month, with the unallocated share on the largest team",
-        "Publish the table for some months and fix attribution, then charge",
-        "Charge from next month, with the unallocated share split equally",
-        "Publish nothing until every request carries a tag"
+        "Charge from next month, and put the unallocated 6% on the budget of the largest team",
+        "Publish the table for a few months while teams correct keys and tags, then charge",
+        "Charge from next month, and split the unallocated 6% in equal parts between all teams",
+        "Publish nothing until every request carries a tag and the table is complete and final"
       ],
       "correct": [
         1
@@ -656,11 +718,12 @@
     {
       "id": "q-showback-03",
       "type": "single",
-      "prompt": "Team A's key spent SAR 2,000 in a month. SAR 300 of it are requests that team B's application sent through team A's service, and the tags say so. Under a caller-pays rule, what does team A's row show?",
+      "prompt": "Team A owns a summarisation service, and its gateway key spent SAR 2,000 last month. SAR 300 of that came from requests that team B's dispute application sent through team A's service, and the tags on those requests say so. The organisation has agreed a caller-pays rule for one application calling another. What does team A's row show in the showback table?",
       "options": [
-        "SAR 1,700",
-        "SAR 2,000",
-        "SAR 2,300"
+        "SAR 1,700, because the SAR 300 moves to team B, whose application made the calls",
+        "SAR 2,000, because the gateway key that made all the calls was issued to team A",
+        "SAR 2,150, because the SAR 300 is split equally between the two teams involved",
+        "SAR 2,300, because team B's calls are added on top of team A's own spend"
       ],
       "correct": [
         0
@@ -669,6 +732,7 @@
       "misconceptions": [
         "",
         "Applies the owner-pays rule: the key decides",
+        "Splits the cost in place of applying the agreed rule",
         "Adds the amount in place of moving it"
       ],
       "lo": [
@@ -680,17 +744,48 @@
       "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "timer": 45
+      "timer": 60
+    },
+    {
+      "id": "q-showback-04",
+      "type": "single",
+      "prompt": "A retail group runs four applications that call language models through one gateway, and last month's invoice was SAR 20,000. Keys issued per application explain SAR 16,500. A legacy key shared by three teams spent SAR 3,000; tags on its requests attribute SAR 2,100 of that, and the rest carries no tag, although the teams agreed last quarter to tag every request. A further SAR 500 is on a provider key that the gateway never issued. The finance partner wants to start charging team budgets next quarter. The platform lead can make one change before then and is asked for the change that removes the most unallocated spend and will still hold next quarter. Which change should the platform lead make?",
+      "options": [
+        "Spread the unallocated SAR 1,400 over the teams by their share, so the table adds up",
+        "Bring the provider key that the gateway never issued behind the gateway, covering SAR 500",
+        "Remind the three teams to tag every request, as agreed last quarter, covering SAR 900",
+        "Issue each of the three teams its own key and retire the shared one, covering SAR 900"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Unallocated is 3,000 − 2,100 = SAR 900 without a tag plus SAR 500 outside the gateway. Keys per team cover the larger part, and a request without a key is refused, so the fix holds; the agreement to tag already failed once.",
+      "misconceptions": [
+        "Makes the table add up and removes the reason to fix attribution",
+        "Fixes the smaller of the two unallocated amounts",
+        "Relies on a tag that the teams already left out once",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "keys-and-tags",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "q-budget-01",
       "type": "single",
-      "prompt": "A gateway has one daily budget for all applications. An agent loops and uses the whole budget by midday. What happens to the customer assistant that shares the gateway?",
+      "prompt": "A gateway serves a customer-facing assistant, a dispute agent and an internal summary job. It has one hard daily budget of SAR 300 for all three applications together. On a day with a tool outage, the agent loops and spends the whole budget by midday, while the assistant behaves normally. What happens to the assistant's requests for the rest of the day?",
       "options": [
-        "It continues: a budget applies per application",
-        "Its requests wait in a queue until the evening",
-        "Its requests are refused until the window resets",
-        "It moves to a cheaper tier until the window resets"
+        "They continue as normal, because the budget is applied to each application separately",
+        "They wait in a queue at the gateway until the budget window resets",
+        "They are refused until the window resets, together with the agent's own requests",
+        "They are moved to a cheaper tier by the gateway until the budget window resets"
       ],
       "correct": [
         2
@@ -716,17 +811,17 @@
     {
       "id": "q-budget-02",
       "type": "single",
-      "prompt": "An application's daily spend over a calm month has a median of SAR 40, and its highest day was SAR 52. Which soft and hard daily limits fit it?",
+      "prompt": "An application's daily spend over a calm month had a median of SAR 40, and its highest normal day was SAR 52. The team sets the hard limit at about one and a half times the highest normal day, and the soft limit at about 80% of the hard limit. Which pair of daily limits fits these rules?",
       "options": [
-        "Soft SAR 30, hard SAR 40",
-        "Soft SAR 40, hard SAR 52",
-        "Soft SAR 62, hard SAR 78",
-        "Soft SAR 400, hard SAR 520"
+        "Soft SAR 30 and hard SAR 40, set below the median day to push spending down",
+        "Soft SAR 40 and hard SAR 52, set at the median day and the highest normal day",
+        "Soft SAR 62 and hard SAR 78, set above the highest normal day with a margin",
+        "Soft SAR 400 and hard SAR 520, set at ten times the median and the highest day"
       ],
       "correct": [
         2
       ],
-      "explanation": "Limits sit above the highest normal day, with a margin: the soft one warns on an unusual day and the hard one stops a runaway before it costs many days of spend.",
+      "explanation": "Hard: 1.5 × 52 = SAR 78. Soft: 0.8 × 78 = about SAR 62. Both sit above the highest normal day, so the soft one warns on an unusual day and the hard one stops a runaway early.",
       "misconceptions": [
         "Refuses normal traffic on half of the days",
         "A normal busy day reaches the hard limit",
@@ -747,17 +842,17 @@
     {
       "id": "q-budget-03",
       "type": "single",
-      "prompt": "A loop sends 30 cheap requests a minute. A long-context session sends 2 requests a minute, each with 80,000 tokens. The gateway has a limit of 12 requests a minute and a daily budget. Which control stops which?",
+      "prompt": "Two problems hit the same gateway on one day. A looping agent sends 30 cheap requests a minute, each costing SAR 0.002. A long-context session sends 2 requests a minute, each with 80,000 input tokens and costing SAR 0.25. The gateway has a rate limit of 12 requests a minute per application and a daily budget per application. Which control stops which problem first?",
       "options": [
-        "The rate limit stops the loop; the budget stops the long session",
-        "The budget stops the loop; the rate limit stops the long session",
-        "The rate limit stops both, the loop first",
-        "The budget stops both at the same moment"
+        "The rate limit stops the loop, and the budget stops the long-context session",
+        "The budget stops the loop, and the rate limit stops the long-context session",
+        "The rate limit stops both problems, the loop first and the long session later",
+        "The budget stops both problems at the same moment, when the day's spend is reached"
       ],
       "correct": [
         0
       ],
-      "explanation": "A limit on requests per minute acts on speed, a budget on money. The loop is fast and cheap; the long session is slow and expensive.",
+      "explanation": "A limit on requests per minute acts on speed, a budget on money. The loop is fast and cheap (SAR 0.06 a minute); the long session is slow and expensive (SAR 0.50 a minute) and never reaches 12 requests a minute.",
       "misconceptions": [
         "",
         "Reverses the two controls",
@@ -776,14 +871,45 @@
       "timer": 60
     },
     {
+      "id": "q-budget-04",
+      "type": "single",
+      "prompt": "A dispute agent normally makes at most 8 requests a minute, at about SAR 0.04 each. A tool outage makes it loop at 40 requests a minute. Its hard daily budget is SAR 120, and SAR 30 had already been spent that day when the loop began. The gateway also caps the agent at 12 requests a minute, so the loop runs at the cap. How long does the loop run before the hard budget refuses its requests?",
+      "options": [
+        "About 56 minutes, because the loop spends SAR 1.60 a minute from the remaining SAR 90",
+        "About 75 minutes, because the loop spends SAR 1.60 a minute from the SAR 120 budget",
+        "About 3 hours 8 minutes, because the cap holds spending to SAR 0.48 a minute from SAR 90",
+        "About 4 hours 10 minutes, because the cap holds spending to SAR 0.48 a minute from SAR 120"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "At the cap the loop spends 12 × 0.04 = SAR 0.48 a minute. SAR 120 − 30 = 90 remain, and 90 / 0.48 = 187.5 minutes, about 3 hours 8 minutes. The rate limit buys time; the budget ends the spend.",
+      "misconceptions": [
+        "Ignores the rate limit that holds the loop to 12 requests a minute",
+        "Ignores both the rate limit and the SAR 30 already spent",
+        "",
+        "Forgets the SAR 30 already spent that day"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "rate-limit-or-budget",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-eval-01",
       "type": "single",
-      "prompt": "Three configurations ran on 50 English and 50 Arabic tasks. X: 47 and 44 correct, SAR 0.004 a task. Y: 48 and 47, SAR 0.020. Z: 49 and 48, SAR 0.080. The floor is 92% in each language. Which one do you choose?",
+      "prompt": "Three configurations of a bilingual assistant ran on the same 50 English and 50 Arabic evaluation tasks. The owner's quality floor is 92% in each language.\nConfiguration X: English 47 of 50; Arabic 44 of 50; SAR 0.004 per task.\nConfiguration Y: English 48 of 50; Arabic 47 of 50; SAR 0.020 per task.\nConfiguration Z: English 49 of 50; Arabic 48 of 50; SAR 0.080 per task.\nWhich configuration should the team choose?",
       "options": [
-        "X, the cheapest: its 91% overall is close enough to the floor",
-        "Y, the cheapest that holds the floor in both languages",
-        "Z, the one with the highest pass rate",
-        "X, after the floor for Arabic is set to 88%"
+        "X, the cheapest, because its overall 91% is within one point of the floor",
+        "Y, the cheapest configuration that holds the floor in both languages",
+        "Z, because it has the highest pass rate in both English and Arabic",
+        "X, after the owner lowers the floor for Arabic to 88% to fit it"
       ],
       "correct": [
         1
@@ -809,12 +935,12 @@
     {
       "id": "q-eval-02",
       "type": "single",
-      "prompt": "Two configurations score 46 and 47 of 50 on the Arabic tasks. A colleague wants to rank the second above the first. What do you answer?",
+      "prompt": "Two configurations of an assistant were each run once on the same 50 Arabic evaluation tasks. The first answered 46 correctly and the second 47, and both cost about the same per task. A colleague wants to rank the second above the first in the report to the owner and switch production to it. What do you answer?",
       "options": [
-        "The second is better, so choose it whatever it costs",
-        "Average each with its English score, then rank them",
-        "Run both once more and keep the higher run of each",
-        "One task separates them: this sample cannot rank them"
+        "The second is better, so switch to it, since one more task is a real gain",
+        "Average each with its English score first, then rank the two configurations on that average",
+        "Run both once more, keep the higher of the two runs for each, and then rank them",
+        "One task separates them, within the noise of 50 tasks, so do not rank them"
       ],
       "correct": [
         3
@@ -840,12 +966,12 @@
     {
       "id": "q-eval-03",
       "type": "single",
-      "prompt": "High reasoning lifts a lookup assistant from 95% to 96% and triples its latency. It lifts a multi-step agent from 76% to 91%, where the floor is 90%. Where do you switch it on?",
+      "prompt": "A team measures high reasoning on two applications. On a lookup assistant it lifts the pass rate from 95% to 96%, adds 30% to the cost per task and triples the latency. On a multi-step dispute agent it lifts the pass rate from 76% to 91%, where the agent's floor is 90%. Where should the team switch high reasoning on?",
       "options": [
-        "For the agent only",
-        "For the assistant only",
-        "For both applications",
-        "For neither application"
+        "For the dispute agent only, where it moves the pass rate above the floor",
+        "For the lookup assistant only, where it raises the pass rate at a small cost",
+        "For both applications, because it raises the pass rate of each of them",
+        "For neither application, because it raises the cost and the latency in both of them"
       ],
       "correct": [
         0
@@ -866,12 +992,74 @@
       "level": "apply",
       "pool": "practice",
       "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-trim-01",
+      "type": "single",
+      "prompt": "A team shortens the system prompt of a bilingual assistant and reruns the same 100 evaluation tasks, 50 per language. The owner's floor is 90% in each language.\nFull prompt: 9,000 input tokens; SAR 0.030 per task; English 47 of 50; Arabic 46 of 50.\nTrim A, duplicated rules removed: 6,300 input tokens; SAR 0.022 per task; English 47 of 50; Arabic 45 of 50.\nTrim B, examples kept in English only: 4,500 input tokens; SAR 0.016 per task; English 48 of 50; Arabic 43 of 50.\nWhich prompt should the team ship?",
+      "options": [
+        "The full prompt, because Trim A loses one Arabic task and the saving is not worth it",
+        "Trim A, because it holds the floor in both languages at about 27% less per task",
+        "Trim B, because it costs least per task and has the best English score of the three",
+        "Trim B, because its overall pass rate of 91% is above the 90% floor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The floor is 45 of 50 in each language. Trim A holds it (47 and 45) and costs 0.022 / 0.030 = 73% of the full prompt. Trim B has 43 of 50, 86%, in Arabic and fails.",
+      "misconceptions": [
+        "Reads a one-task difference as a loss of quality while the floor still holds",
+        "",
+        "Judges the trim on English only",
+        "Averages the languages, which hides the one that fails"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "trim-then-retest",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-trim-02",
+      "type": "single",
+      "prompt": "A team shortens a bilingual assistant's prompt by 30% and checks the new prompt on a sample of English conversations, where quality holds. What evidence is still missing before the shorter prompt ships?",
+      "options": [
+        "A review of the shorter prompt by the engineers who wrote the original one",
+        "An estimate of the monthly saving from the 30% cut in input tokens",
+        "A sample of English answers from next week's traffic, compared with the old prompt",
+        "A rerun of the same evaluation tasks in Arabic, judged against the Arabic floor"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A shorter prompt is a new prompt: it ships after the evaluation passes in each language. Text cut on the evidence of English can remove what Arabic answers needed.",
+      "misconceptions": [
+        "Replaces a measurement with an opinion",
+        "Measures the saving, not the quality it may cost",
+        "Adds more English evidence and still none in Arabic",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "trim-then-retest",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
       "timer": 45
     },
     {
       "id": "q-route-01",
       "type": "numeric",
-      "prompt": "A cascade tries every request on a small tier at SAR 0.004 and sends those that fail its check to a medium tier at SAR 0.020. Of 100 requests, 30 are sent on. What do the 100 requests cost, in SAR?",
+      "prompt": "A cascade router sends every request first to a small tier at SAR 0.004 per request. A check rejects some answers, and those requests are sent on to a medium tier at SAR 0.020 per request. On a sample of 100 requests, the check rejected 30. Every attempt is billed, including the rejected ones. What do the 100 requests cost in total, in SAR?",
       "answer": 1,
       "tolerance": 0.01,
       "unit": "SAR",
@@ -891,12 +1079,12 @@
     {
       "id": "q-route-02",
       "type": "single",
-      "prompt": "On 100 requests, policy P costs SAR 1.20 and gives 80 right answers. Policy Q costs SAR 1.80 and gives 96. The floor is 90%. Which policy do you choose, and what does it cost per successful outcome?",
+      "prompt": "A team compares two routing policies on the same 100 labelled requests. Both totals include every attempt, escalations included. The quality floor is 90% right answers.\nPolicy P: SAR 1.20 in total; 80 right answers.\nPolicy Q: SAR 1.80 in total; 96 right answers.\nWhich policy should the team choose, and what is its cost per successful outcome?",
       "options": [
-        "P, at SAR 0.012",
-        "P, at SAR 0.015",
-        "Q, at SAR 0.018",
-        "Q, at SAR 0.019"
+        "P, at SAR 0.012 per request, because it is the cheaper of the two policies in total",
+        "P, at SAR 0.015 per right answer, because it costs less for each successful outcome",
+        "Q, at SAR 0.018 per request, because it is the only one above the floor",
+        "Q, at SAR 0.019 per right answer, because it is the only one above the floor"
       ],
       "correct": [
         3
@@ -922,17 +1110,17 @@
     {
       "id": "q-route-03",
       "type": "single",
-      "prompt": "The check of a cascade catches 5 of the small tier's 13 wrong answers in Arabic and 2 of its 4 in English. After routing, the pass rate in Arabic is below the floor. What do you change?",
+      "prompt": "A cascade for a bilingual assistant tries the small tier first and escalates the answers that fail a check. On 50 English and 50 Arabic labelled tasks:\nSmall tier, wrong answers: English 4; Arabic 13;\nWrong answers caught by the check and escalated: English 2; Arabic 5;\nFloor: 92% in each language.\nAfter routing, the Arabic pass rate is below the floor. What should the team change?",
       "options": [
-        "Lower the floor for Arabic to what the cascade reaches",
-        "Send Arabic requests directly to the medium tier",
-        "Send English requests directly to the medium tier",
-        "Remove the check and keep every answer of the small tier"
+        "Lower the floor for Arabic to the 84% that the cascade reaches today",
+        "Send Arabic requests straight to the medium tier, and keep the cascade for English",
+        "Send English requests straight to the medium tier, and keep the cascade for Arabic",
+        "Remove the check and keep every small-tier answer, to save the escalation cost"
       ],
       "correct": [
         1
       ],
-      "explanation": "The check misses most wrong answers in Arabic, so the small tier's errors pass through. Routing Arabic to the tier that holds the floor fixes that and keeps the saving on English.",
+      "explanation": "In Arabic 13 − 5 = 8 wrong answers pass the check: 42 of 50, 84%. Routing Arabic to the tier that holds the floor fixes that and keeps the saving on English, where 48 of 50 pass.",
       "misconceptions": [
         "Moves the floor to fit the router",
         "",
@@ -951,14 +1139,76 @@
       "timer": 60
     },
     {
+      "id": "q-route-04",
+      "type": "single",
+      "prompt": "A learned router sends each request of a support assistant to a small tier or a medium tier. Before launch, the team checks it on 400 labelled requests.\nSmall tier on all 400 requests: 360 right, 90%;\nRequests the router keeps on the small tier: 240 of 400;\nSmall-tier answers among those 240 that are right: 204;\nMedium tier on all 400 requests: 380 right, 95%;\nQuality floor: 92% right, also on the traffic that each tier serves.\nWhat should the team conclude about the router?",
+      "options": [
+        "It fails, because the answers it keeps on the small tier are 85% right",
+        "It passes, because the small tier scores 90% on all requests, close to the floor",
+        "It passes, because with the medium tier at 95% on the rest the blend is above the floor",
+        "It cannot be judged until it has run for a week on production traffic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The router keeps the requests it chooses, not an average sample: 204 of 240 is 85%. Even with the medium tier at 95% on the other 160, the blend is about 356 of 400, 89%.",
+      "misconceptions": [
+        "",
+        "Judges the router on the average of all requests, not on the ones it keeps",
+        "Assumes a blend without computing it",
+        "A graded sample of the routed traffic is the evidence needed"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "judge-the-routed-traffic",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-route-05",
+      "type": "single",
+      "prompt": "A router can move a long conversation from a medium tier to a large tier when a question looks hard. The conversation's prompt is 8,000 tokens, and on the medium tier 7,600 of them are read from the provider's cache on each turn, at a tenth of the input price. The large tier's input price is four times the medium tier's. Why does the input of the first turn after a switch cost far more than four times the input of a normal medium-tier turn?",
+      "options": [
+        "The large tier has nothing cached, so all 8,000 tokens pay its full input price",
+        "The large tier bills a fixed fee for every conversation that it takes over from another tier",
+        "The router sends the whole conversation twice, once to each tier, on every turn after the switch",
+        "The large tier writes longer answers, and output tokens cost more than input tokens"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A cache belongs to one model. A warm medium-tier turn pays 400 tokens at the full price and 7,600 at a tenth: 1,160 token-prices. The first large-tier turn pays 8,000 × 4 = 32,000, about 28 times as much.",
+      "misconceptions": [
+        "",
+        "Invents a fee that no price sheet in the course has",
+        "Invents a second call that the router does not make",
+        "Explains output cost, while the question is about input"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "switching-costs-cache",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
       "id": "q-prefix-01",
       "type": "single",
-      "prompt": "A prompt is built in this order: the customer's name, 6,000 tokens of instructions, the question. Across customers the provider reports no cached tokens. Why?",
+      "prompt": "A care assistant builds every prompt in this order: the customer's name, then 6,000 tokens of instructions and policy text that are the same for everyone, then the customer's question. Traffic is steady at several requests a second, and the provider caches prompts of 1,024 tokens or more. Across all customers, the log shows no cached tokens. Why?",
       "options": [
-        "The instructions are too long for the cache",
-        "The question changes on every request",
-        "The name comes first, so no prefix is shared",
-        "The entries expire before the next request"
+        "The instructions are too long, and the provider caches only prompts that are short",
+        "The question changes on every request, so the prompts of two requests differ",
+        "The name comes first, so the prompts of two customers differ from the first token on",
+        "Cache entries expire before the next request arrives, so none of them is read"
       ],
       "correct": [
         2
@@ -984,7 +1234,7 @@
     {
       "id": "q-prefix-02",
       "type": "numeric",
-      "prompt": "A prompt has 10,000 input tokens. After a change of layout 9,000 of them are read from the cache. Prices per million tokens: input SAR 3, cached input SAR 0.30. What does the input of 1,000 requests cost after the change, in SAR?",
+      "prompt": "A care assistant's prompt has 10,000 input tokens. Before a change of layout, none of them was read from the cache. After the change, 9,000 of them are read from the cache in busy hours. Prices per million tokens are input SAR 3 and cached input SAR 0.30, and input tokens include the cached ones. What does the input of 1,000 busy-hour requests cost after the change, in SAR?",
       "answer": 5.7,
       "tolerance": 0.05,
       "unit": "SAR",
@@ -1004,12 +1254,12 @@
     {
       "id": "q-prefix-03",
       "type": "single",
-      "prompt": "At night an assistant receives one request every 8 minutes. A cache entry lives 5 minutes, and writing one costs 1.25 times the input price. What does caching do to the cost of the night?",
+      "prompt": "A team moved an assistant's stable instructions to the front of the prompt, and the daytime bill fell by 70%. At night the assistant receives about one request every 8 minutes. A cache entry lives 5 minutes after its last use, and writing an entry costs 1.25 times the input price. The team plans to report the daytime saving for the whole month. What does caching do to the cost of the night?",
       "options": [
-        "It raises it: every request writes an entry nobody reads",
-        "It lowers it as in the day: the prompt is the same",
-        "It leaves it unchanged: an expired entry costs nothing",
-        "It lowers it to the cached price for every request"
+        "It raises it, because every night request writes an entry that nobody reads",
+        "It lowers it by 70% as in the day, because the prompt is the same",
+        "It leaves it unchanged, because an expired entry costs nothing to keep or to delete",
+        "It lowers it to the cached price for every request after the first one of the night"
       ],
       "correct": [
         0
@@ -1033,14 +1283,107 @@
       "timer": 60
     },
     {
+      "id": "q-prefix-04",
+      "type": "single",
+      "prompt": "A care assistant assembles its prompt in this order:\nPart 1, request time stamp: 12 tokens;\nPart 2, customer tier and language: 20 tokens;\nPart 3, instructions, the same for every request: 1,800 tokens;\nPart 4, policy text, the same for every request: 5,000 tokens;\nPart 5, history and question: about 300 tokens.\nPrices per million tokens: input SAR 3.00; cached input SAR 0.30. Input includes cached tokens.\nThe team moves parts 1 and 2 after part 4. In busy hours parts 3 and 4 are then read from the cache. What does the input of one busy-hour request cost after the change?",
+      "options": [
+        "About SAR 0.0021, because all 7,132 input tokens are billed at the cached price",
+        "About SAR 0.0030, because 6,800 tokens are cached and 332 pay the full price",
+        "About SAR 0.0214, as before, because moving the parts changes no token count",
+        "About SAR 0.0234, the full input price plus the cached price on the 6,800 tokens"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cached: 6,800 × 0.30 = 2,040. Uncached: (12 + 20 + 300) × 3.00 = 996. Together 3,036 per million, SAR 0.0030, against 7,132 × 3.00 = SAR 0.0214 before.",
+      "misconceptions": [
+        "Caches the parts that change on every request",
+        "",
+        "Ignores the cached price that the new order earns",
+        "Counts cached tokens twice: input includes them"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "stable-first",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-stream-01",
+      "type": "single",
+      "prompt": "A chat assistant starts streaming its answers. The prompt, the tier and the length of the answers stay the same. What changes for the user, and what changes on the bill?",
+      "options": [
+        "The first words appear sooner; the total time and the bill stay about the same",
+        "The first words appear sooner, and the bill falls because fewer tokens are generated",
+        "The whole answer arrives sooner, because the model writes faster when it streams",
+        "Nothing changes for the user, and the bill falls because streamed calls are discounted"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Streaming sends each token as it is written. The user reads from the first token; every token is still generated and billed, so the total time and the cost do not move.",
+      "misconceptions": [
+        "",
+        "Streaming changes when tokens are sent, not how many are written",
+        "The decode time per token is the same with or without streaming",
+        "Invents a discount that no price sheet in the course has"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "first-token-or-last",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 45
+    },
+    {
+      "id": "q-stream-02",
+      "type": "single",
+      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile, the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
+      "options": [
+        "Shorter answers, because they save about 3 seconds on every response the chat sends",
+        "Both together, because the first token appears only after the whole answer is written",
+        "The new layout, because it cuts reading to 0.2 seconds and the first token to about 0.7",
+        "Neither, because streaming already hides the time that is spent reading the prompt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The new layout cuts reading from 0.9 to 0.2 seconds: 1.4 − 0.7 = 0.7 seconds to the first token. Shorter answers save 120 × 25 ms = 3 seconds of total time and leave the first token at 1.4 seconds.",
+      "misconceptions": [
+        "Improves total time, while the objective is the first token",
+        "With streaming the first token arrives before the rest is written",
+        "",
+        "Streaming hides the writing of the answer, not the reading of the prompt"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "which-time-to-promise",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-semantic-01",
       "type": "single",
-      "prompt": "A semantic cache at threshold 0.90 answers \"How much is plan 85 a month?\" with the stored answer to \"How much is plan 55 a month?\". Both are public prices. What explains it?",
+      "prompt": "A semantic cache for a telecom assistant uses a similarity threshold of 0.90. A customer asks \"How much is plan 85 a month?\" and receives the stored answer to \"How much is plan 55 a month?\". Both answers are public prices, the entry was written yesterday, and entries with personal data are kept per customer. What explains the wrong answer?",
       "options": [
-        "The entries were not partitioned by customer, so they crossed",
-        "The entries were kept for too many days",
-        "The embedding has too few dimensions",
-        "The two questions are close as text and differ in one number"
+        "The entries were not kept per customer, so an answer crossed between customers",
+        "The entries were kept for too many days, so the stored price was out of date",
+        "The embedding model has too few dimensions to tell any two short questions apart",
+        "The two questions are close as text and differ only in the number that matters"
       ],
       "correct": [
         3
@@ -1066,12 +1409,12 @@
     {
       "id": "q-semantic-02",
       "type": "single",
-      "prompt": "An assistant answers four kinds of question. Which answer may a semantic cache share between customers?",
+      "prompt": "A telecom assistant with a semantic cache answers four kinds of question. The cache team must decide which kind of answer may be stored once and served to any customer who asks a similar question, and which must stay in each customer's own partition. Which kind of answer may the cache share between customers?",
       "options": [
-        "A customer's remaining data balance",
-        "The monthly price of a public plan",
-        "The status of a customer's dispute",
-        "The total of a customer's last invoice"
+        "A customer's remaining mobile data this month, read from that customer's own account",
+        "The monthly price of a public plan, read from the plan sheet published for every customer",
+        "The status of a customer's open billing dispute, read from the dispute system",
+        "The total of a customer's last invoice, read from the billing system for that account"
       ],
       "correct": [
         1
@@ -1092,12 +1435,12 @@
       "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "timer": 45
+      "timer": 60
     },
     {
       "id": "q-semantic-03",
       "type": "numeric",
-      "prompt": "An assistant receives 10,000 questions in a month. A semantic cache answers 30% of them, and 2% of the answers it serves are wrong. How many wrong answers does the cache serve in the month?",
+      "prompt": "A care assistant receives 10,000 questions in a month. At the chosen threshold, a semantic cache answers 30% of them without calling the model. On a labelled sample, 2% of the answers that the cache serves are wrong for the question asked. The owner wants to know how many customers would receive a wrong cached answer. How many wrong answers does the cache serve in the month?",
       "answer": 60,
       "tolerance": 0,
       "unit": "answers",
@@ -1117,12 +1460,12 @@
     {
       "id": "q-semantic-04",
       "type": "multi",
-      "prompt": "A team reports that its semantic cache answers 35% of questions. Which two measurements have to stand beside that figure before the cache ships?",
+      "prompt": "A team reports that its new semantic cache answers 35% of a care assistant's questions and would save about SAR 300 a month. Some cached answers draw on customers' account data, and the release review is next week. Which TWO measurements have to stand beside the hit rate before the cache ships? (Choose TWO.)",
       "options": [
-        "The rate of wrong answers served from the cache",
-        "The number of dimensions of the embedding",
-        "A test that no answer crosses from one customer to another",
-        "The memory the cache uses, in megabytes"
+        "The rate of wrong answers served from the cache, measured on labelled questions",
+        "The number of dimensions of the embedding model that compares the questions",
+        "A test that no answer built from one customer's data reaches another customer",
+        "The memory the cache uses on its server, in megabytes, at the busiest hour"
       ],
       "correct": [
         0,
@@ -1147,9 +1490,40 @@
       "timer": 60
     },
     {
+      "id": "q-semantic-05",
+      "type": "single",
+      "prompt": "A semantic cache serves about 1,200 answers a day about the prices of public plans, with a hit rate of 30%. The price sheet changes about once a month and is published with a new version number each time. Option 1 gives every entry a 2-day lifetime, which cuts the hit rate to 12%. Option 2 tags each entry with the version of the price sheet it was built from and drops those entries when a new version is published. Which option keeps answers correct with the smaller loss of hits?",
+      "options": [
+        "Option 2, because entries drop when the sheet changes and hits stay near 30%",
+        "Option 1, because entries older than 2 days are removed before they can mislead customers",
+        "Option 1 with a 7-day lifetime, to keep more hits while the old prices still expire",
+        "Neither, because a semantic cache should not store any answer that contains a price"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A lifetime still serves old prices until entries expire: up to two days, about 2,400 answers, after each change, and it costs most of the hits. A version tag drops the old answers at the moment the sheet changes.",
+      "misconceptions": [
+        "",
+        "A lifetime of 2 days still serves the old price for up to 2 days after a change",
+        "A longer lifetime serves old prices for longer",
+        "Public prices are safe to share once invalidation is tied to the sheet"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "stale-answers",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
       "id": "q-host-01",
       "type": "numeric",
-      "prompt": "A node costs SAR 10 an hour with operations. At the latency objective it serves 2,000 requests an hour. The API price of the same request is SAR 0.02. At what utilisation does the node break even, in percent?",
+      "prompt": "A team considers self-hosting a summarisation model. The leased node costs SAR 10 an hour including operations, billed every hour. At the latency objective it serves 2,000 requests an hour. The price of the same request through a hosted application programming interface (API), on the cheapest tier that holds the quality floor, is SAR 0.02. At what utilisation does the node break even with the API, in percent?",
       "answer": 25,
       "tolerance": 0.5,
       "unit": "%",
@@ -1169,21 +1543,21 @@
     {
       "id": "q-host-02",
       "type": "single",
-      "prompt": "Call transcripts are classified Restricted and may be processed in the Kingdom only: no transfer assessment is approved. A global API is the cheapest option, an in-Kingdom API costs 30% more, and a leased node in the Kingdom costs eight times more. All three hold the quality floor. Which do you recommend?",
+      "prompt": "Call transcripts are classified Restricted in the operator's register and may be processed in the Kingdom only: no transfer assessment is approved. A global application programming interface (API) is the cheapest option, an in-Kingdom API costs 30% more, and a leased node in the Kingdom costs eight times more. All three hold the quality floor in both languages. Which option do you recommend?",
       "options": [
-        "The global API, as the cheapest that holds the floor",
-        "The global API, while the transfer assessment is requested",
-        "The in-Kingdom API, as the cheapest allowed placement",
-        "The leased node, as the only way to keep data in the Kingdom"
+        "The in-Kingdom API, because it is the cheapest placement that the classification register allows",
+        "The global API, because it is the cheapest option that holds the quality floor",
+        "The global API for now, while a transfer assessment is requested and reviewed",
+        "The leased node, because only a node in the Kingdom keeps the data in the Kingdom"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "Placement comes before price: the register removes the global option. Among the allowed ones, the in-Kingdom API is the cheapest that holds the floor.",
       "misconceptions": [
+        "",
         "Compares prices before reading the register",
         "Acts on an approval that does not exist yet",
-        "",
         "An in-Kingdom region of a provider also keeps the data in the Kingdom"
       ],
       "lo": [
@@ -1191,7 +1565,7 @@
       ],
       "day": 3,
       "session": 1,
-      "slide": "khulasa-four-options",
+      "slide": "summary-four-options",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1,
@@ -1200,18 +1574,20 @@
     {
       "id": "q-host-03",
       "type": "single",
-      "prompt": "A benchmark of a node: at 8 concurrent requests, 40 requests a minute with a 95th percentile latency of 9 s; at 16, 70 a minute and 14 s; at 32, 90 a minute and 28 s. The objective is 95% of requests within 15 s. What capacity per hour goes into the cost model?",
+      "prompt": "A throughput benchmark of a summarisation node reports:\n8 concurrent requests: 40 requests a minute; 95th percentile latency 9 seconds;\n16 concurrent requests: 70 requests a minute; 95th percentile latency 14 seconds;\n32 concurrent requests: 90 requests a minute; 95th percentile latency 28 seconds.\nThe objective is 95% of requests within 15 seconds. What capacity per hour goes into the cost model?",
       "options": [
-        "2,400 requests",
-        "4,200 requests",
-        "5,400 requests"
+        "2,400 requests an hour, the throughput at the lowest load, as the safe value",
+        "4,000 requests an hour, the average of the three throughputs measured in the test",
+        "4,200 requests an hour, the highest throughput that still meets the objective",
+        "5,400 requests an hour, the highest throughput that the node reached anywhere in the test"
       ],
       "correct": [
-        1
+        2
       ],
       "explanation": "Capacity is the highest throughput that still meets the objective: 70 a minute at 14 s, so 4,200 an hour. At 90 a minute the latency is 28 s.",
       "misconceptions": [
         "Takes the lowest load as the safe one and wastes capacity",
+        "Averages loads that do and do not meet the objective",
         "",
         "Reads the highest throughput and ignores the objective"
       ],
@@ -1229,12 +1605,12 @@
     {
       "id": "q-host-04",
       "type": "single",
-      "prompt": "A node costs SAR 16 an hour on demand, or SAR 7,200 a month on a 12-month commitment. A team leased it 380, 395, 372, 410, 388 and 401 hours in the last six months and expects the same next year. What do you recommend?",
+      "prompt": "A team runs an evaluation service on one node. The node costs SAR 16 an hour on demand, or SAR 7,200 a month on a 12-month commitment. In the last six months the team leased it 380, 395, 372, 410, 388 and 401 hours, and it expects the same pattern next year. What do you recommend?",
       "options": [
-        "Commit: a committed hour costs SAR 9.68, far below the SAR 16 on-demand hour",
-        "Commit: usage this steady is what a commitment is for",
-        "Stay on demand: every month is below the 450-hour break-even",
-        "Commit once the monthly average passes 400 hours"
+        "Commit, because a committed hour costs SAR 9.68, far below the SAR 16 on-demand hour",
+        "Commit, because usage as steady as this from month to month is what a commitment is for",
+        "Stay on demand, because every month is below the break-even of 450 leased hours",
+        "Commit once the monthly average of leased hours passes 400, which it nearly does now"
       ],
       "correct": [
         2
@@ -1258,9 +1634,40 @@
       "timer": 60
     },
     {
+      "id": "q-host-05",
+      "type": "single",
+      "prompt": "A logistics company summarises 150,000 delivery complaints a month through an in-Kingdom application programming interface (API) at SAR 0.012 each, and the summaries hold the quality floor in both languages. The operations director has been offered a leased in-Kingdom node at SAR 9,000 a month reserved, plus SAR 2,000 a month of an engineer's time. At its latency objective the node serves 40,000 summaries a day. An open-weight model on the node scored one task below the floor in Arabic on the team's evaluation. Complaint volume is expected to stay flat next year. The director asks the cost engineer for a recommendation. What should the cost engineer recommend?",
+      "options": [
+        "Lease the node, because at its capacity of 1.2 million a month a summary costs under SAR 0.01",
+        "Lease the node, because complaints are personal data that only a self-hosted model may process",
+        "Keep the API until the open-weight model passes the floor, then move to the node",
+        "Keep the API at SAR 1,800 a month; the node costs SAR 11,000 and its model misses the floor"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "API: 150,000 × 0.012 = SAR 1,800. Node: 9,000 + 2,000 = SAR 11,000, used or idle, so it breaks even only near 920,000 summaries a month, six times today's flat volume. Its model also fails the floor in Arabic.",
+      "misconceptions": [
+        "Divides the cost by capacity, not by the summaries actually served",
+        "An in-Kingdom API already meets the placement rule",
+        "Passing the floor would not close a gap of six times in volume",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "when-to-host-anyway",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-batch-01",
       "type": "numeric",
-      "prompt": "A job costs SAR 2,000 a month on the interactive tier. One request in ten is urgent and stays interactive. The rest moves to a batch tier at half the price. What does the month cost now, in SAR?",
+      "prompt": "A summarisation job costs SAR 2,000 a month on the interactive tier. One request in ten is a complaint flagged for a call back and must stay interactive. The rest has no one waiting and can move to a batch tier at half the price, with results within a few hours. What does the month cost after the move, in SAR?",
       "answer": 1100,
       "tolerance": 1,
       "unit": "SAR",
@@ -1280,12 +1687,12 @@
     {
       "id": "q-batch-02",
       "type": "single",
-      "prompt": "Batches are submitted every 6 hours, and 95% of them complete within 3 hours. The owner needs nearly every result within 8 hours of the request. Does the schedule meet the need?",
+      "prompt": "A team plans a batch schedule for call summaries. It has tested one batch, which finished in 45 minutes.\nSubmission: every 6 hours;\nCompletion time: median 50 minutes; 95% of batches within 3 hours;\nOwner's need: nearly every summary within 8 hours of the call.\nThe batch price is the same whatever the schedule. Does this schedule meet the owner's need?",
       "options": [
-        "Yes: a batch completes within 3 hours",
-        "No: a request can wait 6 hours, then 3",
-        "Yes: the average wait is 3 hours, plus 3",
-        "No: the provider promises only 24 hours"
+        "Yes, because a batch completes within 3 hours in 95% of the cases measured",
+        "No, because a call can wait 6 hours for submission and then up to 3 hours more",
+        "Yes, because the average wait for submission is 3 hours, plus 3 hours to complete",
+        "No, because the provider's terms promise the results of a batch only within 24 hours"
       ],
       "correct": [
         1
@@ -1311,12 +1718,12 @@
     {
       "id": "q-batch-03",
       "type": "single",
-      "prompt": "A job already runs on a batch tier at half the price. Its prompt is 10% fixed instructions and 90% a transcript that never repeats. Why does adding a prefix cache change the bill only a little?",
+      "prompt": "A summarisation job already runs on a batch tier at half the interactive price. Each prompt is about 10% fixed instructions, the same for every call, and 90% a call transcript that never repeats. A team member proposes adding prompt caching to the batch job and expects a large further saving. Why does a prefix cache change the bill only a little?",
       "options": [
-        "The cache discounts only the fixed 10% of the input",
-        "Two discounts are never combined on one batch tier request",
-        "The batch tier already caches the whole prompt",
-        "Cached tokens cost more on a batch tier"
+        "The cache discounts only the fixed 10% of the input, not the transcripts",
+        "The provider does not combine a cache discount with a batch discount on one request",
+        "The batch tier already reads the whole prompt from a cache of its own",
+        "Cached tokens cost more than uncached tokens when they run on a batch tier"
       ],
       "correct": [
         0
@@ -1340,9 +1747,40 @@
       "timer": 60
     },
     {
+      "id": "q-batch-04",
+      "type": "single",
+      "prompt": "A job scores 20,000 insurance claims a day for a fraud team, which needs each score within 6 hours of the claim.\nInteractive tier: SAR 0.010 per claim; answers in seconds.\nBatch tier: SAR 0.005 per claim; median completion 40 minutes; 95th percentile 3.5 hours; longest this month 9 hours.\nSchedule X: one submission at the end of each day.\nSchedule Y: a submission every 2 hours.\nSchedule Z: a submission every 4 hours.\nWhich choice meets the need for nearly every claim at the lowest cost?",
+      "options": [
+        "Schedule X, because the batch price is the same for every schedule and one daily run is simplest",
+        "Schedule Y, because a claim waits up to 2 hours and then up to 3.5 hours to complete",
+        "Schedule Z, because a claim waits 2 hours on average and then 40 minutes at the median",
+        "The interactive tier, at SAR 200 a day, because the longest batch this month took 9 hours"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Turnaround is the wait for the next submission plus the completion time. Y: 2 + 3.5 = 5.5 hours, within 6. Z: 4 + 3.5 = 7.5 hours. X: up to a day. Y costs SAR 100 a day against 200 interactive.",
+      "misconceptions": [
+        "Forgets the wait for the next submission",
+        "",
+        "Plans with averages where the need is about nearly every claim",
+        "Plans with the single worst batch and pays twice for the rest"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "turnaround",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-outcome-01",
       "type": "numeric",
-      "prompt": "An agent handles 1,000 disputes at SAR 0.50 of model cost each. It resolves 700 correctly, escalates 200 to a person at SAR 20 each and resolves 100 wrongly, each reworked at SAR 50. What does a correctly resolved dispute cost, people included, in SAR?",
+      "prompt": "A billing agent handles 1,000 disputes in a month at SAR 0.50 of model cost each. It resolves 700 correctly. It escalates 200 to a person, at SAR 20 each, and resolves 100 wrongly, each reworked later at SAR 50. The owner wants the cost per correctly resolved dispute, people included. What is it, in SAR?",
       "answer": 13.57,
       "tolerance": 0.05,
       "unit": "SAR",
@@ -1362,12 +1800,12 @@
     {
       "id": "q-outcome-02",
       "type": "single",
-      "prompt": "Configuration A costs SAR 7.00 per correctly resolved dispute, people included, and 5% of its resolutions are wrong. B costs SAR 6.20, and 9% are wrong. The owner's floor is at most 6% wrong. Which runs in production?",
+      "prompt": "Two configurations of a dispute agent ran side by side for a month. Configuration A costs SAR 7.00 per correctly resolved dispute, people included, and 5% of its resolutions are wrong. Configuration B costs SAR 6.20, and 9% of its resolutions are wrong. The owner's floor for production is at most 6% wrong resolutions. Which configuration should run in production?",
       "options": [
-        "B, because it costs less per resolved dispute",
-        "B, after the floor is moved to 9% wrong",
-        "B for half of the disputes, to average 7% wrong",
-        "A, because B is cheaper and fails the floor"
+        "B, because it costs SAR 0.80 less per correctly resolved dispute, people included",
+        "B, after the owner moves the floor to 9% wrong to fit the cheaper option",
+        "A for half of the disputes and B for the rest, to average 7% wrong",
+        "A, because B is cheaper per outcome but its 9% wrong resolutions fail the owner's 6% floor"
       ],
       "correct": [
         3
@@ -1393,12 +1831,12 @@
     {
       "id": "q-outcome-03",
       "type": "single",
-      "prompt": "5,000 agent sessions cost SAR 4,000. Outcomes exist for 4,600 of them, and 3,800 of those were resolved. The 400 sessions without an outcome cost SAR 500. An analyst reports 4,000 / 3,800 as the cost per resolved session. What is wrong with it?",
+      "prompt": "An analyst joins a month of agent sessions from the gateway log with outcomes from the billing tool.\nSessions in the log: 5,000; cost SAR 4,000;\nSessions with a reviewed outcome: 4,600; resolved correctly among them: 3,800;\nSessions without an outcome: 400; cost SAR 500.\nThe analyst reports SAR 4,000 / 3,800 as the cost per resolved session. What is wrong with it?",
       "options": [
-        "The cost holds unreviewed sessions; the outcomes do not",
-        "The unreviewed sessions should all be counted as resolved",
-        "The unreviewed sessions should be counted as failed",
-        "No unit cost exists until every session is reviewed"
+        "The cost includes the 400 unreviewed sessions, but the count of outcomes does not",
+        "The 400 unreviewed sessions should be added to the resolved count before dividing",
+        "The cost should leave out the reviewed sessions that were resolved wrongly",
+        "No unit cost can be reported until every one of the 5,000 sessions is reviewed"
       ],
       "correct": [
         0
@@ -1407,8 +1845,8 @@
       "misconceptions": [
         "",
         "Invents outcomes that nobody recorded",
-        "Invents outcomes that nobody recorded",
-        "A unit cost on the reviewed sessions is valid when the rest is reported"
+        "Failed sessions were paid for and belong in the cost of the successes",
+        "A unit cost on the reviewed sessions is valid when the rest is reported beside it"
       ],
       "lo": [
         "LO6"
@@ -1422,20 +1860,53 @@
       "timer": 60
     },
     {
-      "id": "q-review-01",
+      "id": "q-outcome-04",
       "type": "single",
-      "prompt": "Five candidates, in SAR a month: A saves 3,000 and holds its quality floor; B saves 2,500 and fails its floor; C saves 900, D saves 600 and E saves 200, and all three hold theirs. Which three does the review recommend?",
+      "prompt": "A document assistant costs SAR 6,000 a month for 50,000 requests in 10,000 sessions. The owner counts an outcome when the user accepts the draft without edits, which happened in 7,000 sessions. A new configuration costs SAR 4,500 a month for the same traffic, and with it users accept 5,000 drafts without edits. Which configuration costs less per outcome?",
       "options": [
-        "A, B and C",
-        "A, C and D",
-        "C, D and E"
+        "The new one, at SAR 0.09 per request against SAR 0.12 per request today",
+        "The new one, at about SAR 0.64 per accepted draft against SAR 0.86 per draft today",
+        "Today's, at about SAR 0.60 per accepted draft against SAR 0.90 for the new one",
+        "Today's, at about SAR 0.86 per accepted draft against SAR 0.90 for the new one"
       ],
       "correct": [
-        1
+        3
+      ],
+      "explanation": "Today: 6,000 / 7,000 = SAR 0.86 per accepted draft. New: 4,500 / 5,000 = SAR 0.90. The cheaper bill buys fewer outcomes, and the drafts users had to edit also cost their time.",
+      "misconceptions": [
+        "Divides by requests, which the owner does not buy",
+        "Divides the new cost by today's number of outcomes",
+        "Divides today's cost by all sessions and the new cost by its outcomes",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "three-denominators",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-review-01",
+      "type": "single",
+      "prompt": "A cost engineer drafts the two-page review. Five candidate savings were measured, in SAR a month:\nA: saves 3,000; holds its quality floor;\nB: saves 2,500; fails its floor in Arabic;\nC: saves 900; holds its floor;\nD: saves 600; holds its floor;\nE: saves 200; holds its floor.\nThe review recommends three options and names one it refuses. Which three does it recommend?",
+      "options": [
+        "A, B and C, the three largest measured savings, together SAR 6,400 a month in total",
+        "A, B and D, with B's Arabic failure to be fixed after launch, SAR 6,100 a month",
+        "A, C and D, the three largest savings that hold their floor, SAR 4,500 a month",
+        "C, D and E, the three smallest changes and the least risk, SAR 1,700 a month"
+      ],
+      "correct": [
+        2
       ],
       "explanation": "The floor is applied first, then the ranking by measured saving. B is named in the review as the option that is refused, with the reason.",
       "misconceptions": [
         "Ranks by saving alone and ships a loss of quality",
+        "Ships a known failure and promises to fix it later",
         "",
         "Prefers small changes to the measured ranking"
       ],
@@ -1444,21 +1915,21 @@
       ],
       "day": 3,
       "session": 4,
-      "slide": "seven-candidates",
+      "slide": "the-review-ahead",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1,
-      "timer": 45
+      "timer": 60
     },
     {
       "id": "q-review-02",
       "type": "single",
-      "prompt": "A provider publishes no energy figures. The team has assumed watt-hours per thousand tokens for each tier. How does energy appear in the cost review?",
+      "prompt": "A provider publishes no energy figures for its models. The team has assumed watt-hours per thousand tokens for each tier from a published study, and the review must show energy beside cost for three options. The finance partner asks how these figures will appear in the two-page review. How should energy appear?",
       "options": [
-        "It is left out until measured figures exist",
-        "As a measured figure, since the tokens are measured",
-        "Per thousand requests beside cost, labelled as assumed",
-        "As the cost divided by the price of electricity"
+        "It is left out until the provider publishes measured energy figures for each of its tiers",
+        "As a measured figure, because the token counts that it is built from are measured",
+        "Per thousand requests beside cost, labelled as assumed, with the source of the assumption named",
+        "As the cost of the calls divided by the local price of electricity per kilowatt-hour"
       ],
       "correct": [
         2
@@ -1475,7 +1946,7 @@
       ],
       "day": 3,
       "session": 4,
-      "slide": "energy-beside-cost",
+      "slide": "the-review-ahead",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1484,11 +1955,12 @@
     {
       "id": "q-review-03",
       "type": "single",
-      "prompt": "A review has three options, in SAR a month: 1,000 on the lease of a node, 600 on the tier of a batch job, and 400 on the prompts of the same batch job, measured before the tier change. Which total can the review promise?",
+      "prompt": "A review has three measured options, in SAR a month. Option 1 saves 1,000 on the lease of an idle node. Option 2 saves 600 by moving a batch job to the batch tier. Option 3 saves 400 by trimming the prompts of the same batch job, measured before the tier change. The review promises only savings measured at the prices that will apply. Which total can the review promise?",
       "options": [
-        "SAR 1,000",
-        "SAR 1,600",
-        "SAR 2,000"
+        "SAR 1,000, because only the node saving has an invoice line of its own to show it",
+        "SAR 1,600, because options 1 and 2 act on different invoice lines, so their savings add up",
+        "SAR 1,800, with option 3 estimated at half of its saving after the tier change",
+        "SAR 2,000, because each of the three options was measured, and measured savings add up"
       ],
       "correct": [
         1
@@ -1497,6 +1969,7 @@
       "misconceptions": [
         "Drops a saving on a separate invoice line",
         "",
+        "Adds an estimate that was not measured at the new price",
         "Adds a saving measured on the old price of the same tokens"
       ],
       "lo": [
@@ -1504,21 +1977,21 @@
       ],
       "day": 3,
       "session": 4,
-      "slide": "savings-do-not-add",
+      "slide": "the-review-ahead",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
-      "timer": 45
+      "timer": 60
     },
     {
       "id": "q-review-04",
       "type": "single",
-      "prompt": "A layout change was measured on a replay of two busy hours and cut the cost of those hours by 80%. The evaluation tasks were not run again. Which sentence belongs in the review?",
+      "prompt": "A team moved the stable part of an assistant's prompt to the front. A replay of two busy hours showed that the cost of those hours fell by 80%. The evaluation tasks were not run again after the change, and the month also has long quiet nights. The review goes to the engineering lead and the finance partner. Which sentence belongs in the review?",
       "options": [
-        "The change saves 80% of the application's monthly spend",
-        "Quality is unchanged, as the prompt holds the same words",
-        "Nothing was left out: every figure comes from the log",
-        "Measured on two busy hours; quality was not retested"
+        "The change saves 80% of the assistant's monthly spend from next month on",
+        "Quality is unchanged, because the new prompt holds exactly the same words",
+        "Nothing was left out of the measurement, because every figure comes from the log",
+        "Measured on two busy hours only; quality was not retested after the change"
       ],
       "correct": [
         3
@@ -1535,11 +2008,105 @@
       ],
       "day": 3,
       "session": 4,
-      "slide": "anatomy-of-the-review",
+      "slide": "the-review-ahead",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-place-01",
+      "type": "multi",
+      "prompt": "A platform team measures five small models before moving them off dedicated accelerators. Latencies are in milliseconds (ms), at the 95th percentile, one request at a time.\nModel P, language identifier: objective 50 ms; processor 12 ms; accelerator 4 ms.\nModel Q, passage reranker: objective 60 ms; processor 240 ms; accelerator 20 ms.\nModel R, fraud score on tabular data: objective 100 ms; processor 15 ms; accelerator 14 ms.\nModel S, image check on uploaded documents: objective 300 ms; processor 900 ms; accelerator 70 ms.\nModel T, intent classifier: objective 80 ms; processor 35 ms; accelerator 6 ms.\nWhich TWO models must stay on an accelerator? (Choose TWO.)",
+      "options": [
+        "Model P, because on a processor it takes 12 ms against 4 ms on an accelerator",
+        "Model Q, because on a processor it takes 240 ms against an objective of 60 ms",
+        "Model S, because on a processor it takes 900 ms against an objective of 300 ms",
+        "Model T, because on a processor it takes 35 ms against 6 ms on an accelerator"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "The objective decides the hardware: only Q and S miss theirs on a processor. P, R and T are faster on an accelerator but already meet their objectives on a processor.",
+      "misconceptions": [
+        "Compares the two kinds of hardware, not the processor with the objective",
+        "",
+        "",
+        "Compares the two kinds of hardware, not the processor with the objective"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "requirement-first",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-place-02",
+      "type": "single",
+      "prompt": "An insurer's data science platform runs six small models on processors, one instance each, at SAR 700 an instance a month. The finance partner asks the platform lead to cut the SAR 4,200 monthly bill without missing any latency objective. Load tests show that one instance carries 100 requests a second of any mix of the six models within their objectives, and all six fit in its memory together. Peak loads, in requests a second: claims triage 70; document classifier 45; fraud score 60; chat intent 55; renewal score 30; complaint tagger 40. These peaks fall in different hours, and the highest combined load in any hour of the busiest day is 150. A shared pool must keep one spare instance. What should the platform lead propose?",
+      "options": [
+        "Two shared instances, SAR 1,400 a month, since the combined peak of 150 needs 1.5",
+        "Three shared instances, SAR 2,100 a month: two for the combined peak of 150, plus a spare",
+        "Four shared instances, SAR 2,800 a month: three for the sum of the six peaks, plus a spare",
+        "Six instances, SAR 4,200 a month, one per model, since each has its own objective"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A shared pool is sized at the peak of the sum: 150 / 100 = 1.5, so 2 instances, plus the spare: 3 × 700 = SAR 2,100, half today's bill. The sum of the peaks, 300, would size it for a moment that never happens.",
+      "misconceptions": [
+        "Forgets the spare instance that the pool rule requires",
+        "",
+        "Adds peaks that fall in different hours",
+        "Keeps one instance per model although one instance carries any mix"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "peak-of-the-sum",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-place-03",
+      "type": "single",
+      "prompt": "A shared processor pool needs 4 instances in every hour of the month, and a fifth instance for 10 busy hours a day. An instance costs SAR 1.20 an hour on demand, or SAR 600 a month reserved. The month has 730 hours over 30 days, and the pattern is expected to hold all year. Which way of buying the pool costs least?",
+      "options": [
+        "All five on demand, SAR 3,864 a month, to keep the freedom to shrink the pool",
+        "Three reserved and two on demand, SAR 3,036 a month, to keep some slack",
+        "Four reserved for the base and the fifth on demand, SAR 2,760 a month",
+        "All five reserved, SAR 3,000 a month, because the pool runs every day"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Break-even is 600 / 1.20 = 500 hours. The four base instances run 730 hours: reserve them, 4 × 600 = 2,400. The fifth runs 10 × 30 = 300 hours: on demand, 360. Total SAR 2,760.",
+      "misconceptions": [
+        "Pays the on-demand price for hours that run all month",
+        "Leaves a base instance on demand above its break-even",
+        "",
+        "Reserves an instance that runs only 300 hours, below the break-even"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "base-and-peak",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     }
   ]
 }

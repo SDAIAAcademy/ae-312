@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -42,15 +42,15 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Explain why cached, reasoning and failed tokens change the bill
 - Reconcile a cost model with an invoice line by line
 
-#### [day1#mawj-three-applications] Mawj Telecom runs three applications behind one gateway
+#### [day1#three-applications] A mobile and fibre operator runs three applications behind one gateway
 
 *The case study*
 
-- **Anis.** A bilingual care assistant. 37,974 requests in October, SAR 911.
-- **Khulasa.** A job that summarises calls. 25,633 tagged requests, SAR 846, and a pilot on a leased node.
-- **Fasil.** An agent that handles billing disputes. 3,200 sessions, SAR 2,515.
+- **Care assistant.** A bilingual care assistant. 37,974 requests in October, SAR 911.
+- **Call-summary job.** A job that summarises calls. 25,633 tagged requests, SAR 846, and a pilot on a leased node.
+- **Dispute agent.** An agent that handles billing disputes. 3,200 sessions, SAR 2,515.
 
-All three call the provider through **Maabar**, the gateway, which logs one row per attempt: 97,318 rows for the month. The invoice says SAR 8,242.62. You are the cost engineer who has to explain it.
+All three call the provider through **one model gateway**: 97,318 logged attempts in October, and an invoice of SAR 8,242.62 for you to explain.
 
 #### [day1#price-sheet] A request costs its tokens times the price of each kind
 
@@ -64,17 +64,17 @@ All three call the provider through **Maabar**, the gateway, which logs one row 
 
 SAR per million tokens. A synthetic price sheet for the labs, not a provider's.
 
-> **The shape is what lasts.** Output costs several times input, cached input a fraction of input, and each tier several times the one below. The figures change every few months.
+> **The shape is what lasts.** Output costs several times input, cached input a fraction of it; the figures change every few months.
 
 #### [day1#prefill-and-decode] Reading a prompt and writing an answer are different work
 
 *Why the prices differ*
 
-- **Prefill.** The model reads the whole prompt in one pass. Cheap per token, and paid again on every call.
-- **Decode.** The model writes one token at a time, each needing a pass. Expensive per token, and it sets the latency.
-- **Cached prefix.** A prompt start the provider has already read is not read again. Billed at a fraction of the input price.
+- **Prefill.** Reads the whole prompt in one pass: cheap per token, paid on every call.
+- **Decode.** Writes one token per pass: dear per token, and it sets the latency.
+- **Cached prefix.** A prompt start already read is billed at a fraction of the input price.
 
-One answer of Anis: 6,831 tokens in, 199 out, SAR 0.0229. The input side is **90%** of it, because every turn resends the instructions and the policy text.
+One answer of the care assistant: 6,831 tokens in, 199 out, SAR 0.0229, of which **90%** is input.
 
 #### [day1#four-kinds-of-token] A log row holds four kinds of token, and they overlap
 
@@ -89,7 +89,7 @@ cost = ( uncached          * price["input"]
        ) / 1e6
 ```
 
-> **What goes wrong.** Each provider and each gateway defines these fields its own way. Read the definition before you sum a column: whether input includes cached tokens, and whether output includes reasoning tokens.
+> **What goes wrong.** Providers and gateways define these fields differently: check whether input includes cached tokens and output includes reasoning.
 
 #### [day1#what-a-failure-costs] A failed call can still be a billed call
 
@@ -114,15 +114,14 @@ October has 1,751 timeouts in the log. They cost SAR 57 and nobody received thei
 | + reasoning tokens as output | 4,651.17 | -2.5% |
 | + billed timeouts | 4,708.59 | -1.3% |
 
-> **Close is not correct.** A model that lands near the invoice because two errors cancel breaks in the month the traffic mix changes.
+> **Close is not correct.** Two errors that cancel break when the traffic mix changes.
 
 #### [day1#accelerator-hours] A leased accelerator is paid by the hour, used or idle
 
 *The other unit of cost*
 
-- Khulasa's pilot leased one node for 8 hours a night: **248 hours at SAR 14**, SAR 3,472 on the invoice.
+- The call-summary job's pilot leased one node for 8 hours a night: **248 hours at SAR 14**, SAR 3,472 on the invoice.
 - It served 4,500 summaries and was busy **18%** of its leased time.
-- Cost per request is the lease over the requests served. Tokens on the node have no price.
 
 - **0.772** SAR per summary on the node
 - **0.033** SAR for the same job on the API
@@ -135,13 +134,13 @@ October has 1,751 timeouts in the log. They cost SAR 57 and nobody received thei
 2. **2 · Lines** beside each invoice line
 3. **3 · Gap** what has no row of yours
 
-Every line billed to the gateway's key matches the log token for token. The cost model gives SAR 8,180.59 against SAR 8,242.62: a gap of **0.75%**, all of it on a provider key the gateway never issued.
+The gateway's lines match the log token for token: SAR 8,180.59 against 8,242.62, a **0.75%** gap, all on a key the gateway never issued.
 
 #### [day1#check-cost-model] A model that is 1% under
 
 *Checkpoint*
 
-**Question:** A colleague's cost model sums the successful rows of the log and lands 1% under the invoice in a calm month. The next month has a two-hour provider incident. What happens to the gap?
+**Question:** A cost model sums the log's successful rows and lands 1% under the invoice in a calm month. The next month has a two-hour provider incident. What happens to the gap?
 
 - A. It stays near 1%, because failed calls are not billed
 - B. It shrinks, because fewer requests succeed
@@ -181,7 +180,7 @@ Compute cost per request for the three applications and reconcile it with the sy
 - **11.07** SAR, its most expensive session
 - **15x** the median, in one session of 70 steps
 
-The ten most expensive sessions of October all belong to the dispute agent. An average cost per request hides every one of them.
+The ten dearest sessions of October all belong to the dispute agent; an average per request hides them.
 
 #### [day1#every-step-resends] Every step resends everything before it
 
@@ -192,7 +191,7 @@ The ten most expensive sessions of October all belong to the dispute agent. An a
 - step 8: 9,441 tokens in, 9,088 cached
 - step 70: 34,823 tokens in, 34,304 cached, after one billed timeout
 
-> **Cost grows faster than steps.** Twice the steps is more than twice the cost, since each step's prompt holds all the earlier ones. In this session half of the cost came after step 44.
+> **Cost grows faster than steps.** Each prompt holds the earlier ones; half this session's cost came after step 44.
 
 #### [day1#cache-carries-the-agent] An agent loop is affordable because its prefix is cached
 
@@ -204,15 +203,15 @@ The ten most expensive sessions of October all belong to the dispute agent. An a
 | The same month with no cached token | SAR 4,339 |
 
 - Each step's prompt starts with the previous step's prompt, so most of it is billed at the cached price.
-- Anything that breaks that prefix, such as a new model or an edited history, is paid at the full input price.
+- Breaking the prefix, with a new model or an edited history, pays the full input price.
 
 #### [day1#retries-multiply] A retry resends the whole prompt, and an incident multiplies retries
 
 *Retries*
 
 - The worst session made **95 attempts for 70 steps**; 24 of them were billed timeouts.
-- A client that retries at once, up to four times, turns one provider incident into several times the load.
-- Retries are small in SAR here, 1.5% of the agent's month, and large in waiting: each timeout is a customer who waited a minute.
+- Immediate retries turn one incident into several times the load.
+- Small in SAR, 1.5% of the agent's month; large in waiting.
 
 - **What to configure.** Fewer attempts, a growing pause between them, and a circuit breaker that stops calling a provider that keeps failing.
 
@@ -231,11 +230,11 @@ The ten most expensive sessions of October all belong to the dispute agent. An a
 
 *Long contexts*
 
-- In 124 of 3,200 sessions a tool returned a year of itemised bills, and returned it again on later calls.
-- Those 4% of sessions hold SAR 188 of the SAR 455 of context growth.
-- One of them reached a prompt of 436,891 tokens in 8 steps and cost SAR 7.42.
+- In 124 of 3,200 sessions a tool returned a year of itemised bills, again on later calls.
+- Those 4% hold SAR 188 of the SAR 455 of context growth.
+- One reached 436,891 tokens in 8 steps: SAR 7.42.
 
-- **The fix is in the tool.** Return the three bills the dispute names, with a way to ask for more. A result the model does not need is paid for at every later step.
+- **The fix is in the tool.** Return the three bills the dispute names, with a way to ask for more.
 
 #### [day1#three-fixes-sized] Three causes, three fixes, each with its size
 
@@ -247,13 +246,13 @@ The ten most expensive sessions of October all belong to the dispute agent. An a
 | A tool returns too much | page and trim tool results | up to SAR 188.47 |
 | Timeouts retried at once | fewer attempts, a pause, a circuit breaker | SAR 38.40 |
 
-> **Size first.** The fix that sounds most urgent after an incident is not always the largest. A table like this is what a cost review is made of.
+> **Size first.** The fix that sounds most urgent is not always the largest.
 
 #### [day1#check-agent-cost] Twice the steps
 
 *Checkpoint*
 
-**Question:** After a change to a tool, the dispute agent takes 12 steps per session where it took 6. Nothing else changed and the prefix cache still works. What happens to the cost of a session?
+**Question:** After a tool change, the dispute agent takes 12 steps per session instead of 6. The prefix cache still works. What happens to a session's cost?
 
 - A. It more than doubles, because each added step also resends a longer history
 - B. It doubles, because cost is proportional to steps
@@ -292,16 +291,16 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 - An owner is a **team**, an **application** and an **environment**.
 - The gateway is where that is recorded, because every request passes through it.
 
-- **At Mawj.** The finance business partner receives one PDF a month. The question she is asked is always "whose is it?", and the invoice has no column for that.
+- **At the operator.** The finance business partner gets one invoice a month and one question: whose is it?
 
 #### [day1#keys-and-tags] A key says who is calling; a tag says what for
 
 *Two mechanisms*
 
-- **A gateway key.** Issued to one team, for one application, in one environment. Attribution costs nothing: it is the join of the log with the key register.
-- **A tag on the request.** Sent by the application: `app=khulasa;caller=fasil`. Finer than a key, and only as reliable as the code that sets it.
+- **A gateway key.** Issued to one team, application and environment. Attribution is a join with the key register.
+- **A tag on the request.** Sent by the application: `app=call-summary;caller=billing-agent`. Finer than a key, and only as reliable as the code that sets it.
 
-> **Prefer keys.** A key cannot be forgotten: a request without one is refused. A tag can be left out, and in October it was on 8% of the shared key's requests.
+> **Prefer keys.** A request without a key is refused; a tag can be left out, as on 8% of the shared key's requests.
 
 #### [day1#shared-key] The register says one team spent SAR 1,157. Three things are inside
 
@@ -309,11 +308,11 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 
 | On `key-shared-legacy` | Requests | SAR |
 | --- | --- | --- |
-| Khulasa, tagged | 25,633 | 846.21 |
+| Call-summary job, tagged | 25,633 | 846.21 |
 | Another team's experiment on the large tier | 1,115 | 239.90 |
 | No tag at all | 2,161 | 70.48 |
 
-> **What goes wrong.** A key issued "for now" before keys per application existed. A team without a key borrowed it for a week, at SAR 0.215 a request against Khulasa's SAR 0.033.
+> **What goes wrong.** A key issued "for now", borrowed by another team for a week: SAR 0.215 a request against the call-summary job's 0.033.
 
 #### [day1#unallocated-is-a-row] What nobody owns gets its own row
 
@@ -323,7 +322,7 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 - **A provider key outside the gateway**: SAR 62.02, on the invoice and in no log.
 - Together **1.6%** of the invoice: small, visible, and somebody's job to shrink.
 
-- **Do not spread it.** Giving unallocated spend to the largest team, or to everyone by share, makes the table add up and removes the reason to fix the tags.
+- **Do not spread it.** Spreading it makes the table add up and removes the reason to fix the tags.
 
 #### [day1#showback-table] The showback table adds up to the invoice
 
@@ -337,7 +336,7 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 | Network analytics | SAR 240 · 2.9% |
 | Unallocated | SAR 133 · 1.6% |
 
-Contact-centre analytics leads because of the node lease, SAR 3,472, not because of Khulasa's tokens.
+Contact-centre analytics leads because of the node lease, SAR 3,472, not because of the call-summary job's tokens.
 
 #### [day1#showback-before-chargeback] Showback before chargeback
 
@@ -347,16 +346,16 @@ Contact-centre analytics leads because of the node lease, SAR 3,472, not because
 2. **2 · Corrections** "that is not ours": tags and keys get fixed
 3. **3 · Chargeback** budgets are charged, from a table people trust
 
-> **Why the order.** The first tables are wrong in ways only the teams can see. A team charged from a table it never saw disputes the table, not its spend.
+> **Why the order.** The first tables are wrong in ways only the teams can see.
 
 #### [day1#caller-or-owner] When one application calls another, there is no settled way to split the cost
 
 *An open question*
 
-- **Owner pays.** Khulasa's team pays for every summary, whoever asked. Simple; the owner carries other teams' demand.
-- **Caller pays.** The dispute agent's team pays for the summaries it requests. Fairer on demand; the owner loses a reason to make the service cheaper.
+- **Owner pays.** The call-summary job's team pays for every summary. Simple; it carries other teams' demand.
+- **Caller pays.** The requesting team pays. Fairer on demand; the owner loses a reason to cut cost.
 
-At Mawj the rule moves **SAR 46.05** between two teams and changes nothing in the total. State the rule on the table; show what the other one would give.
+At the operator the rule moves **SAR 46.05** between two teams. State the rule on the table.
 
 #### [day1#check-untagged] The untagged 8%
 
@@ -401,18 +400,17 @@ Tag spend by team, application and environment through gateway keys and produce 
 - **Hard level.** Every later request in the scope is refused until the window ends.
 - **Window and scope.** A day or a month; a key, an application, an environment, a team.
 
-> **Use both.** Soft without hard is a message nobody must act on. Hard without soft is an outage with no warning.
+> **Use both.** Soft alone is ignored; hard alone is an outage without warning.
 
 #### [day1#scope-decides] One budget for the whole gateway refused the wrong application
 
 *17 October, replayed*
 
-- A tool outage made the dispute agent loop all afternoon.
-- The gateway's single daily budget, SAR 260, was spent before the evening.
-- Refused for the rest of the day: **474 requests of the care assistant**, 261 of the agent, 216 of Khulasa.
-- 229 customers of Anis got no answer in its busiest hours.
+- A tool outage made the agent loop; the single daily budget, SAR 260, ran out before evening.
+- Refused for the rest of the day: **474 requests of the care assistant**, 261 of the agent, 216 of the call-summary job.
+- 229 customers of the care assistant got no answer in its busiest hours.
 
-- **The budget worked.** It stopped the spend. Its scope was the problem: the first application to overspend used up everyone's allowance.
+- **The budget worked.** It stopped the spend; its scope refused everyone.
 
 #### [day1#levels-from-data] Levels come from the month's data, not from a round number
 
@@ -420,9 +418,9 @@ Tag spend by team, application and environment through gateway keys and produce 
 
 | Application | Median day | Highest normal day | Hard | Soft |
 | --- | --- | --- | --- | --- |
-| Anis | 32.9 | 36.0 | 60 | 48 |
-| Khulasa | 28.3 | 32.1 | 70 | 56 |
-| Fasil | 79.9 | 106.6 | 165 | 132 |
+| Care assistant | 32.9 | 36.0 | 60 | 48 |
+| Call-summary job | 28.3 | 32.1 | 70 | 56 |
+| Dispute agent | 79.9 | 106.6 | 165 | 132 |
 
 SAR per day, October without the incident day. Hard at about one and a half times the highest normal day; soft at 80% of hard.
 
@@ -431,14 +429,14 @@ SAR per day, October without the incident day. Hard at about one and a half time
 *Lab 1.4 · the policy*
 
 ```json
-// file: policy for Maabar (the lab's gateway model)
+// file: policy of the lab's gateway model
 {"window": "day",
  "budgets": [
-   {"scope": "app", "match": "anis",    "soft_sar": 48,  "hard_sar": 60},
-   {"scope": "app", "match": "khulasa", "soft_sar": 56,  "hard_sar": 70},
-   {"scope": "app", "match": "fasil",   "soft_sar": 132, "hard_sar": 165}],
+   {"scope": "app", "match": "assistant",     "soft_sar": 48,  "hard_sar": 60},
+   {"scope": "app", "match": "call-summary",  "soft_sar": 56,  "hard_sar": 70},
+   {"scope": "app", "match": "billing-agent", "soft_sar": 132, "hard_sar": 165}],
  "rate_limits": [
-   {"scope": "app", "match": "fasil", "requests_per_minute": 12}]}
+   {"scope": "app", "match": "billing-agent", "requests_per_minute": 12}]}
 ```
 
 #### [day1#hard-limit-trips] With budgets per application the hard limit trips on the agent only
@@ -447,19 +445,19 @@ SAR per day, October without the incident day. Hard at about one and a half time
 
 - **39 min** from soft alert to hard limit
 - **961** agent requests refused, in 28 sessions
-- **0** requests of Anis refused
+- **0** requests of the care assistant refused
 - **SAR 80** not spent that day
 
-> **A refusal is not free.** Those 28 sessions were customers with a billing dispute. A hard limit needs a plan for them: hand the case to a person and say so.
+> **A refusal is not free.** 28 customers with a dispute: hand each to a person, and say so.
 
 #### [day1#rate-limit-or-budget] A rate limit acts in a minute; a budget acts in a day
 
 *Limits*
 
-- **Rate limit.** Requests or tokens per minute. For bursts and loops. At 12 requests a minute, twice the agent's busiest calm minute, the loop was slowed **2 hours 46 minutes** before the budget ran out.
+- **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **2 hours 46 minutes** before the budget ran out.
 - **Budget.** SAR per day or month. For the total. It does not notice a burst until the money is gone.
 
-The cheapest control of all was not at the gateway: a step budget in the agent (Lab 1.2) ends a loop at step 12.
+Cheapest of all: a step budget in the agent ends a loop at step 12.
 
 #### [day1#check-budget-scope] Three applications, one budget
 
@@ -499,7 +497,7 @@ Set soft and hard budgets per application on the gateway and trip the hard limit
 
 *Tomorrow*
 
-Set the quality floor first, in Arabic and in English. Then find the cheapest configuration that keeps it, a router with a fallback, and two caches that are measured before they are trusted.
+The quality floor first, in Arabic and English; then the cheapest configuration that keeps it, a router, and two caches measured before they are trusted.
 
 - Optional: a free key for a hosted model, for one step of Lab 2.1. Without it the step uses supplied outputs.
 - Read the 100 tasks of one application in `labs/data/eval/`.

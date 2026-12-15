@@ -1,0 +1,13 @@
+model,purpose,serves,kind,parameters_millions,memory_gb,objective_p95_ms,processor_p95_ms,processor_rps_at_objective,accelerator_p95_ms,accelerator_rps_at_objective,cold_load_s,placed_today
+SM-01,intent classifier,care assistant chat,distilled text encoder,66,0.3,100,22,45,6,900,4.0,dedicated accelerator
+SM-02,language identifier,router of the gateway,character n-gram model,2,0.1,20,2,1500,2,4000,0.5,dedicated accelerator
+SM-03,embedding model,semantic cache,text encoder,335,1.4,50,140,0,11,220,9.0,dedicated accelerator
+SM-04,passage reranker,care assistant retrieval,cross-encoder,300,1.2,80,310,0,24,60,8.0,dedicated accelerator
+SM-05,abuse filter,care assistant chat,text classifier,125,0.6,40,65,0,5,700,5.0,dedicated accelerator
+SM-06,churn score,care agents' account screen,gradient-boosted trees,1,0.2,200,9,300,8,600,1.0,dedicated accelerator
+SM-07,SIM-swap fraud score,SIM replacement requests,gradient-boosted trees,1,0.2,150,7,350,6,700,1.0,dedicated accelerator
+SM-08,fault-ticket classifier,fibre fault tickets,linear text model,1,0.1,300,12,250,10,500,0.8,dedicated accelerator
+SM-09,complaint priority,complaint queue,small text encoder,22,0.15,500,35,90,7,900,2.0,dedicated accelerator
+SM-10,call-reason tagger,call summaries,text encoder,110,0.5,1000,120,12,15,160,6.0,dedicated accelerator
+SM-11,entity masker,transcripts before logging,token classifier,110,0.5,300,95,20,12,240,6.0,dedicated accelerator
+SM-12,bill anomaly detector,nightly bill run,isolation forest,1,0.05,1000,15,400,14,500,0.6,dedicated accelerator
