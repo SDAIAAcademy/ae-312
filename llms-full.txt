@@ -169,7 +169,7 @@ Lab 1.1 · 25 min
 
 Compute cost per request for the three applications and reconcile it with the synthetic invoice: from a naive model that is close for the wrong reasons to one that matches line by line, within 2% in total.
 
-[D1_1_cost_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_1_cost_model.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_1_cost_model.ipynb)
 
 - [ ] Price one request by hand from the price sheet (5 min)
 - [ ] The month with a naive model, against the invoice (5 min)
@@ -281,7 +281,7 @@ Lab 1.2 · 25 min
 
 Find the ten most expensive sessions and attribute their cost to steps, retries and context growth, then size a fix for each cause.
 
-[D1_2_expensive_sessions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb)
 
 - [ ] Cost per session, and the top ten (5 min)
 - [ ] Split each session: base, context growth, extra steps, retries (9 min)
@@ -390,7 +390,7 @@ Lab 1.3 · 25 min
 
 Tag spend by team, application and environment through gateway keys and produce a showback table that adds up to the invoice.
 
-[D1_3_showback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb)
 
 - [ ] Join the usage log to the key register (5 min)
 - [ ] Split the shared key by its tags (6 min)
@@ -492,7 +492,7 @@ Lab 1.4 · 25 min
 
 Set soft and hard budgets per application on the gateway and trip the hard limit with the replayed spike of day 17, without refusing the care assistant.
 
-[D1_4_budgets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb)
 
 - [ ] Read the policy and replay a calm day (5 min)
 - [ ] Replay the spike under one global budget (5 min)
@@ -677,7 +677,7 @@ Lab 2.1 · 25 min
 
 Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, test two shorter prompts against the floor, and rerun ten tasks live.
 
-[D2_1_own_tasks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb)
 
 - [ ] A grader for the care assistant (5 min)
 - [ ] Score six configurations: quality, latency, cost (6 min)
@@ -809,7 +809,7 @@ Lab 2.2 · 25 min
 
 Build a two-tier router with a quality check and fallback and measure cost per successful outcome against always using one tier.
 
-[D2_2_router.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb)
 
 - [ ] Baselines: always small, always medium (4 min)
 - [ ] A quality check that needs no label (6 min)
@@ -929,7 +929,7 @@ Lab 2.3 · 25 min
 
 Move stable content to the front of the care assistant's prompt and measure the cache hit rate and cost on two hours of replayed traffic.
 
-[D2_3_prefix_cache.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb)
 
 - [ ] Replay the current layout through the prefix cache (5 min)
 - [ ] Find what breaks the prefix (5 min)
@@ -1044,7 +1044,7 @@ Lab 2.4 · 25 min
 
 Add a semantic cache to the care assistant, measure hit and wrong-answer rates at three thresholds and test that no answer crosses customers.
 
-[D2_4_semantic_cache.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb)
 
 - [ ] An exact-match cache as the baseline (4 min)
 - [ ] A semantic cache at three thresholds (7 min)
@@ -1262,7 +1262,7 @@ Lab 3.1 · 25 min
 
 Fill a cost model for serving an open-weight model and find break-even utilisation against API prices, after the classification register has said where each dataset may go.
 
-[D3_1_break_even.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb)
 
 - [ ] Capacity at the latency objective, from the benchmark (5 min)
 - [ ] Cost per request against utilisation (6 min)
@@ -1365,7 +1365,7 @@ Lab 3.2 · 25 min
 
 Move the call-summary job to a batch tier and recompute cost and turnaround under three submission schedules, keeping urgent calls interactive.
 
-[D3_2_batch_tier.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb)
 
 - [ ] What the job costs on the interactive tier (4 min)
 - [ ] The same month on the batch tier (5 min)
@@ -1476,7 +1476,7 @@ Lab 3.3 · 25 min
 
 Join cost with evaluation outcomes and report cost per resolved dispute for two configurations of the dispute agent, with and without the cost of human escalations.
 
-[D3_3_cost_per_outcome.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
 
 - [ ] Join session cost with outcomes, and count what did not join (6 min)
 - [ ] Three unit costs: request, session, resolved dispute (6 min)
@@ -1587,7 +1587,7 @@ Lab 3.4 · 25 min
 
 Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base.
 
-[D3_4_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
 
 - [ ] Today's bill, and how busy each model is (4 min)
 - [ ] Which models need an accelerator (6 min)

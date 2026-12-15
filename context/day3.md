@@ -204,7 +204,7 @@ Lab 3.1 · 25 min
 
 Fill a cost model for serving an open-weight model and find break-even utilisation against API prices, after the classification register has said where each dataset may go.
 
-[D3_1_break_even.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_1_break_even.ipynb)
 
 - [ ] Capacity at the latency objective, from the benchmark (5 min)
 - [ ] Cost per request against utilisation (6 min)
@@ -307,7 +307,7 @@ Lab 3.2 · 25 min
 
 Move the call-summary job to a batch tier and recompute cost and turnaround under three submission schedules, keeping urgent calls interactive.
 
-[D3_2_batch_tier.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_2_batch_tier.ipynb)
 
 - [ ] What the job costs on the interactive tier (4 min)
 - [ ] The same month on the batch tier (5 min)
@@ -418,7 +418,7 @@ Lab 3.3 · 25 min
 
 Join cost with evaluation outcomes and report cost per resolved dispute for two configurations of the dispute agent, with and without the cost of human escalations.
 
-[D3_3_cost_per_outcome.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_3_cost_per_outcome.ipynb)
 
 - [ ] Join session cost with outcomes, and count what did not join (6 min)
 - [ ] Three unit costs: request, session, resolved dispute (6 min)
@@ -529,7 +529,7 @@ Lab 3.4 · 25 min
 
 Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base.
 
-[D3_4_placement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D3_4_placement.ipynb)
 
 - [ ] Today's bill, and how busy each model is (4 min)
 - [ ] Which models need an accelerator (6 min)

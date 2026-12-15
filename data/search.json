@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T12:09:33Z",
     "version": "2027.3.0",
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 1,
       "title": "A cost model that matches the invoice",
-      "text": "Lab 1.1 · 25 min A cost model that matches the invoice Compute cost per request for the three applications and reconcile it with the synthetic invoice: from a naive model that is close for the wrong reasons to one that matches line by line, within 2% in total. D1_1_cost_model.ipynb Price one request by hand from the price sheet 5 min The month with a naive model, against the invoice 5 min Add cached tokens, reasoning tokens and billed failures 7 min Add the accelerator-hours of the pilot node 4 min Reconcile line by line and state the gap 4 min ✱ Stretch: Find the spend the gateway never saw",
+      "text": "Lab 1.1 · 25 min A cost model that matches the invoice Compute cost per request for the three applications and reconcile it with the synthetic invoice: from a naive model that is close for the wrong reasons to one that matches line by line, within 2% in total. Open in Colab Price one request by hand from the price sheet 5 min The month with a naive model, against the invoice 5 min Add cached tokens, reasoning tokens and billed failures 7 min Add the accelerator-hours of the pilot node 4 min Reconcile line by line and state the gap 4 min ✱ Stretch: Find the spend the gateway never saw",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "The ten most expensive sessions",
-      "text": "Lab 1.2 · 25 min The ten most expensive sessions Find the ten most expensive sessions and attribute their cost to steps, retries and context growth, then size a fix for each cause. D1_2_expensive_sessions.ipynb Cost per session, and the top ten 5 min Split each session: base, context growth, extra steps, retries 9 min Read the worst session step by step 5 min Three causes, three fixes and their size 6 min ✱ Stretch: What the agent would cost without its prefix cache",
+      "text": "Lab 1.2 · 25 min The ten most expensive sessions Find the ten most expensive sessions and attribute their cost to steps, retries and context growth, then size a fix for each cause. Open in Colab Cost per session, and the top ten 5 min Split each session: base, context growth, extra steps, retries 9 min Read the worst session step by step 5 min Three causes, three fixes and their size 6 min ✱ Stretch: What the agent would cost without its prefix cache",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 3,
       "title": "A showback table from gateway keys",
-      "text": "Lab 1.3 · 25 min A showback table from gateway keys Tag spend by team, application and environment through gateway keys and produce a showback table that adds up to the invoice. D1_3_showback.ipynb Join the usage log to the key register 5 min Split the shared key by its tags 6 min Showback by team, application and environment 7 min Calls between applications: caller pays or owner pays 7 min ✱ Stretch: Spread the idle accelerator-hours by tokens and by requests",
+      "text": "Lab 1.3 · 25 min A showback table from gateway keys Tag spend by team, application and environment through gateway keys and produce a showback table that adds up to the invoice. Open in Colab Join the usage log to the key register 5 min Split the shared key by its tags 6 min Showback by team, application and environment 7 min Calls between applications: caller pays or owner pays 7 min ✱ Stretch: Spread the idle accelerator-hours by tokens and by requests",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -384,7 +384,7 @@
       "n": 42,
       "session": 4,
       "title": "Soft and hard budgets, and a spike",
-      "text": "Lab 1.4 · 25 min Soft and hard budgets, and a spike Set soft and hard budgets per application on the gateway and trip the hard limit with the replayed spike of day 17, without refusing the care assistant. D1_4_budgets.ipynb Read the policy and replay a calm day 5 min Replay the spike under one global budget 5 min Budgets per application: soft and hard 8 min Trip the hard limit and read the gateway log 4 min A requests-per-minute limit for the agent 3 min ✱ Stretch: A budget per environment, so that staging cannot spend production money",
+      "text": "Lab 1.4 · 25 min Soft and hard budgets, and a spike Set soft and hard budgets per application on the gateway and trip the hard limit with the replayed spike of day 17, without refusing the care assistant. Open in Colab Read the policy and replay a calm day 5 min Replay the spike under one global budget 5 min Budgets per application: soft and hard 8 min Trip the hard limit and read the gateway log 4 min A requests-per-minute limit for the agent 3 min ✱ Stretch: A budget per environment, so that staging cannot spend production money",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -546,7 +546,7 @@
       "n": 16,
       "session": 1,
       "title": "Three tiers, two reasoning settings, your own tasks",
-      "text": "Lab 2.1 · 25 min Three tiers, two reasoning settings, your own tasks Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, test two shorter prompts against the floor, and rerun ten tasks live. D2_1_own_tasks.ipynb A grader for the care assistant 5 min Score six configurations: quality, latency, cost 6 min Split by language and apply the quality floor 5 min Two shorter prompts, checked in both languages 4 min Rerun ten tasks live and compare 5 min ✱ Stretch: The same table for the call-summary job and the dispute agent",
+      "text": "Lab 2.1 · 25 min Three tiers, two reasoning settings, your own tasks Score supplied outputs of three model tiers at two reasoning settings on 100 tasks for quality, latency and cost, test two shorter prompts against the floor, and rerun ten tasks live. Open in Colab A grader for the care assistant 5 min Score six configurations: quality, latency, cost 6 min Split by language and apply the quality floor 5 min Two shorter prompts, checked in both languages 4 min Rerun ten tasks live and compare 5 min ✱ Stretch: The same table for the call-summary job and the dispute agent",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -654,7 +654,7 @@
       "n": 28,
       "session": 2,
       "title": "A two-tier router with a quality check",
-      "text": "Lab 2.2 · 25 min A two-tier router with a quality check Build a two-tier router with a quality check and fallback and measure cost per successful outcome against always using one tier. D2_2_router.ipynb Baselines: always small, always medium 4 min A quality check that needs no label 6 min The cascade, with fallback on errors 8 min Cost per successful outcome, and the router file 7 min ✱ Stretch: What a tier switch in the middle of a session costs in cache",
+      "text": "Lab 2.2 · 25 min A two-tier router with a quality check Build a two-tier router with a quality check and fallback and measure cost per successful outcome against always using one tier. Open in Colab Baselines: always small, always medium 4 min A quality check that needs no label 6 min The cascade, with fallback on errors 8 min Cost per successful outcome, and the router file 7 min ✱ Stretch: What a tier switch in the middle of a session costs in cache",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -753,7 +753,7 @@
       "n": 39,
       "session": 3,
       "title": "Prompt layout for prefix reuse",
-      "text": "Lab 2.3 · 25 min Prompt layout for prefix reuse Move stable content to the front of the care assistant's prompt and measure the cache hit rate and cost on two hours of replayed traffic. D2_3_prefix_cache.ipynb Replay the current layout through the prefix cache 5 min Find what breaks the prefix 5 min Reorder: stable first, variable last 8 min Hit rate, cost and time to first token, before and after 7 min ✱ Stretch: A quiet period: when does a cache with a write premium lose money?",
+      "text": "Lab 2.3 · 25 min Prompt layout for prefix reuse Move stable content to the front of the care assistant's prompt and measure the cache hit rate and cost on two hours of replayed traffic. Open in Colab Replay the current layout through the prefix cache 5 min Find what breaks the prefix 5 min Reorder: stable first, variable last 8 min Hit rate, cost and time to first token, before and after 7 min ✱ Stretch: A quiet period: when does a cache with a write premium lose money?",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -843,7 +843,7 @@
       "n": 49,
       "session": 4,
       "title": "A semantic cache and its wrong answers",
-      "text": "Lab 2.4 · 25 min A semantic cache and its wrong answers Add a semantic cache to the care assistant, measure hit and wrong-answer rates at three thresholds and test that no answer crosses customers. D2_4_semantic_cache.ipynb An exact-match cache as the baseline 4 min A semantic cache at three thresholds 7 min The wrong-answer rate from labelled questions 6 min An isolation test: failing, then passing 8 min ✱ Stretch: A price changes on day 15: how long does the cache serve the old one?",
+      "text": "Lab 2.4 · 25 min A semantic cache and its wrong answers Add a semantic cache to the care assistant, measure hit and wrong-answer rates at three thresholds and test that no answer crosses customers. Open in Colab An exact-match cache as the baseline 4 min A semantic cache at three thresholds 7 min The wrong-answer rate from labelled questions 6 min An isolation test: failing, then passing 8 min ✱ Stretch: A price changes on day 15: how long does the cache serve the old one?",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -1005,7 +1005,7 @@
       "n": 16,
       "session": 1,
       "title": "Break-even utilisation for self-hosting",
-      "text": "Lab 3.1 · 25 min Break-even utilisation for self-hosting Fill a cost model for serving an open-weight model and find break-even utilisation against API prices, after the classification register has said where each dataset may go. D3_1_break_even.ipynb Capacity at the latency objective, from the benchmark 5 min Cost per request against utilisation 6 min Break-even against the API prices, as a chart 7 min The classification register first, then the recommendation 7 min ✱ Stretch: Lease the node one hour a night: does the nightly job change the answer, and would the monthly reservation?",
+      "text": "Lab 3.1 · 25 min Break-even utilisation for self-hosting Fill a cost model for serving an open-weight model and find break-even utilisation against API prices, after the classification register has said where each dataset may go. Open in Colab Capacity at the latency objective, from the benchmark 5 min Cost per request against utilisation 6 min Break-even against the API prices, as a chart 7 min The classification register first, then the recommendation 7 min ✱ Stretch: Lease the node one hour a night: does the nightly job change the answer, and would the monthly reservation?",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 26,
       "session": 2,
       "title": "The call-summary job on a batch tier",
-      "text": "Lab 3.2 · 25 min The call-summary job on a batch tier Move the call-summary job to a batch tier and recompute cost and turnaround under three submission schedules, keeping urgent calls interactive. D3_2_batch_tier.ipynb What the job costs on the interactive tier 4 min The same month on the batch tier 5 min Turnaround under three submission schedules 9 min Keep the urgent calls interactive, and decide 7 min ✱ Stretch: Stack the batch discount with a cached prefix",
+      "text": "Lab 3.2 · 25 min The call-summary job on a batch tier Move the call-summary job to a batch tier and recompute cost and turnaround under three submission schedules, keeping urgent calls interactive. Open in Colab What the job costs on the interactive tier 4 min The same month on the batch tier 5 min Turnaround under three submission schedules 9 min Keep the urgent calls interactive, and decide 7 min ✱ Stretch: Stack the batch discount with a cached prefix",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 35,
       "session": 3,
       "title": "Cost per resolved dispute",
-      "text": "Lab 3.3 · 25 min Cost per resolved dispute Join cost with evaluation outcomes and report cost per resolved dispute for two configurations of the dispute agent, with and without the cost of human escalations. D3_3_cost_per_outcome.ipynb Join session cost with outcomes, and count what did not join 6 min Three unit costs: request, session, resolved dispute 6 min Two configurations at the quality floor 7 min Add the cost of human escalations 6 min ✱ Stretch: An interval for the difference, by resampling sessions",
+      "text": "Lab 3.3 · 25 min Cost per resolved dispute Join cost with evaluation outcomes and report cost per resolved dispute for two configurations of the dispute agent, with and without the cost of human escalations. Open in Colab Join session cost with outcomes, and count what did not join 6 min Three unit costs: request, session, resolved dispute 6 min Two configurations at the quality floor 7 min Add the cost of human escalations 6 min ✱ Stretch: An interval for the difference, by resampling sessions",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1266,7 +1266,7 @@
       "n": 45,
       "session": 4,
       "title": "Twelve small models, one placement each",
-      "text": "Lab 3.4 · 25 min Twelve small models, one placement each Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base. D3_4_placement.ipynb Today's bill, and how busy each model is 4 min Which models need an accelerator 6 min A processor pool at the peak of the sum 5 min An accelerator pool: memory and cold loads 5 min Reserve the base and compare the placements 5 min ✱ Stretch: Energy per thousand predictions (assumed figures)",
+      "text": "Lab 3.4 · 25 min Twelve small models, one placement each Place twelve small models by their latency objectives, size a processor pool and an accelerator pool at their summed peak, and reserve only the base. Open in Colab Today's bill, and how busy each model is 4 min Which models need an accelerator 6 min A processor pool at the peak of the sum 5 min An accelerator pool: memory and cold loads 5 min Reserve the base and compare the placements 5 min ✱ Stretch: Energy per thousand predictions (assumed figures)",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
