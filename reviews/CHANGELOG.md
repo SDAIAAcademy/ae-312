@@ -12,6 +12,7 @@
 - Changed: slide text cut on all three days to bring each day into the pace band; details moved to the notes.
 - Added: 18 exam-style practice questions (`q-cost-04`, `q-agent-04`, `q-showback-04`, `q-budget-04`, `q-trim-01`, `q-trim-02`, `q-route-04`, `q-route-05`, `q-prefix-04`, `q-stream-01`, `q-stream-02`, `q-semantic-05`, `q-host-05`, `q-batch-04`, `q-outcome-04`, `q-place-01` to `q-place-03`). Every existing question lengthened to exam style with four options; `q-semantic-04` says "(Choose TWO.)".
 - Fixed (review): the synthetic prices and benchmark of day 3 are labelled on the slide itself (`a-node-bills-hours`, `requirement-first`, `base-and-peak`); the notes of `base-and-peak` say how they compare with a public price list.
+- Fixed (review): the README's outcome LO5 follows course.json (placement of small models).
 
 ## 2027.2.0 (2026-11-24)
 
