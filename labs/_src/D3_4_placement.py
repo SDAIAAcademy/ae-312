@@ -3,9 +3,9 @@
 #
 # Day 3 · Session 4 (Many small models: placement and pools) · 25 min.
 #
-# Besides the three language-model applications, Mawj's data science platform serves twelve small models: the
-# router's language identifier, the semantic cache's embedding model, an intent classifier, a fraud score, a churn
-# score and seven more. Each one got its own accelerator instance when it shipped, and each instance runs all month.
+# Besides the three language-model applications, the data science platform of a regional mobile and fibre operator
+# (the case organisation) serves twelve small models: the router's language identifier, the semantic cache's embedding
+# model, an intent classifier, a fraud score, a churn score and seven more. Each one got its own accelerator instance when it shipped, and each instance runs all month.
 # You measure how busy they are, place each model by its latency objective, size one processor pool and one
 # accelerator pool at the peak of their summed traffic, and buy the flat base on a commitment.
 #
@@ -36,7 +36,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import math
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 models = pd.read_csv(M.DATA / "hosting" / "small_models.csv")

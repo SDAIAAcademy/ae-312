@@ -31,14 +31,14 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import duckdb
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 u = M.add_cost(M.usage())
@@ -84,8 +84,8 @@ M.check(abs(reg.cost_sar.sum() - u.cost_sar.sum()) < 0.01 and reg.requests.sum()
 # %% [markdown]
 # ## 2 · Split the shared key by its tags (6')
 #
-# `key-shared-legacy` was issued before Maabar had keys per application. Requests on it carry tags such as
-# `app=khulasa`, `app=netlab-exp;team=network-analytics` or `app=khulasa;caller=fasil`, and some carry none.
+# `key-shared-legacy` was issued before the gateway had keys per application. Requests on it carry tags such as
+# `app=call-summary`, `app=netlab-exp;team=network-analytics` or `app=call-summary;caller=billing-agent`, and some carry none.
 # `M.tag(u, "app")` reads one tag.
 #
 # ✏️ **Exercise** · Write `attribute(u, keys)` returning `u` with `team`, `app` and `env`:
@@ -113,11 +113,11 @@ except NotImplementedError:
 shared = a[a.key_id == "key-shared-legacy"].groupby(["team", "app"]).agg(requests=("cost_sar", "size"), cost_sar=("cost_sar", "sum"))
 M.keep("d1_3_shared_key", shared.reset_index())
 print(shared.round(2).to_string())
-M.check(set(shared.index.get_level_values("app")) == {"khulasa", "netlab-exp", "unallocated"}, "the shared key holds Khulasa, another team's experiment and untagged requests")
+M.check(set(shared.index.get_level_values("app")) == {"call-summary", "netlab-exp", "unallocated"}, "the shared key holds the call-summary job, another team's experiment and untagged requests")
 
 # %% [markdown]
-# 🔍 A team that was never issued a key ran a week of experiments on the large tier, under Khulasa's name. Compare
-# its cost per request with Khulasa's.
+# 🔍 A team that was never issued a key ran a week of experiments on the large tier, under the call-summary job's name. Compare
+# its cost per request with the call-summary job's.
 
 # %% [markdown]
 # ## 3 · Showback by team, application and environment (7')
@@ -126,7 +126,7 @@ M.check(set(shared.index.get_level_values("app")) == {"khulasa", "netlab-exp", "
 # (the pilot of contact-centre analytics) and the provider key that bypasses the gateway.
 #
 # ✏️ **Exercise** · Write `build_showback(a, node_lease, direct_key)`: spend from `a` by `team`, `app`, `env`, then two more rows from the invoice:
-# the node lease (team `contact-centre-analytics`, app `khulasa`, env `staging`, item `node lease`) and the direct
+# the node lease (team `contact-centre-analytics`, app `call-summary`, env `staging`, item `node lease`) and the direct
 # key (`unallocated`, `unallocated`, `unknown`, item `provider key outside the gateway`). Columns: `team`, `app`,
 # `env`, `item`, `cost_sar`.
 
@@ -140,7 +140,7 @@ def build_showback(a, node_lease, direct_key):
     # BEGIN SOLUTION
     showback = a.groupby(["team", "app", "env"], as_index=False).cost_sar.sum().assign(item="tokens through the gateway")
     showback = pd.concat([showback, pd.DataFrame([
-        {"team": "contact-centre-analytics", "app": "khulasa", "env": "staging", "item": "node lease", "cost_sar": node_lease},
+        {"team": "contact-centre-analytics", "app": "call-summary", "env": "staging", "item": "node lease", "cost_sar": node_lease},
         {"team": "unallocated", "app": "unallocated", "env": "unknown", "item": "provider key outside the gateway", "cost_sar": direct_key},
     ])], ignore_index=True)
     return showback[["team", "app", "env", "item", "cost_sar"]].sort_values("cost_sar", ascending=False)
@@ -170,17 +170,17 @@ M.check(0 < unallocated_pct < 5, f"unallocated spend is visible and small: {unal
 # %% [markdown]
 # ## 4 · Calls between applications: caller pays or owner pays (7')
 #
-# The dispute agent sometimes asks Khulasa for a summary of a customer's earlier calls. Those requests run under
-# Khulasa's key and carry `caller=fasil`. Who pays? There is no settled method for agents that call agents: state
+# The dispute agent sometimes asks the call-summary job for a summary of a customer's earlier calls. Those requests run under
+# the call-summary job's key and carry `caller=billing-agent`. Who pays? There is no settled method for agents that call agents: state
 # the rule you chose and show what the other one would give.
 #
 # ✏️ **Exercise** · Write `team_totals(a, rule)` for `rule` in `"owner"` and `"caller"`: spend by team, where under
-# `"caller"` the rows tagged `caller=fasil` move to `billing-operations`.
+# `"caller"` the rows tagged `caller=billing-agent` move to `billing-operations`.
 
 # %%
 def team_totals(a, rule):
     # BEGIN SOLUTION
-    team = a.team.where(~((rule == "caller") & (M.tag(a, "caller") == "fasil")), "billing-operations")
+    team = a.team.where(~((rule == "caller") & (M.tag(a, "caller") == "billing-agent")), "billing-operations")
     return a.groupby(team).cost_sar.sum()
     # END SOLUTION
 
@@ -233,7 +233,7 @@ except NotImplementedError:
 # 2. Why showback before chargeback?
 #    <details><summary>Answer</summary>The first tables are wrong in ways only the teams can see. A month of
 #    showback fixes tags and ownership before money moves.</details>
-# 3. Under "caller pays", who has a reason to make Khulasa cheaper?
+# 3. Under "caller pays", who has a reason to make the call-summary job cheaper?
 #    <details><summary>Answer</summary>Nobody directly: the owner no longer pays for those calls and the caller
 #    cannot change the service. Any rule sets incentives; say which ones.</details>
 #

@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -41,11 +41,11 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 u = M.add_cost(M.attribute(M.usage()))
-f = u[(u.app == "fasil") & (u.env == "prod")]
+f = u[(u.app == "billing-agent") & (u.env == "prod")]
 sessions = f.groupby("session_id").agg(cost_sar=("cost_sar", "sum"), requests=("status", lambda s: int((s == "ok").sum())),
                                        day=("ts", lambda t: t.iloc[0].day), model=("model", "first")).reset_index()
 outcomes = pd.read_csv(M.DATA / "outcomes" / "disputes.csv")

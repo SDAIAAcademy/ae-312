@@ -2,7 +2,7 @@
 
     uv run python _tools/commitment_examples.py      # from labs/
 
-Synthetic numbers for a team that is not Mawj, so that no figure on the slides or in the practice question is an
+Synthetic numbers for a team that is not the operator, so that no figure on the slides or in the practice question is an
 answer of Lab 3.1. A commitment is paid every month of its term, used or not; on-demand hours are paid as used.
 """
 

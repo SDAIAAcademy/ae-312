@@ -28,11 +28,11 @@
   <h2>Where a dataset may be processed comes before any price</h2>
   <table class="t small">
     <tr><th>Dataset</th><th>Application</th><th>Classification</th><th>Placement rule</th><th>Transfer assessment</th></tr>
-    <tr><td>Plan sheet, policy text</td><td>Anis</td><td>Public</td><td>any region</td><td>-</td></tr>
-    <tr><td>Profile, chat history</td><td>Anis</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>approved</td></tr>
-    <tr class="hl"><td>Call transcripts</td><td>Khulasa</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
-    <tr class="hl"><td>Bills and payments</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
-    <tr><td>Dispute decisions</td><td>Fasil</td><td>Restricted</td><td>in-Kingdom only</td><td>-</td></tr>
+    <tr><td>Plan sheet, policy text</td><td>Care assistant</td><td>Public</td><td>any region</td><td>-</td></tr>
+    <tr><td>Profile, chat history</td><td>Care assistant</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>approved</td></tr>
+    <tr class="hl"><td>Call transcripts</td><td>Call-summary job</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
+    <tr class="hl"><td>Bills and payments</td><td>Dispute agent</td><td>Restricted</td><td>in-Kingdom, or outside if assessed</td><td>not approved</td></tr>
+    <tr><td>Dispute decisions</td><td>Dispute agent</td><td>Restricted</td><td>in-Kingdom only</td><td>-</td></tr>
   </table>
   <p class="small mt">The data protection officer's register; synthetic, like the whole case.</p>
   <aside class="notes"><p>The register is data/hosting/classification_register.csv, six rows; the sixth is the gateway log itself. The four levels (Top Secret, Secret, Restricted, Public) are those of the national data classification policy; the rule that personal data leaves the Kingdom only under conditions comes from the Personal Data Protection Law and its transfer regulation. The course names the instruments and shows where the register decides; it does not teach the law. Privacy and data rules in depth belong to the Academy's governance courses (LDS-AIG-306, for example). Sources: National Data Governance Policies (NDMO); Personal Data Protection Law, sdaia.gov.sa.</p></aside>
@@ -42,11 +42,11 @@
   <div class="kicker">Reading the register against the log</div>
   <h2>October's placement of two applications is not allowed</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Anis</h4><p class="small mb0">Either region: its transfer assessment is approved.</p></div>
-    <div class="card c-coral"><h4>Khulasa</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
-    <div class="card c-coral"><h4>Fasil</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
+    <div class="card c-teal"><h4>Care assistant</h4><p class="small mb0">Either region: its transfer assessment is approved.</p></div>
+    <div class="card c-coral"><h4>Call-summary job</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
+    <div class="card c-coral"><h4>Dispute agent</h4><p class="small mb0">In-Kingdom only; in October, the global region.</p></div>
   </div>
-  <div class="callout warn small mt"><b>A cost review can raise a cost.</b> The in-Kingdom region costs 30% more: moving Fasil adds about SAR 755 a month, and is not optional.</div>
+  <div class="callout warn small mt"><b>A cost review can raise a cost.</b> The in-Kingdom region costs 30% more: moving the dispute agent adds about SAR 755 a month, and is not optional.</div>
   <aside class="notes"><p>The premium of 1.30 is a number of the synthetic price sheet (data/prices.json); real regional premiums differ by provider, and some models are not offered in every region at all: check the provider's page. Ask the room who in their entity would have noticed this. Usually nobody: the gateway routes by model name, and the register lives in another department. The cost engineer who reads both is often the first to see it.</p></aside>
 </section>
 
@@ -89,7 +89,7 @@
     </ul>
   </div>
   <div class="callout tip small mt"><b>Commit the hours you are sure of</b> for the whole term; buy the peaks on demand.</div>
-  <aside class="notes"><p>A 744-hour month: the commitment's discount is 43.5%, so it needs 56.5% of the hours. C looked right on its six-month average and is wrong for the next twelve. The calculation is the same for any committed price: reserved accelerator hours, provisioned throughput or a committed monthly spend with an API provider. Read the provider's terms for the term, what happens to unused hours and whether the commitment can be resized; they differ, and this course does not quote any. With several nodes, commit the number that runs all term and lease the rest by the hour. The stretch of Lab 3.1 asks the same question of Mawj's own node.</p></aside>
+  <aside class="notes"><p>A 744-hour month: the commitment's discount is 43.5%, so it needs 56.5% of the hours. C looked right on its six-month average and is wrong for the next twelve. The calculation is the same for any committed price: reserved accelerator hours, provisioned throughput or a committed monthly spend with an API provider. Read the provider's terms for the term, what happens to unused hours and whether the commitment can be resized; they differ, and this course does not quote any. With several nodes, commit the number that runs all term and lease the rest by the hour. The stretch of Lab 3.1 asks the same question of the node leased by the case organisation, the regional mobile and fibre operator of the labs.</p></aside>
 </section>
 
 <section class="slide" id="capacity-at-the-objective" data-label="Capacity" data-lo="LO5">
@@ -137,13 +137,13 @@ cost_per_request = hourly_cost / served
     <tr><td>Small tier, global</td><td class="num">48.6%</td><td class="num">1,302,000</td><td class="num">51.9</td></tr>
     <tr class="hl"><td>Small tier, in-Kingdom</td><td class="num">37.4%</td><td class="num">1,002,000</td><td class="num">39.9</td></tr>
   </table>
-  <div class="callout tip small mt"><b>Compare with the right alternative.</b> The small tier passed Khulasa's floor: the node must beat it, at forty times today's volume.</div>
-  <aside class="notes"><p>Khulasa wrote 25,098 summaries in October: under 1% of one node running all month. The frequent mistake is to compare the node with the price the team pays today, the medium tier, and stop there. Right-size first, then ask whether to host. Published discussions of cost per token for self-hosted inference make the same point about utilisation; the FinOps Foundation's guidance on AI lists unused capacity as the first thing to look for.</p></aside>
+  <div class="callout tip small mt"><b>Compare with the right alternative.</b> The small tier passed the call-summary job's floor: the node must beat it, at forty times today's volume.</div>
+  <aside class="notes"><p>The call-summary job wrote 25,098 summaries in October: under 1% of one node running all month. The frequent mistake is to compare the node with the price the team pays today, the medium tier, and stop there. Right-size first, then ask whether to host. Published discussions of cost per token for self-hosted inference make the same point about utilisation; the FinOps Foundation's guidance on AI lists unused capacity as the first thing to look for.</p></aside>
 </section>
 
-<section class="slide" id="khulasa-four-options" data-label="Four options" data-lo="LO5">
+<section class="slide" id="summary-four-options" data-label="Four options" data-lo="LO5">
   <div class="kicker">Lab 3.1 · step 4</div>
-  <h2>Four options for Khulasa: placement, floor, then price</h2>
+  <h2>Four options for the call-summary job: placement, floor, then price</h2>
   <table class="t small">
     <tr><th>Option</th><th class="num">SAR a month</th><th class="num">Weaker language</th><th>Placement allowed</th></tr>
     <tr><td>API, medium tier, global (October)</td><td class="num">838</td><td class="num">96%</td><td>no</td></tr>
@@ -163,7 +163,7 @@ cost_per_request = hourly_cost / served
     <div class="card c-coral"><h4>Costs</h4><p class="small mb0">The open model must pass the floor in both languages; someone runs it; releases reopen the comparison.</p></div>
   </div>
   <div class="callout note small mt"><b>Write the conditions down.</b> "API today; revisit at 200,000 summaries a month" is a recommendation.</div>
-  <aside class="notes"><p>Keep this slide short. A recommendation with its conditions survives the next price change; a verdict does not. The local model held 94% in its weaker language on Khulasa's tasks, so quality does not rule it out here. Building and operating the serving side is AE-401.</p></aside>
+  <aside class="notes"><p>Keep this slide short. A recommendation with its conditions survives the next price change; a verdict does not. The local model held 94% in its weaker language on the call-summary job's tasks, so quality does not rule it out here. Building and operating the serving side is AE-401.</p></aside>
 </section>
 
 <section class="slide" id="check-break-even" data-lo="LO5">
@@ -198,7 +198,7 @@ cost_per_request = hourly_cost / served
       <li>Large providers' published terms: <b>half the price</b>, results <b>within 24 hours</b>.</li>
       <li>No streaming: each request stands alone, matched to its answer by an identifier.</li>
     </ul>
-    <div class="card c-teal"><h4>At Mawj</h4><p class="small mb0">Khulasa summarises ended calls; nobody waits. It has always run on the interactive tier.</p></div>
+    <div class="card c-teal"><h4>At the operator</h4><p class="small mb0">The call-summary job summarises ended calls; nobody waits. It has always run on the interactive tier.</p></div>
   </div>
   <aside class="notes"><p>The lab models the batch tier from data/hosting/batch_tier.json: a discount of 50% and a recorded distribution of completion times. Real terms differ by provider (size limits per batch, expiry of results, which models are offered): read the page of yours. Ask the room for a workload of theirs that nobody waits for: nightly classification, document extraction, evaluation runs. Evaluation runs are the easiest win of all. Source: Claude Platform documentation, batch processing.</p></aside>
 </section>
@@ -250,7 +250,7 @@ cost_per_request = hourly_cost / served
     <div class="step c-navy"><b>SAR 605 a month</b>47% less than interactive, every summary on time</div>
   </div>
   <div class="callout tip small mt"><b>The headline discount is a ceiling:</b> the saving is the discount times the share that can wait.</div>
-  <aside class="notes"><p>From the Lab 3.2 solution run: SAR 604.57 against 1,131.82. The split needs a rule the application can apply before the call is summarised; at Mawj the contact centre already flags calls for a call back. If the flag did not exist, the split would cost engineering time, and the review should say so.</p></aside>
+  <aside class="notes"><p>From the Lab 3.2 solution run: SAR 604.57 against 1,131.82. The split needs a rule the application can apply before the call is summarised; at the operator the contact centre already flags calls for a call back. If the flag did not exist, the split would cost engineering time, and the review should say so.</p></aside>
 </section>
 
 <section class="slide" id="stacking-discounts" data-label="Stacking" data-lo="LO5">
@@ -259,10 +259,10 @@ cost_per_request = hourly_cost / served
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>Batch halves every token; a cached prefix only the <b>stable input</b>.</li>
-      <li>Khulasa's stable part, its instructions, is <b>10% of a prompt</b>; the transcript never repeats.</li>
+      <li>The call-summary job's stable part, its instructions, is <b>10% of a prompt</b>; the transcript never repeats.</li>
       <li>Batch plus cache: <b>7.8% more</b> off the batch price.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Compare with Anis</h4><p class="small mb0">Nearly all of Anis's prompt is stable: the layout saved 82%.</p></div>
+    <div class="card c-purple flat"><h4>Compare with the care assistant</h4><p class="small mb0">Nearly all of the care assistant's prompt is stable: the layout saved 82%.</p></div>
   </div>
   <aside class="notes"><p>Whether cache and batch discounts combine, and how reliably a batch hits the cache, is the provider's rule: one large provider documents that they can stack and that cache hits in a batch are best effort. The habit to teach: before adding a second technique, ask which tokens it acts on and whether the first one already took them. Source: Claude Platform documentation, batch processing.</p></aside>
 </section>
@@ -295,7 +295,7 @@ cost_per_request = hourly_cost / served
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>No model and no key: the batch tier is modelled from recorded completion times. The lab starts from data/hosting/khulasa_calls.csv and the usage log, and needs no earlier lab. Typical problems: measuring turnaround from submission and forgetting the wait before it; applying the discount to the urgent calls; reading the median where the need is about nearly every call.</p></aside>
+  <aside class="notes"><p>No model and no key: the batch tier is modelled from recorded completion times. The lab starts from data/hosting/summary_calls.csv and the usage log, and needs no earlier lab. Typical problems: measuring turnaround from submission and forgetting the wait before it; applying the discount to the urgent calls; reading the median where the need is about nearly every call.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -309,7 +309,7 @@ cost_per_request = hourly_cost / served
     <div class="stat center"><div class="big">0.79</div><div class="lbl">SAR per session</div></div>
     <div class="stat center"><div class="big">1.05</div><div class="lbl">SAR per dispute resolved correctly</div></div>
   </div>
-  <p class="small mt">Fasil's owner, the billing operations lead, buys correct resolutions, not requests. The unit is the outcome the business wanted.</p>
+  <p class="small mt">The dispute agent's owner, the billing operations lead, buys correct resolutions, not requests. The unit is the outcome the business wanted.</p>
   <aside class="notes"><p>From the Lab 3.3 solution run, on October's sessions that have a reviewed outcome. Day 1 moved the unit from request to session; today it moves from session to outcome. Each step divides the same money by fewer things. The FinOps Foundation calls this unit economics: cost per unit of business value, chosen with the people who own the value.</p></aside>
 </section>
 
@@ -380,12 +380,12 @@ cost_per_request = hourly_cost / served
   <h2>Choose the outcome with the application's owner, before measuring</h2>
   <table class="t small">
     <tr><th>Application</th><th>A request is</th><th>The outcome is</th><th>Who records it</th></tr>
-    <tr><td>Anis</td><td>one answer</td><td>a conversation closed without an agent</td><td>the contact centre</td></tr>
-    <tr><td>Khulasa</td><td>one summary</td><td>a summary used unedited</td><td>the record tool</td></tr>
-    <tr><td>Fasil</td><td>one step</td><td>a dispute resolved correctly</td><td>the billing review</td></tr>
+    <tr><td>Care assistant</td><td>one answer</td><td>a conversation closed without an agent</td><td>the contact centre</td></tr>
+    <tr><td>Call-summary job</td><td>one summary</td><td>a summary used unedited</td><td>the record tool</td></tr>
+    <tr><td>Dispute agent</td><td>one step</td><td>a dispute resolved correctly</td><td>the billing review</td></tr>
   </table>
   <div class="callout note small mt"><b>No outcome recorded, no unit cost:</b> then the first recommendation is to record it.</div>
-  <aside class="notes"><p>Only Fasil's outcomes exist in the lab's data, on purpose: most entities can produce cost per request today and cost per outcome for one application at most. Ask the participants for the outcome of one application of their own and who records it. The answer "nobody" is common and is a finding.</p></aside>
+  <aside class="notes"><p>Only the dispute agent's outcomes exist in the lab's data, on purpose: most entities can produce cost per request today and cost per outcome for one application at most. Ask the participants for the outcome of one application of their own and who records it. The answer "nobody" is common and is a finding.</p></aside>
 </section>
 
 <section class="slide" id="check-cost-per-outcome" data-lo="LO3">
@@ -420,7 +420,7 @@ cost_per_request = hourly_cost / served
     <div class="stat center"><div class="big">24%</div><div class="lbl">the busiest model in its busiest hour</div></div>
   </div>
   <p class="small mt">A language identifier, an embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.</p>
-  <aside class="notes"><p>From the Lab 3.4 solution run, on the busiest day of October; synthetic. This is the platform team's cloud bill, not a line of Maabar's invoice. The pattern is common: a model ships, gets a replica of its own on the hardware the team knows, and nobody revisits it. Busy share here is requests a second over what the instance serves within the model's objective. The waste is not the price of an accelerator; it is twelve instances that each wait for traffic.</p></aside>
+  <aside class="notes"><p>From the Lab 3.4 solution run, on the busiest day of October; synthetic. This is the platform team's cloud bill, not a line of the gateway's invoice. The pattern is common: a model ships, gets a replica of its own on the hardware the team knows, and nobody revisits it. Busy share here is requests a second over what the instance serves within the model's objective. The waste is not the price of an accelerator; it is twelve instances that each wait for traffic.</p></aside>
 </section>
 
 <section class="slide" id="requirement-first" data-label="Requirement" data-lo="LO5">
@@ -527,7 +527,7 @@ cost_per_request = hourly_cost / served
     <li><b>One total</b> the invoice can show: a layout, router and cache on one assistant are measured together, never added.</li>
     <li><b>Guided self-study:</b> <code>C_cost_review.ipynb</code> drafts October's review and generates your scenario.</li>
   </ul>
-  <aside class="notes"><p>The drafting moved from Day 3 to the capstone's guided self-study. In the reference run of that notebook, seven candidates from the three days are ranked: the idle node, Anis's prompt layout and Khulasa's tier hold their floors and save SAR 4,841 a month together, 59% of October; configuration B of the dispute agent saves more on the invoice and fails its floor, so the review refuses it. Two readers: the finance business partner reads the total and the owners, the platform engineer reads how each figure was measured. The template is labs/review/review_template.md.</p></aside>
+  <aside class="notes"><p>The drafting moved from Day 3 to the capstone's guided self-study. In the reference run of that notebook, seven candidates from the three days are ranked: the idle node, the care assistant's prompt layout and the call-summary job's tier hold their floors and save SAR 4,841 a month together, 59% of October; configuration B of the dispute agent saves more on the invoice and fails its floor, so the review refuses it. Two readers: the finance business partner reads the total and the owners, the platform engineer reads how each figure was measured. The template is labs/review/review_template.md.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->

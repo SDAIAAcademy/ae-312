@@ -2,6 +2,7 @@
 
 ## 2027.3.0 (2026-12-14)
 
+- Changed: the case organisation and its systems are now described instead of named (a regional mobile and fibre operator; the gateway, the care assistant, the call-summary job, the dispute agent); places in the data are generic locations; app keys `assistant`, `call-summary`, `billing-agent`; `labs/telecom.py` and `labs/gateway.py` replace the old helper modules; variables `AE312_*`; data regenerated with the same seed; Lab 2.4 figures updated from the rerun (scoped 0.95: 25.4% hits, 0.3% wrong, about SAR 231 a month).
 - Replaced: day 3, session 4 "The cost review" with "Many small models: placement and pools". Removed slides `two-readers`, `seven-candidates`, `savings-do-not-add`, `energy-beside-cost`, `anatomy-of-the-review`, `the-capstone` and `check-review`. Added `twelve-small-models`, `requirement-first`, `peak-of-the-sum`, `one-accelerator-pool`, `what-a-pool-can-break`, `base-and-peak`, `four-placements`, the checkpoint `check-placement`, and `the-review-ahead`, which points to the capstone's self-study notebook.
 - Added: Lab 3.4 `D3_4_placement.ipynb`, twelve small models placed by latency objective, pooled at the peak of the sum and bought as a reserved base with an on-demand peak, with its solution, references and new data in `labs/data/hosting/` (generated with the course seed).
 - Moved: the old Lab 3.4, the two-page cost review, to the guided self-study notebook `C_cost_review.ipynb` before capstone day. Its reference results are renamed `c_review_*`.
@@ -14,7 +15,7 @@
 ## 2027.2.0 (2026-11-24)
 
 - Added: `commit-or-on-demand` and `commitment-break-even` (day 3, session 1): when committed capacity costs less than on-demand hours, with the break-even calculation, on a parallel example.
-- Added: a continuation of the Lab 3.1 stretch, reserved or by the hour for Mawj's node, with its reference solution and check.
+- Added: a continuation of the Lab 3.1 stretch, reserved or by the hour for the operator's node, with its reference solution and check.
 - Added: practice question `q-host-04` on committed capacity against on-demand hours.
 - Added: `labs/_tools/commitment_examples.py`, which computes the figures of the new slides and question.
 - Notes: `when-to-host-anyway` tightened.

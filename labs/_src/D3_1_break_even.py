@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -46,7 +46,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 bench = pd.read_csv(M.DATA / "hosting" / "throughput_benchmark.csv")
@@ -57,12 +57,12 @@ print(bench.to_string(index=False))
 print({k: v for k, v in SHEET["node"].items() if k != "description"}, SHEET["operations"]["share_of_an_engineer_per_month"])
 
 u = M.attribute(M.usage())
-kh = u[(u.app == "khulasa") & (u.env == "prod") & (u.status == "ok")]
+kh = u[(u.app == "call-summary") & (u.env == "prod") & (u.status == "ok")]
 N_MONTH = len(kh)
 API = {  # SAR per summary on the hosted tiers, by region, from the month's real requests
     (tier, region): float(M.add_cost(kh.assign(model=tier), region=region).cost_sar.mean())
     for tier in ("tier-s", "tier-m") for region in ("global", "in-kingdom")}
-print(f"\nKhulasa: {N_MONTH:,} summaries in October |", {f"{t} {r}": round(v, 4) for (t, r), v in API.items()})
+print(f"\nCall-summary job: {N_MONTH:,} summaries in October |", {f"{t} {r}": round(v, 4) for (t, r), v in API.items()})
 
 # %% [markdown]
 # ## 1 · Capacity at the latency objective (5')
@@ -91,7 +91,7 @@ except NotImplementedError:
 M.keep("d3_1_capacity", [CAP, CAP_BATCH])
 demand_share = N_MONTH / (CAP * HOURS)
 print(f"capacity at p95 within 20 s: {CAP:,.0f} summaries an hour | without an objective: {CAP_BATCH:,.0f} | "
-      f"Khulasa's whole month is {demand_share:.1%} of one node running all month")
+      f"The call-summary job's whole month is {demand_share:.1%} of one node running all month")
 M.check(CAP == 3600 and CAP_BATCH == 5760, "capacity read from the benchmark at the objective, and without one")
 
 # %% [markdown]
@@ -162,7 +162,7 @@ fig, ax = plt.subplots(figsize=(8, 4.5))
 ax.plot(100 * x, HOURLY / (CAP * x), color="#0f6e6e", label="self-hosted: reserved node and operations")
 for (tier, region), style in ((("tier-m", "in-kingdom"), "--"), (("tier-s", "in-kingdom"), ":")):
     ax.axhline(API[(tier, region)], color="#b5533c", linestyle=style, label=f"API {tier}, {region}")
-ax.axvline(100 * demand_share, color="grey", linewidth=1, label="Khulasa today")
+ax.axvline(100 * demand_share, color="grey", linewidth=1, label="Call-summary job today")
 ax.set_ylim(0, 0.08)
 ax.set_xlabel("utilisation of the node, %")
 ax.set_ylabel("SAR per summary")
@@ -175,7 +175,7 @@ print("chart written to artifacts/D3_1/break_even.png")
 M.check(be["tier-s, in-kingdom"] > be["tier-m, in-kingdom"] > demand_share, "break-even is far above today's utilisation, and further still against the small tier")
 
 # %% [markdown]
-# 🔍 Break-even moves when the API price moves. Lab 2.1 found that Khulasa keeps its floor on the small tier: the
+# 🔍 Break-even moves when the API price moves. Lab 2.1 found that the call-summary job keeps its floor on the small tier: the
 # cheaper the tier that does the job, the more traffic a node needs before it pays.
 
 # %% [markdown]
@@ -203,7 +203,7 @@ def allowed_regions(register, app):
 
 # %%
 try:
-    placement = {app: sorted(allowed_regions(register, app)) for app in ("anis", "khulasa", "fasil")}
+    placement = {app: sorted(allowed_regions(register, app)) for app in ("assistant", "call-summary", "billing-agent")}
 except NotImplementedError:
     placement = M.reference("d3_1_placement")
 M.keep("d3_1_placement", placement)
@@ -220,13 +220,13 @@ def worst_language(app, tier):
 
 
 options = pd.DataFrame([
-    {"option": "API tier-m, global (October)", "region": "global", "sar_month": N_MONTH * API[("tier-m", "global")], "worst_language": worst_language("khulasa", "tier-m")},
-    {"option": "API tier-m, in-Kingdom", "region": "in-kingdom", "sar_month": N_MONTH * API[("tier-m", "in-kingdom")], "worst_language": worst_language("khulasa", "tier-m")},
-    {"option": "API tier-s, in-Kingdom", "region": "in-kingdom", "sar_month": N_MONTH * API[("tier-s", "in-kingdom")], "worst_language": worst_language("khulasa", "tier-s")},
-    {"option": "Self-hosted, reserved node and operations", "region": "in-kingdom", "sar_month": HOURLY * HOURS, "worst_language": worst_language("khulasa", "local-os")},
+    {"option": "API tier-m, global (October)", "region": "global", "sar_month": N_MONTH * API[("tier-m", "global")], "worst_language": worst_language("call-summary", "tier-m")},
+    {"option": "API tier-m, in-Kingdom", "region": "in-kingdom", "sar_month": N_MONTH * API[("tier-m", "in-kingdom")], "worst_language": worst_language("call-summary", "tier-m")},
+    {"option": "API tier-s, in-Kingdom", "region": "in-kingdom", "sar_month": N_MONTH * API[("tier-s", "in-kingdom")], "worst_language": worst_language("call-summary", "tier-s")},
+    {"option": "Self-hosted, reserved node and operations", "region": "in-kingdom", "sar_month": HOURLY * HOURS, "worst_language": worst_language("call-summary", "local-os")},
 ])
-options["placement_allowed"] = options.region.isin(placement["khulasa"])
-options["floor_held"] = options.worst_language >= floors["khulasa"]
+options["placement_allowed"] = options.region.isin(placement["call-summary"])
+options["floor_held"] = options.worst_language >= floors["call-summary"]
 print(options.round(3).to_string(index=False))
 
 # %% [markdown]
@@ -251,7 +251,7 @@ chosen = options[options.option == choice].iloc[0]
 M.keep("d3_1_summary", {"recommendation": choice, "sar_month": round(float(chosen.sar_month), 2), "today_sar_month": round(float(today), 2),
                         "today_allowed": bool(options.placement_allowed.iloc[0]), "self_hosted_sar_month": round(HOURLY * HOURS, 2),
                         "options": options.round(3)})
-print(f"\nrecommendation for Khulasa: {choice}, {M.sar(chosen.sar_month)} a month against {M.sar(today)} today, "
+print(f"\nrecommendation for the call-summary job: {choice}, {M.sar(chosen.sar_month)} a month against {M.sar(today)} today, "
       f"and today's placement is {'allowed' if options.placement_allowed.iloc[0] else 'NOT allowed by the register'}")
 M.check(choice == "API tier-s, in-Kingdom" and not options.placement_allowed.iloc[0],
         "the register rules out October's placement; the cheapest allowed option that holds the floor is the small tier in the in-Kingdom region")

@@ -2,28 +2,28 @@
  "__frame__": [
   {
    "team": "contact-centre-analytics",
-   "app": "khulasa",
+   "app": "call-summary",
    "env": "staging",
    "item": "node lease",
    "cost_sar": 3472.0
   },
   {
    "team": "billing-operations",
-   "app": "fasil",
+   "app": "billing-agent",
    "env": "prod",
    "item": "tokens through the gateway",
    "cost_sar": 2515.093905
   },
   {
    "team": "customer-care",
-   "app": "anis",
+   "app": "assistant",
    "env": "prod",
    "item": "tokens through the gateway",
    "cost_sar": 911.323596
   },
   {
    "team": "contact-centre-analytics",
-   "app": "khulasa",
+   "app": "call-summary",
    "env": "prod",
    "item": "tokens through the gateway",
    "cost_sar": 846.2076672
@@ -44,7 +44,7 @@
   },
   {
    "team": "billing-operations",
-   "app": "fasil",
+   "app": "billing-agent",
    "env": "staging",
    "item": "tokens through the gateway",
    "cost_sar": 65.645616
@@ -58,14 +58,14 @@
   },
   {
    "team": "customer-care",
-   "app": "anis",
+   "app": "assistant",
    "env": "dev",
    "item": "tokens through the gateway",
    "cost_sar": 47.667924
   },
   {
    "team": "customer-care",
-   "app": "anis",
+   "app": "assistant",
    "env": "staging",
    "item": "tokens through the gateway",
    "cost_sar": 12.225885
@@ -79,7 +79,7 @@
   },
   {
    "team": "contact-centre-analytics",
-   "app": "khulasa",
+   "app": "call-summary",
    "env": "staging",
    "item": "tokens through the gateway",
    "cost_sar": 0.0

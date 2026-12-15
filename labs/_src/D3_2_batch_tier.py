@@ -3,14 +3,14 @@
 #
 # Day 3 · Session 2 (Batch versus interactive) · 25 min.
 #
-# Khulasa summarises every call the moment it ends, at the interactive price. A supervisor reads most summaries
+# The call-summary job summarises every call the moment it ends, at the interactive price. A supervisor reads most summaries
 # the next day. A batch tier costs half and promises results within 24 hours; most batches are back in about an
 # hour. You recompute the month on the batch tier, measure turnaround under three submission schedules, keep the
 # urgent calls interactive, and decide.
 #
 # **AI policy: tutor.** An assistant may explain datetime arithmetic. The schedule and the split are yours.
 #
-# **Reference state.** `data/usage.csv.gz`, `data/hosting/khulasa_calls.csv` (which calls are urgent),
+# **Reference state.** `data/usage.csv.gz`, `data/hosting/summary_calls.csv` (which calls are urgent),
 # `data/hosting/batch_tier.json` (the discount and 400 observed completion times; synthetic). Prices are those of
 # the in-Kingdom region, as the register requires for call transcripts. No earlier lab is needed.
 #
@@ -33,18 +33,18 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 REGION = "in-kingdom"
-calls = pd.read_csv(M.DATA / "hosting" / "khulasa_calls.csv")
+calls = pd.read_csv(M.DATA / "hosting" / "summary_calls.csv")
 BATCH = M.load_json("hosting/batch_tier.json")
 DRAWS = np.array(BATCH["completion_minutes"])
 u = M.usage()
@@ -200,7 +200,7 @@ M.check(plans.saving_pct.between(35, 50).all(), "with urgent calls kept interact
 # %% [markdown]
 # ## ✱ Stretch · Batch and a cached prefix
 #
-# Batch and cache discounts can stack. Every request of Khulasa starts with the same 1,100 tokens of instructions,
+# Batch and cache discounts can stack. Every request of the call-summary job starts with the same 1,100 tokens of instructions,
 # of which 1,024 are cacheable. What does the cached prefix add to the batch saving for this job, and why so little?
 
 # %%

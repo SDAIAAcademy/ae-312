@@ -1,12 +1,12 @@
 {
- "anis": [
+ "assistant": [
   "global",
   "in-kingdom"
  ],
- "khulasa": [
+ "call-summary": [
   "in-kingdom"
  ],
- "fasil": [
+ "billing-agent": [
   "in-kingdom"
  ]
 }

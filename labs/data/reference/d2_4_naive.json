@@ -10,22 +10,22 @@
   {
    "cache": "semantic 0.80",
    "hit_rate": 0.7483333333,
-   "wrong_rate": 0.4041666667,
-   "wrong_of_hits": 0.5400890869,
+   "wrong_rate": 0.4220833333,
+   "wrong_of_hits": 0.5640311804,
    "crossed": 490.0
   },
   {
    "cache": "semantic 0.90",
-   "hit_rate": 0.5441666667,
-   "wrong_rate": 0.2420833333,
-   "wrong_of_hits": 0.4448698315,
+   "hit_rate": 0.5475,
+   "wrong_rate": 0.2516666667,
+   "wrong_of_hits": 0.4596651446,
    "crossed": 490.0
   },
   {
    "cache": "semantic 0.95",
-   "hit_rate": 0.4570833333,
-   "wrong_rate": 0.2075,
-   "wrong_of_hits": 0.4539653601,
+   "hit_rate": 0.455,
+   "wrong_rate": 0.2070833333,
+   "wrong_of_hits": 0.4551282051,
    "crossed": 490.0
   }
  ]

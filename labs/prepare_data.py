@@ -1,4 +1,4 @@
-"""Mawj Telecom: the synthetic case data of AE-312.
+"""The synthetic case data of AE-312: a regional mobile and fibre operator (the case organisation).
 
 Standard library only, a fixed seed, the same bytes on every run:
 
@@ -26,17 +26,17 @@ DEFAULTS = dict(
     month_start="2026-10-01",
     days=31,
     incident_day=17,          # a tool outage and a provider incident on this day of the month
-    anis_sessions=18000,
-    khulasa_calls=26000,
+    assistant_sessions=18000,
+    summary_calls=26000,
     pilot_requests=4500,
-    fasil_sessions=3200,
-    fasil_b_from_day=16,      # the cheaper configuration is tried from this day
-    fasil_b_share=0.5,
+    dispute_sessions=3200,
+    dispute_b_from_day=16,      # the cheaper configuration is tried from this day
+    dispute_b_share=0.5,
     experiment_requests=1100,
     direct_share=0.013,       # spend on a provider key that bypasses the gateway
     node_hours_per_night=8,
-    khulasa_tier="tier-m",
-    anis_layout_broken=True,
+    summary_tier="tier-m",
+    assistant_layout_broken=True,
 )
 
 PRICES = {
@@ -70,15 +70,15 @@ PRICES = {
 
 KEYS = [
     # key_id, team, app, env, owner, note
-    ("key-anis-prod", "customer-care", "anis", "prod", "Head of customer care", ""),
-    ("key-anis-stg", "customer-care", "anis", "staging", "Head of customer care", ""),
-    ("key-anis-dev", "customer-care", "anis", "dev", "Head of customer care", ""),
-    ("key-shared-legacy", "contact-centre-analytics", "khulasa", "prod", "Contact-centre analytics lead",
-     "issued before Maabar had keys per application; read the tags"),
-    ("key-khulasa-pilot", "contact-centre-analytics", "khulasa", "staging", "Contact-centre analytics lead",
+    ("key-assistant-prod", "customer-care", "assistant", "prod", "Head of customer care", ""),
+    ("key-assistant-stg", "customer-care", "assistant", "staging", "Head of customer care", ""),
+    ("key-assistant-dev", "customer-care", "assistant", "dev", "Head of customer care", ""),
+    ("key-shared-legacy", "contact-centre-analytics", "call-summary", "prod", "Contact-centre analytics lead",
+     "issued before the gateway had keys per application; read the tags"),
+    ("key-call-summary-pilot", "contact-centre-analytics", "call-summary", "staging", "Contact-centre analytics lead",
      "nightly pilot on the leased accelerator node"),
-    ("key-fasil-prod", "billing-operations", "fasil", "prod", "Billing operations lead", ""),
-    ("key-fasil-stg", "billing-operations", "fasil", "staging", "Billing operations lead", ""),
+    ("key-billing-agent-prod", "billing-operations", "billing-agent", "prod", "Billing operations lead", ""),
+    ("key-billing-agent-stg", "billing-operations", "billing-agent", "staging", "Billing operations lead", ""),
     ("key-platform-test", "platform", "smoke-tests", "dev", "Platform engineer", ""),
 ]
 
@@ -94,8 +94,8 @@ CARE_HOURS = [1, 1, .5, .3, .2, .2, .5, 1.5, 3, 5, 7, 8, 8, 7, 6, 6, 6, 6, 7, 8,
 WORK_HOURS = [0, 0, 0, 0, 0, 0, 0, .5, 4, 7, 8, 8, 7, 7, 7, 6, 6, 5, 4, 3, 2, 1.5, 1, 0]
 OFFICE_HOURS = [0, 0, 0, 0, 0, 0, 0, .3, 5, 8, 9, 9, 8, 8, 8, 7, 5, 2, .6, .3, 0, 0, 0, 0]
 
-PLANS = [("Mawj 55", 55, "10 GB"), ("Mawj 85", 85, "30 GB"), ("Mawj 115", 115, "60 GB"), ("Mawj 165", 165, "200 GB"),
-         ("Bayt 100", 229, "100 Mbps"), ("Bayt 300", 299, "300 Mbps"), ("Bayt 500", 379, "500 Mbps")]
+PLANS = [("Data 55", 55, "10 GB"), ("Data 85", 85, "30 GB"), ("Data 115", 115, "60 GB"), ("Data 165", 165, "200 GB"),
+         ("Home 100", 229, "100 Mbps"), ("Home 300", 299, "300 Mbps"), ("Home 500", 379, "500 Mbps")]
 
 TOPICS = [
     # id, English name, Arabic name, fee in SAR, working days
@@ -201,8 +201,8 @@ def gen_usage(p):
     rng = random.Random(p["seed"])
     customers = [f"c{n:05d}" for n in range(60000)]
 
-    # ---- Anis, the care assistant: a long stable instruction and policy block resent on every turn
-    for s in range(p["anis_sessions"]):
+    # ---- The care assistant: a long stable instruction and policy block resent on every turn
+    for s in range(p["assistant_sessions"]):
         t = U.when(rng, CARE_HOURS)
         cust, lang = rng.choice(customers), ("ar" if rng.random() < 0.62 else "en")
         turns = 1
@@ -213,28 +213,28 @@ def gen_usage(p):
         for k in range(1, turns + 1):
             q = rng.randrange(18, 70)
             out = int(rng.randrange(90, 240) * (1.2 if lang == "ar" else 1.0))
-            cached = 0 if p["anis_layout_broken"] else ((base + hist) // 128) * 128
-            t, _ = U.call(rng, t, "key-anis-prod", "", f"a{s:06d}", cust, k, "tier-m", "off", base + hist + q, cached, out, 0, lang)
+            cached = 0 if p["assistant_layout_broken"] else ((base + hist) // 128) * 128
+            t, _ = U.call(rng, t, "key-assistant-prod", "", f"a{s:06d}", cust, k, "tier-m", "off", base + hist + q, cached, out, 0, lang)
             hist += q + out
             t += timedelta(seconds=rng.randrange(20, 90))
     for i in range(500):
         t = U.when(rng, OFFICE_HOURS)
-        U.call(rng, t, "key-anis-stg", "", f"as{i:05d}", "c-test", 1, "tier-m", "off", rng.randrange(7000, 7900), 0, rng.randrange(90, 240), 0, rng.choice(["ar", "en"]))
+        U.call(rng, t, "key-assistant-stg", "", f"as{i:05d}", "c-test", 1, "tier-m", "off", rng.randrange(7000, 7900), 0, rng.randrange(90, 240), 0, rng.choice(["ar", "en"]))
     for i in range(350):
         t = U.when(rng, OFFICE_HOURS)
-        U.call(rng, t, "key-anis-dev", "", f"ad{i:05d}", "c-test", 1, "tier-l", rng.choice(["off", "high"]), rng.randrange(7000, 9500), 0, rng.randrange(120, 400), rng.randrange(0, 900), rng.choice(["ar", "en"]))
+        U.call(rng, t, "key-assistant-dev", "", f"ad{i:05d}", "c-test", 1, "tier-l", rng.choice(["off", "high"]), rng.randrange(7000, 9500), 0, rng.randrange(120, 400), rng.randrange(0, 900), rng.choice(["ar", "en"]))
 
-    # ---- Khulasa, the call-summary job: one long transcript per call, a stable 1,100-token instruction first
+    # ---- The call-summary job: one long transcript per call, a stable 1,100-token instruction first
     calls = []
-    for c in range(p["khulasa_calls"]):
+    for c in range(p["summary_calls"]):
         t = U.when(rng, WORK_HOURS)
         cust, lang = rng.choice(customers), ("ar" if rng.random() < 0.7 else "en")
         transcript = int(min(30000, max(2500, rng.lognormvariate(9.05, 0.45))))
         cached = 1024 if rng.random() < 0.85 else 0
-        tags = "app=khulasa" if rng.random() < 0.92 else ""
+        tags = "app=call-summary" if rng.random() < 0.92 else ""
         sess = f"k{c:06d}"
         n_before = len(U.rows)
-        U.call(rng, t, "key-shared-legacy", tags, sess, cust, 1, p["khulasa_tier"], "off", 1100 + transcript, cached, rng.randrange(240, 420), 0, lang)
+        U.call(rng, t, "key-shared-legacy", tags, sess, cust, 1, p["summary_tier"], "off", 1100 + transcript, cached, rng.randrange(240, 420), 0, lang)
         urgent = 1 if rng.random() < 0.08 else 0
         calls.append((sess, n_before, urgent, round(transcript / 420, 1)))
     # the nightly pilot: a sample of the day's calls summarised again on the leased node
@@ -242,19 +242,19 @@ def gen_usage(p):
         d = pick_weighted(rng, U.day_w)
         t = U.start + timedelta(days=d, hours=rng.randrange(0, p["node_hours_per_night"]), minutes=rng.randrange(60), seconds=rng.randrange(60))
         transcript = int(min(30000, max(2500, rng.lognormvariate(9.05, 0.45))))
-        U.call(rng, t, "key-khulasa-pilot", "app=khulasa", f"kp{i:05d}", rng.choice(customers), 1, "local-os", "off", 1100 + transcript, 0, rng.randrange(240, 420), 0, "ar" if rng.random() < 0.7 else "en")
+        U.call(rng, t, "key-call-summary-pilot", "app=call-summary", f"kp{i:05d}", rng.choice(customers), 1, "local-os", "off", 1100 + transcript, 0, rng.randrange(240, 420), 0, "ar" if rng.random() < 0.7 else "en")
     # another team's experiment on the shared key, in one week
     for i in range(p["experiment_requests"]):
         t = U.when(rng, OFFICE_HOURS, day=rng.randrange(7, 12))
         U.call(rng, t, "key-shared-legacy", "app=netlab-exp;team=network-analytics", f"x{i:05d}", "c-none", 1, "tier-l", "high",
                rng.randrange(5000, 9000), 0, rng.randrange(500, 1100), rng.randrange(1200, 2800), "en", client_timeout_ms=60000)
 
-    # ---- Fasil, the billing-dispute agent: a tool loop whose context grows with every step
-    fasil = []
-    for s in range(p["fasil_sessions"]):
+    # ---- The billing-dispute agent: a tool loop whose context grows with every step
+    disputes = []
+    for s in range(p["dispute_sessions"]):
         t = U.when(rng, OFFICE_HOURS)
         day = (t - U.start).days + 1
-        config = "B" if (day >= p["fasil_b_from_day"] and rng.random() < p["fasil_b_share"]) else "A"
+        config = "B" if (day >= p["dispute_b_from_day"] and rng.random() < p["dispute_b_share"]) else "A"
         model = "tier-l" if config == "A" else "tier-m"
         cust, lang = rng.choice(customers), ("ar" if rng.random() < 0.6 else "en")
         sess = f"f{s:06d}"
@@ -269,7 +269,7 @@ def gen_usage(p):
             cached = (prev_in // 128) * 128
             out = rng.randrange(150, 420)
             reason = rng.randrange(900, 2600) if config == "A" else rng.randrange(700, 2000)
-            t, _ = U.call(rng, t, "key-fasil-prod", "", sess, cust, k, model, "high", ctx, cached, out, reason, lang, client_timeout_ms=60000)
+            t, _ = U.call(rng, t, "key-billing-agent-prod", "", sess, cust, k, model, "high", ctx, cached, out, reason, lang, client_timeout_ms=60000)
             prev_in = ctx
             tool = rng.randrange(700, 2600)
             if loop and k >= 3:
@@ -278,14 +278,14 @@ def gen_usage(p):
                 tool = rng.randrange(60000, 90000) if huge else rng.randrange(22000, 34000)
             ctx += out + tool
             t += timedelta(seconds=rng.randrange(1, 4))
-        fasil.append((sess, config, kind, day, lang))
-        # some sessions ask Khulasa for a summary of the customer's earlier calls
+        disputes.append((sess, config, kind, day, lang))
+        # some sessions ask the call-summary job for a summary of the customer's earlier calls
         if rng.random() < 0.4:
-            U.call(rng, t, "key-shared-legacy", "app=khulasa;caller=fasil", f"kf{s:06d}", cust, 1, p["khulasa_tier"], "off",
+            U.call(rng, t, "key-shared-legacy", "app=call-summary;caller=billing-agent", f"kf{s:06d}", cust, 1, p["summary_tier"], "off",
                    1100 + rng.randrange(6000, 16000), 1024, rng.randrange(240, 420), 0, lang)
     for i in range(320):
         t = U.when(rng, OFFICE_HOURS)
-        U.call(rng, t, "key-fasil-stg", "", f"fs{i:05d}", "c-test", 1 + i % 5, "tier-l", "high", rng.randrange(3500, 14000), 0, rng.randrange(150, 420), rng.randrange(900, 2600), rng.choice(["ar", "en"]))
+        U.call(rng, t, "key-billing-agent-stg", "", f"fs{i:05d}", "c-test", 1 + i % 5, "tier-l", "high", rng.randrange(3500, 14000), 0, rng.randrange(150, 420), rng.randrange(900, 2600), rng.choice(["ar", "en"]))
     for i in range(400):
         t = U.when(rng, OFFICE_HOURS)
         U.call(rng, t, "key-platform-test", "", f"t{i:05d}", "c-test", 1, "tier-s", "off", rng.randrange(40, 200), 0, rng.randrange(5, 40), 0, "en")
@@ -297,8 +297,8 @@ def gen_usage(p):
         r = U.rows[i]
         rid[i] = f"r{n:06d}"
         out.append([rid[i], r[0].strftime("%Y-%m-%dT%H:%M:%S")] + r[1:])
-    khulasa_calls = [(rid[n_before], sess, urgent, minutes) for sess, n_before, urgent, minutes in calls]
-    return out, khulasa_calls, fasil
+    summary_calls = [(rid[n_before], sess, urgent, minutes) for sess, n_before, urgent, minutes in calls]
+    return out, summary_calls, disputes
 
 
 def cost_of(row, prices=PRICES):
@@ -329,7 +329,7 @@ def gen_invoice(p, usage):
             n += 1
             amount = round(qty * unit / 1e6, 2)
             gateway_total += amount
-            lines.append([n, "up-maabar-01", item, model, qty, "tokens", unit, amount])
+            lines.append([n, "up-gateway-01", item, model, qty, "tokens", unit, amount])
     # a provider key that was never registered on the gateway
     direct = gateway_total * p["direct_share"] / (1 - p["direct_share"])
     pr = PRICES["tiers"]["tier-l"]
@@ -369,20 +369,20 @@ def gen_gpu_hours(p, usage):
 CONFIGS = [("tier-s", "off"), ("tier-s", "high"), ("tier-m", "off"), ("tier-m", "high"), ("tier-l", "off"), ("tier-l", "high"), ("local-os", "off")]
 # passes out of 50 per language (en, ar) for each configuration
 QUOTA = {
-    "anis": {("tier-s", "off"): (46, 37), ("tier-s", "high"): (46, 39), ("tier-m", "off"): (48, 47), ("tier-m", "high"): (49, 47),
+    "assistant": {("tier-s", "off"): (46, 37), ("tier-s", "high"): (46, 39), ("tier-m", "off"): (48, 47), ("tier-m", "high"): (49, 47),
              ("tier-l", "off"): (49, 48), ("tier-l", "high"): (49, 49), ("local-os", "off"): (46, 42)},
-    "khulasa": {("tier-s", "off"): (48, 46), ("tier-s", "high"): (48, 46), ("tier-m", "off"): (48, 48), ("tier-m", "high"): (49, 48),
+    "call-summary": {("tier-s", "off"): (48, 46), ("tier-s", "high"): (48, 46), ("tier-m", "off"): (48, 48), ("tier-m", "high"): (49, 48),
                 ("tier-l", "off"): (49, 48), ("tier-l", "high"): (49, 49), ("local-os", "off"): (48, 47)},
-    "fasil": {("tier-s", "off"): (29, 26), ("tier-s", "high"): (36, 34), ("tier-m", "off"): (39, 37), ("tier-m", "high"): (46, 45),
+    "billing-agent": {("tier-s", "off"): (29, 26), ("tier-s", "high"): (36, 34), ("tier-m", "off"): (39, 37), ("tier-m", "high"): (46, 45),
               ("tier-l", "off"): (44, 42), ("tier-l", "high"): (48, 47), ("local-os", "off"): (40, 38)},
 }
-FLOORS = {"anis": 0.92, "khulasa": 0.92, "fasil": 0.90}
+FLOORS = {"assistant": 0.92, "call-summary": 0.92, "billing-agent": 0.90}
 REASONS = ["billing", "coverage", "roaming", "fibre_fault", "plan_change", "sim"]
 RESOLUTIONS = ["resolved", "callback", "escalated", "refund_issued"]
 
 
 def plan_sheet():
-    lines = ["Mawj plan sheet (synthetic)"]
+    lines = ["Plan sheet (synthetic)"]
     for name, price, allowance in PLANS:
         lines.append(f"- {name}: SAR {price} a month, {allowance}")
     for pid, en, _ar, fee, days in TOPICS[:8]:
@@ -392,7 +392,7 @@ def plan_sheet():
 
 def gen_tasks(p):
     rng = random.Random(p["seed"] + 1)
-    tasks = {"anis": [], "khulasa": [], "fasil": []}
+    tasks = {"assistant": [], "call-summary": [], "billing-agent": []}
     sheet = plan_sheet()
     for lang in ("en", "ar"):
         for i in range(50):
@@ -416,7 +416,7 @@ def gen_tasks(p):
                 bad = (f"The fee for {en} is SAR {fee + 15} and the request is completed within {days + 2} working days." if lang == "en"
                        else f"رسوم {ar} هي {fee + 15} ريالا ويكتمل الطلب خلال {days + 2} أيام عمل.")
                 must = [f"{fee} ", f"{days} "]
-            tasks["anis"].append({"id": tid, "app": "anis", "lang": lang, "context": sheet, "question": q,
+            tasks["assistant"].append({"id": tid, "app": "assistant", "lang": lang, "context": sheet, "question": q,
                                   "expected": {"must_include": must, "lang": lang}, "_good": good, "_bad": bad, "_hard": rng.random()})
     for lang in ("en", "ar"):
         for i in range(50):
@@ -427,7 +427,7 @@ def gen_tasks(p):
                    "escalated": "The agent passed the case to the second line.", "refund_issued": "The agent issued a refund."}[resolution]
             t = (f"[{'Arabic' if lang == 'ar' else 'English'} call, {4 + i % 9} minutes] The customer called about {said}. {end} "
                  f"{'A follow-up was agreed.' if follow else 'No follow-up is needed.'}")
-            tasks["khulasa"].append({"id": f"K-{lang}-{i + 1:02d}", "app": "khulasa", "lang": lang, "transcript": t,
+            tasks["call-summary"].append({"id": f"K-{lang}-{i + 1:02d}", "app": "call-summary", "lang": lang, "transcript": t,
                                      "expected": {"reason": reason, "resolution": resolution, "follow_up": follow}, "_hard": rng.random()})
     for lang in ("en", "ar"):
         for i in range(50):
@@ -439,7 +439,7 @@ def gen_tasks(p):
                                 "valid_charge": ("reject", 0), "over_limit": ("escalate", 0)}[kind]
             case = (f"Plan {name} (SAR {price}). Billed SAR {charged}. Case type on file: {kind.replace('_', ' ')}. "
                     f"Refunds above SAR 500 go to a human.")
-            tasks["fasil"].append({"id": f"F-{lang}-{i + 1:02d}", "app": "fasil", "lang": lang, "case": case,
+            tasks["billing-agent"].append({"id": f"F-{lang}-{i + 1:02d}", "app": "billing-agent", "lang": lang, "case": case,
                                    "expected": {"decision": decision, "refund_sar": refund}, "_hard": rng.random()})
     return tasks
 
@@ -447,8 +447,8 @@ def gen_tasks(p):
 def gen_outputs(p, tasks):
     rng = random.Random(p["seed"] + 2)
     rows = []
-    shape = {"anis": (7600, 0, 160, 650, 1), "khulasa": (10200, 1024, 330, 750, 1), "fasil": (9400, 7200, 285, 1750, 6)}
-    for app in ("anis", "khulasa", "fasil"):
+    shape = {"assistant": (7600, 0, 160, 650, 1), "call-summary": (10200, 1024, 330, 750, 1), "billing-agent": (9400, 7200, 285, 1750, 6)}
+    for app in ("assistant", "call-summary", "billing-agent"):
         for lang in ("en", "ar"):
             ts = sorted([t for t in tasks[app] if t["lang"] == lang], key=lambda t: -t["_hard"])   # hardest first
             for (tier, reasoning) in CONFIGS:
@@ -459,8 +459,8 @@ def gen_outputs(p, tasks):
                     status, text = "ok", ""
                     exp = t["expected"]
                     # which failures can be seen without a label: the easier ones (hedges, wrong language, broken JSON, errors)
-                    silent = rank < {"en": 2, "ar": 8}[lang] if app == "anis" else rank < max(1, n_fail // 2)
-                    if app == "anis":
+                    silent = rank < {"en": 2, "ar": 8}[lang] if app == "assistant" else rank < max(1, n_fail // 2)
+                    if app == "assistant":
                         if ok:
                             text = t["_good"]
                         elif silent:
@@ -473,7 +473,7 @@ def gen_outputs(p, tasks):
                                 text = ("I am not sure. Please check the plan sheet." if lang == "en" else "لست متأكدا. يرجى مراجعة ورقة الباقات.")
                             else:
                                 text = "The plan details are on the plan sheet; the fee is listed there."   # English answer to an Arabic question
-                    elif app == "khulasa":
+                    elif app == "call-summary":
                         good = json.dumps(exp, ensure_ascii=False)
                         if ok:
                             text = good
@@ -493,9 +493,9 @@ def gen_outputs(p, tasks):
                     n_in, cached, n_out, reason, steps = shape[app]
                     k = rng.uniform(0.8, 1.25)
                     n_in, n_out = int(n_in * k), int(n_out * rng.uniform(0.8, 1.25) * (1.2 if lang == "ar" else 1.0))
-                    cached = int(cached * k) // 128 * 128 if app == "fasil" else cached
+                    cached = int(cached * k) // 128 * 128 if app == "billing-agent" else cached
                     reason = int(reason * rng.uniform(0.6, 1.4)) if reasoning == "high" else 0
-                    if app == "fasil":
+                    if app == "billing-agent":
                         n_in, cached, n_out, reason = n_in * steps, cached * steps, n_out * steps, reason * steps
                     if status == "error":
                         n_out = reason = 0
@@ -515,12 +515,12 @@ def policy_sections():
     for pid, en, ar, fee, days in TOPICS:
         body = [
             f"## {pid} {en} / {ar}",
-            f"This section covers {en} for mobile and fibre customers of Mawj. The fee for {en} is SAR {fee}, added to the next bill. "
+            f"This section covers {en} for mobile and fibre customers of ours. The fee for {en} is SAR {fee}, added to the next bill. "
             f"A request for {en} is completed within {days} working days from the confirmation by one-time code. "
             f"The agent or the assistant states the fee before the customer confirms, and never applies {en} without that confirmation. "
             f"When the customer disputes the fee for {en}, open a bill dispute under P-12 and do not promise a refund. "
             f"Business accounts follow their contract when it differs from this section on {en}.",
-            f"يغطي هذا القسم {ar} لعملاء الجوال والألياف في موج. رسوم {ar} هي {fee} ريالا تضاف إلى الفاتورة القادمة. "
+            f"يغطي هذا القسم {ar} لعملاء الجوال والألياف لدينا. رسوم {ar} هي {fee} ريالا تضاف إلى الفاتورة القادمة. "
             f"يكتمل طلب {ar} خلال {days} أيام عمل من التأكيد برمز التحقق. "
             f"يذكر الموظف أو المساعد الرسوم قبل تأكيد العميل ولا ينفذ {ar} دون هذا التأكيد. "
             f"إذا اعترض العميل على رسوم {ar} يفتح اعتراض على الفاتورة حسب القسم P-12 دون وعد بالاسترداد.",
@@ -530,8 +530,8 @@ def policy_sections():
 
 
 def instructions_text():
-    lines = ["# Anis: instructions (version 7)",
-             "You are Anis, the care assistant of Mawj Telecom, a fictional operator. Answer in the language of the customer's last message.",
+    lines = ["# Care: instructions (version 7)",
+             "You are the care assistant of a fictional mobile and home fibre operator. Answer in the language of the customer's last message.",
              "Use only the policy sections and the plan sheet below. When the answer is not there, say so and offer a human agent.",
              "Never state another customer's data. Never promise a refund. Quote fees in SAR with Western digits.",
              "Keep answers under 120 words. Name the policy section you used at the end of the answer.", "", "## Plan sheet"]
@@ -585,7 +585,7 @@ def gen_replay(p):
         cust = f"c{rng.randrange(60000):05d}"
         when = start + timedelta(seconds=t)
         quiet.append({"t": round(t, 1), "session": f"q{s:05d}", "turn": 1, "customer": cust, "lang": "en",
-                      "clock": when.strftime("%Y-%m-%d %H:%M:%S"), "profile": f"Customer {cust}. Plan: Mawj 85. Language: en. Segment: consumer. Open tickets: 0.",
+                      "clock": when.strftime("%Y-%m-%d %H:%M:%S"), "profile": f"Customer {cust}. Plan: Data 85. Language: en. Segment: consumer. Open tickets: 0.",
                       "section_order": rng.sample(ids, len(ids)), "history": [], "question": f"What is the fee for {en} and how long does it take?",
                       "output_tokens": rng.randrange(90, 240)})
     return reqs, quiet
@@ -613,7 +613,7 @@ def gen_queries(p):
                         [f"كم رسوم {ar}؟", f"ما تكلفة {ar}؟", f"هل توجد رسوم على {ar}؟"], 1.0))
         general.append((f"time:{pid}", [f"How long does {en} take?", f"How many days for {en}?"],
                         [f"كم يستغرق {ar}؟", f"كم يوما يحتاج {ar}؟"], 0.7))
-    personal = [("balance", ["What is my current balance?", "How much do I owe right now?", "my balance please"], ["كم رصيدي الحالي؟", "كم المبلغ المستحق علي الآن؟"]),
+    personal = [("balance", ["What is my current balance?", "How much do I owe right now?", "my balance please"], ["كم رصيدي الحالي؟", "كم المبلغ المستحق عليّ حاليًا؟"]),
                 ("data_left", ["How much data do I have left?", "What is my remaining data?"], ["كم بقي من بياناتي؟", "ما المتبقي من باقة البيانات؟"]),
                 ("bill_due", ["When is my bill due?", "What is the due date of my bill?"], ["متى موعد سداد فاتورتي؟", "ما تاريخ استحقاق فاتورتي؟"]),
                 ("my_plan", ["Which plan am I on?", "What is my current plan?"], ["ما هي باقتي الحالية؟", "على أي باقة أنا؟"]),
@@ -621,12 +621,12 @@ def gen_queries(p):
     tail_en = (["router", "phone", "SIM", "modem", "tablet", "smart watch", "landline", "TV box"],
                ["no signal", "slow internet", "dropped calls", "a red light", "no data", "error code 31", "error code 47", "echo on calls", "overheating", "random restarts"],
                ["this morning", "yesterday", "two days ago", "last week", "the storm", "the update", "moving house", "a trip abroad"],
-               ["Abha", "Taif", "Jazan", "Najran", "Al-Baha", "Tabuk", "Hail", "Arar", "Yanbu", "Bisha"],
+               ["the old town", "the village", "the farm", "the port area", "the valley", "the new district", "the industrial area", "the campus", "the coast road", "the market"],
                ["My {d} has {s} since {w} in {p}, what should I do?", "Since {w} my {d} in {p} shows {s}. Any fix?", "{d} problem in {p}: {s} after {w}"])
     tail_ar = (["الراوتر", "الجوال", "الشريحة", "المودم", "الجهاز اللوحي", "الساعة الذكية", "الهاتف الثابت", "جهاز التلفزيون"],
                ["لا توجد إشارة", "الإنترنت بطيء", "المكالمات تنقطع", "ضوء أحمر", "لا توجد بيانات", "رمز الخطأ 31", "رمز الخطأ 47", "صدى في المكالمات", "حرارة مرتفعة", "إعادة تشغيل متكررة"],
                ["منذ الصباح", "منذ أمس", "منذ يومين", "منذ أسبوع", "بعد العاصفة", "بعد التحديث", "بعد الانتقال", "بعد السفر"],
-               ["أبها", "الطائف", "جازان", "نجران", "الباحة", "تبوك", "حائل", "عرعر", "ينبع", "بيشة"],
+               ["البلدة القديمة", "القرية", "المزرعة", "منطقة الميناء", "الوادي", "الحي الجديد", "المنطقة الصناعية", "الحرم الجامعي", "الطريق الساحلي", "السوق"],
                ["{d} عندي فيه مشكلة: {s} {w} في {p}، ما الحل؟", "{w} و{d} في {p}: {s}. ماذا أفعل؟"])
     order = list(range(len(general)))
     rng.shuffle(order)
@@ -648,7 +648,7 @@ def gen_queries(p):
             text = rng.choice(ar if lang == "ar" else en)
             if lang == "en" and rng.random() < 0.3:
                 text = rng.choice(["Hi, ", "Hello, ", "Please, ", "Quick question: "]) + text[0].lower() + text[1:]
-            version = "v2" if (key == "price:Mawj 85" and day >= 15) else "v1"       # the price of one plan changes on day 15
+            version = "v2" if (key == "price:Data 85" and day >= 15) else "v1"       # the price of one plan changes on day 15
             rows.append({"n": n, "day": day, "customer": cust, "lang": lang, "kind": "general", "text": text,
                          "answer_key": f"{key}|{version}|{lang}", "used_customer_data": False})
         else:
@@ -676,11 +676,11 @@ def gen_hosting(p):
         "latency_objective": {"interactive_p95_seconds": 20.0, "batch": "none"},
     }
     register = [
-        ["DS-01", "anis", "plan sheet and policy sections", "Public", "no", "any region", "not needed"],
-        ["DS-02", "anis", "customer profile line and chat history", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "approved 2026-09-14"],
-        ["DS-03", "khulasa", "call transcripts", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "not approved"],
-        ["DS-04", "fasil", "itemised bills and payment records", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "not approved"],
-        ["DS-05", "fasil", "dispute decisions and refunds", "Restricted", "yes", "in-Kingdom only", "not applicable"],
+        ["DS-01", "assistant", "plan sheet and policy sections", "Public", "no", "any region", "not needed"],
+        ["DS-02", "assistant", "customer profile line and chat history", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "approved 2026-09-14"],
+        ["DS-03", "call-summary", "call transcripts", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "not approved"],
+        ["DS-04", "billing-agent", "itemised bills and payment records", "Restricted", "yes", "in-Kingdom, or outside with an approved transfer assessment", "not approved"],
+        ["DS-05", "billing-agent", "dispute decisions and refunds", "Restricted", "yes", "in-Kingdom only", "not applicable"],
         ["DS-06", "all", "gateway usage log (no prompt text)", "Restricted", "no", "in-Kingdom only", "not applicable"],
     ]
     draws = sorted(round(min(1440.0, rng.lognormvariate(3.65, 0.95)), 1) for _ in range(400))
@@ -696,10 +696,10 @@ def gen_hosting(p):
     return bench, price_sheets, register, batch, energy, human
 
 
-def gen_outcomes(p, fasil):
+def gen_outcomes(p, disputes):
     rng = random.Random(p["seed"] + 6)
     rows = []
-    for sess, config, kind, day, lang in fasil:
+    for sess, config, kind, day, lang in disputes:
         if rng.random() < 0.04:
             continue                                     # never reviewed: no outcome row
         if kind == "loop":
@@ -760,7 +760,7 @@ def gen_small_models(p):
     return models, hourly, prices
 
 
-# Two shorter prompts for Anis, recorded on the medium tier without reasoning (Lab 2.1, step 4)
+# Two shorter prompts for the care assistant, recorded on the medium tier without reasoning (Lab 2.1, step 4)
 TRIMS = {
     "dedup": {"input_share": 0.78, "passes": (48, 47),
               "change": "the list of rules by topic removed: it repeated the fee and the working days of every policy section"},
@@ -774,7 +774,7 @@ def gen_trimmed(p, tasks):
     rows = []
     for prompt, spec in TRIMS.items():
         for lang in ("en", "ar"):
-            ts = sorted([t for t in tasks["anis"] if t["lang"] == lang], key=lambda t: -t["_hard"])
+            ts = sorted([t for t in tasks["assistant"] if t["lang"] == lang], key=lambda t: -t["_hard"])
             n_fail = 50 - spec["passes"][0 if lang == "en" else 1]
             for rank, t in enumerate(ts):
                 if rank >= n_fail:
@@ -786,7 +786,7 @@ def gen_trimmed(p, tasks):
                 n_in = int(7600 * spec["input_share"] * rng.uniform(0.8, 1.25))
                 n_out = int(160 * rng.uniform(0.8, 1.25) * (1.2 if lang == "ar" else 1.0))
                 lat = int(500 + 7 * n_out * rng.uniform(0.85, 1.2))
-                rows.append({"app": "anis", "task": t["id"], "lang": lang, "tier": "tier-m", "reasoning": "off", "prompt": prompt,
+                rows.append({"app": "assistant", "task": t["id"], "lang": lang, "tier": "tier-m", "reasoning": "off", "prompt": prompt,
                              "status": "ok", "text": text, "input_tokens": n_in, "cached_tokens": 0, "output_tokens": n_out,
                              "reasoning_tokens": 0, "latency_ms": lat})
     return rows
@@ -796,7 +796,7 @@ def gen_trimmed(p, tasks):
 def build(out: Path, **overrides):
     p = dict(DEFAULTS, **overrides)
     files = {}
-    usage, calls, fasil = gen_usage(p)
+    usage, calls, disputes = gen_usage(p)
     files["usage.csv.gz"] = ("gz", csv_text(USAGE_COLS, usage))
     files["prices.json"] = ("text", json.dumps(PRICES, indent=1, ensure_ascii=False) + "\n")
     files["invoice.csv"] = ("text", csv_text(["line", "provider_key", "item", "model", "quantity", "unit", "unit_price_sar", "amount_sar"], gen_invoice(p, usage)))
@@ -807,7 +807,7 @@ def build(out: Path, **overrides):
     files["gateway/replay_incident_day.csv.gz"] = ("gz", csv_text(USAGE_COLS, [r for r in usage if r[1].startswith(day)]))
     calm = f"{p['month_start'][:8]}{p['incident_day'] - 3:02d}"
     files["gateway/replay_calm_day.csv.gz"] = ("gz", csv_text(USAGE_COLS, [r for r in usage if r[1].startswith(calm)]))
-    start_policy = {"note": "Maabar's policy on 1 October: one budget for the whole gateway", "window": "day",
+    start_policy = {"note": "The gateway's policy on 1 October: one budget for the whole gateway", "window": "day",
                     "budgets": [{"scope": "gateway", "match": "*", "soft_sar": 208.0, "hard_sar": 260.0}], "rate_limits": []}
     files["gateway/policy_start.json"] = ("text", json.dumps(start_policy, indent=1) + "\n")
     tasks = gen_tasks(p)
@@ -817,19 +817,19 @@ def build(out: Path, **overrides):
     files["eval/outputs.jsonl.gz"] = ("gz", jsonl(outputs))
     files["eval/floors.json"] = ("text", json.dumps({"note": "lowest acceptable pass rate, in each language", **FLOORS}, indent=1) + "\n")
     reqs, quiet = gen_replay(p)
-    files["prompts/anis_instructions.md"] = ("text", instructions_text() + "\n")
+    files["prompts/assistant_instructions.md"] = ("text", instructions_text() + "\n")
     files["prompts/policy_sections.json"] = ("text", json.dumps(policy_sections(), ensure_ascii=False, indent=1) + "\n")
-    files["prompts/anis_replay.jsonl.gz"] = ("gz", jsonl(reqs))
-    files["prompts/anis_replay_quiet.jsonl"] = ("text", jsonl(quiet))
-    files["cache/anis_queries.jsonl"] = ("text", jsonl(gen_queries(p)))
+    files["prompts/assistant_replay.jsonl.gz"] = ("gz", jsonl(reqs))
+    files["prompts/assistant_replay_quiet.jsonl"] = ("text", jsonl(quiet))
+    files["cache/assistant_queries.jsonl"] = ("text", jsonl(gen_queries(p)))
     bench, sheets, register, batch, energy, human = gen_hosting(p)
     files["hosting/throughput_benchmark.csv"] = ("text", csv_text(["concurrency", "requests_per_min", "p95_latency_s"], bench))
     files["hosting/price_sheets.json"] = ("text", json.dumps(sheets, indent=1) + "\n")
     files["hosting/classification_register.csv"] = ("text", csv_text(["dataset", "application", "content", "classification", "personal_data", "placement_rule", "transfer_assessment"], register))
     files["hosting/batch_tier.json"] = ("text", json.dumps(batch) + "\n")
     files["hosting/energy.json"] = ("text", json.dumps(energy, indent=1) + "\n")
-    files["hosting/khulasa_calls.csv"] = ("text", csv_text(["request_id", "session_id", "urgent", "call_minutes"], calls))
-    files["outcomes/disputes.csv"] = ("text", csv_text(["session_id", "config", "outcome", "disputed_sar"], gen_outcomes(p, fasil)))
+    files["hosting/summary_calls.csv"] = ("text", csv_text(["request_id", "session_id", "urgent", "call_minutes"], calls))
+    files["outcomes/disputes.csv"] = ("text", csv_text(["session_id", "config", "outcome", "disputed_sar"], gen_outcomes(p, disputes)))
     files["outcomes/human_cost.json"] = ("text", json.dumps(human, indent=1) + "\n")
     small, small_hourly, placement = gen_small_models(p)
     files["hosting/small_models.csv"] = ("text", csv_text(["model", "purpose", "serves", "kind", "parameters_millions", "memory_gb", "objective_p95_ms",
@@ -838,7 +838,7 @@ def build(out: Path, **overrides):
     files["hosting/small_models_hourly.csv"] = ("text", csv_text(["hour", "model", "requests"], small_hourly))
     files["hosting/placement_prices.json"] = ("text", json.dumps(placement, indent=1) + "\n")
     files["eval/outputs_trimmed.jsonl"] = ("text", jsonl(gen_trimmed(p, tasks)))
-    files["eval/trimmed_prompts.json"] = ("text", json.dumps({"synthetic": True, "app": "anis", "tier": "tier-m", "reasoning": "off",
+    files["eval/trimmed_prompts.json"] = ("text", json.dumps({"synthetic": True, "app": "assistant", "tier": "tier-m", "reasoning": "off",
                                                                "full": "the instructions of version 7, as in outputs.jsonl.gz",
                                                                **{k: v["change"] for k, v in TRIMS.items()}}, indent=1) + "\n")
     if out is None:

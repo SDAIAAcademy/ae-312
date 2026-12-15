@@ -17,7 +17,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -35,14 +35,14 @@ for name in ("pandas", "numpy", "duckdb", "matplotlib", "nbclient"):
 print(f"Python {sys.version.split()[0]}")
 
 # %%
-import mawj as M
-import maabar
+import telecom as M
+import gateway
 
 u = M.usage()
 inv = M.invoice()
 print(f"✅ usage log: {len(u):,} requests | invoice: {M.sar(inv.amount_sar.sum())} in {len(inv)} lines")
-print(f"✅ tasks: " + ", ".join(f"{app} {len(M.tasks(app))}" for app in ("anis", "khulasa", "fasil")))
-print(f"✅ gateway model: {maabar.Gateway.__name__} | reference results: {len(list(M.REF.glob('*.json')))} files")
+print(f"✅ tasks: " + ", ".join(f"{app} {len(M.tasks(app))}" for app in ("assistant", "call-summary", "billing-agent")))
+print(f"✅ gateway model: {gateway.Gateway.__name__} | reference results: {len(list(M.REF.glob('*.json')))} files")
 
 # %%
 done = subprocess.run([sys.executable, "prepare_data.py", "--check"], capture_output=True, text=True)

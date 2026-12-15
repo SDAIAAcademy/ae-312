@@ -30,14 +30,14 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import duckdb
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 u = M.add_cost(M.with_register(M.usage()))
@@ -69,9 +69,9 @@ except NotImplementedError:
 top = sessions.head(10).copy()
 M.keep("d1_2_sessions_top", sessions.head(200))
 print(top.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
-median_fasil = sessions[sessions.app == "fasil"].cost_sar.median()
-print(f"\nmedian Fasil session: SAR {median_fasil:.3f} | the most expensive one costs {top.cost_sar.iloc[0] / median_fasil:.0f} times that")
-M.check(top.cost_sar.is_monotonic_decreasing and set(top.app) == {"fasil"}, "the ten most expensive sessions are all sessions of the dispute agent")
+median_dispute = sessions[sessions.app == "billing-agent"].cost_sar.median()
+print(f"\nmedian session of the dispute agent: SAR {median_dispute:.3f} | the most expensive one costs {top.cost_sar.iloc[0] / median_dispute:.0f} times that")
+M.check(top.cost_sar.is_monotonic_decreasing and set(top.app) == {"billing-agent"}, "the ten most expensive sessions are all sessions of the dispute agent")
 
 # %% [markdown]
 # 🔍 Two kinds of session are in this table. Look at `steps`, `max_input` and the day in `first_ts` and name them
@@ -97,7 +97,7 @@ M.check(top.cost_sar.is_monotonic_decreasing and set(top.app) == {"fasil"}, "the
 
 # %%
 P = M.prices()["tiers"]
-f = u[(u.app == "fasil") & (u.env == "prod")].sort_values(["session_id", "ts"]).copy()
+f = u[(u.app == "billing-agent") & (u.env == "prod")].sort_values(["session_id", "ts"]).copy()
 f["input_cost"] = ((f.input_tokens - f.cached_tokens) * f.model.map(lambda m: P[m]["input"])
                    + f.cached_tokens * f.model.map(lambda m: P[m]["cached_input"])) / 1e6
 f["input_cost"] = f.input_cost.where(f.status.isin(["ok", "timeout"]), 0.0)

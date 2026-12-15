@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome. Ask the room one question to set the pace: who has seen the invoice of a language model application they built, and who could say what one request of it costs? Most have built applications (AE-203) and deployed services (AE-205); few have reconciled a bill. Rhythm of each session: about 25 minutes of concepts, then a 25-minute lab on one fictional operator, Mawj Telecom. Every number on today's slides comes from the labs' data, which is synthetic.</p></aside>
+  <aside class="notes"><p>Welcome. Ask the room one question to set the pace: who has seen the invoice of a language model application they built, and who could say what one request of it costs? Most have built applications (AE-203) and deployed services (AE-205); few have reconciled a bill. Rhythm of each session: about 25 minutes of concepts, then a 25-minute lab on the case organisation, a fictional regional mobile and fibre operator. Every number on today's slides comes from the labs' data, which is synthetic.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -7,16 +7,16 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="mawj-three-applications" data-label="The case" data-lo="LO1">
+<section class="slide" id="three-applications" data-label="The case" data-lo="LO1">
   <div class="kicker">The case study</div>
-  <h2>Mawj Telecom runs three applications behind one gateway</h2>
+  <h2>A mobile and fibre operator runs three applications behind one gateway</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Anis</h4><p class="small mb0">A bilingual care assistant. 37,974 requests in October, SAR 911.</p></div>
-    <div class="card c-cyan"><h4>Khulasa</h4><p class="small mb0">A job that summarises calls. 25,633 tagged requests, SAR 846, and a pilot on a leased node.</p></div>
-    <div class="card c-coral"><h4>Fasil</h4><p class="small mb0">An agent that handles billing disputes. 3,200 sessions, SAR 2,515.</p></div>
+    <div class="card c-teal"><h4>Care assistant</h4><p class="small mb0">A bilingual care assistant. 37,974 requests in October, SAR 911.</p></div>
+    <div class="card c-cyan"><h4>Call-summary job</h4><p class="small mb0">A job that summarises calls. 25,633 tagged requests, SAR 846, and a pilot on a leased node.</p></div>
+    <div class="card c-coral"><h4>Dispute agent</h4><p class="small mb0">An agent that handles billing disputes. 3,200 sessions, SAR 2,515.</p></div>
   </div>
-  <p class="small mt">All three call the provider through <b>Maabar</b>, the gateway: 97,318 logged attempts in October, and an invoice of SAR 8,242.62 for you to explain.</p>
-  <aside class="notes"><p>Mawj Telecom is fictional: a regional mobile and fibre operator. Everything is synthetic and generated with a fixed seed, so every participant gets the same numbers as these slides. Introduce the roles once: the finance business partner (owns the invoice), the platform engineer (owns the gateway), the head of customer care (owns Anis), the contact-centre analytics lead (owns Khulasa), the billing operations lead (owns Fasil) and the data protection officer. The participant plays the AI cost engineer. The bill is small on purpose: the plan is to open the assistant to every channel next year, and the unit costs you find today scale with it.</p></aside>
+  <p class="small mt">All three call the provider through <b>one model gateway</b>: 97,318 logged attempts in October, and an invoice of SAR 8,242.62 for you to explain.</p>
+  <aside class="notes"><p>The case organisation is a fictional regional mobile and fibre operator, "the operator" from here on. Everything is synthetic and generated with a fixed seed, so every participant gets the same numbers as these slides. Introduce the roles once: the finance business partner (owns the invoice), the platform engineer (owns the gateway), the head of customer care (owns the care assistant), the contact-centre analytics lead (owns the call-summary job), the billing operations lead (owns the dispute agent) and the data protection officer. The participant plays the AI cost engineer. The bill is small on purpose: the plan is to open the assistant to every channel next year, and the unit costs you find today scale with it.</p></aside>
 </section>
 
 <section class="slide" id="price-sheet" data-label="Price sheet" data-lo="LO1">
@@ -41,8 +41,8 @@
     <div class="card c-coral"><h4>Decode</h4><p class="small mb0">Writes one token per pass: dear per token, and it sets the latency.</p></div>
     <div class="card c-purple"><h4>Cached prefix</h4><p class="small mb0">A prompt start already read is billed at a fraction of the input price.</p></div>
   </div>
-  <p class="small mt">One answer of Anis: 6,831 tokens in, 199 out, SAR 0.0229, of which <b>90%</b> is input.</p>
-  <aside class="notes"><p>Keep this at the level of the bill. How an inference engine implements prefill, decode and its key-value cache is the subject of AE-401; here the three words explain three prices. Ask: for a chat assistant with a long system prompt, which side dominates? The room usually says output. Show the Anis request from Lab 1.1: input is 90% of the cost. That observation comes back in Lab 2.3.</p></aside>
+  <p class="small mt">One answer of the care assistant: 6,831 tokens in, 199 out, SAR 0.0229, of which <b>90%</b> is input.</p>
+  <aside class="notes"><p>Keep this at the level of the bill. How an inference engine implements prefill, decode and its key-value cache is the subject of AE-401; here the three words explain three prices. Ask: for a chat assistant with a long system prompt, which side dominates? The room usually says output. Show the care assistant request from Lab 1.1: input is 90% of the cost. That observation comes back in Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="four-kinds-of-token" data-label="Four kinds" data-lo="LO1">
@@ -89,7 +89,7 @@ cost = ( uncached          * price["input"]
   <h2>A leased accelerator is paid by the hour, used or idle</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Khulasa's pilot leased one node for 8 hours a night: <b>248 hours at SAR 14</b>, SAR 3,472 on the invoice.</li>
+      <li>The call-summary job's pilot leased one node for 8 hours a night: <b>248 hours at SAR 14</b>, SAR 3,472 on the invoice.</li>
       <li>It served 4,500 summaries and was busy <b>18%</b> of its leased time.</li>
     </ul>
     <div class="cols cols-2 gap-s">
@@ -97,7 +97,7 @@ cost = ( uncached          * price["input"]
       <div class="stat center"><div class="big">0.033</div><div class="lbl">SAR for the same job on the API</div></div>
     </div>
   </div>
-  <aside class="notes"><p>The pilot is the largest single line of the invoice and nobody had divided it by its requests. Twenty-three times the API price at 18% utilisation. The API figure is Khulasa's own tagged summaries: the key register alone would also count another team's experiment on the shared key, which Lab 1.3 uncovers. Do not conclude that self-hosting is expensive: conclude that utilisation decides, which is Lab 3.1. AE-205 sized a service by workers and replicas; here the same idea meets a price per hour.</p></aside>
+  <aside class="notes"><p>The pilot is the largest single line of the invoice and nobody had divided it by its requests. Twenty-three times the API price at 18% utilisation. The API figure is the call-summary job's own tagged summaries: the key register alone would also count another team's experiment on the shared key, which Lab 1.3 uncovers. Do not conclude that self-hosting is expensive: conclude that utilisation decides, which is Lab 3.1. AE-205 sized a service by workers and replicas; here the same idea meets a price per hour.</p></aside>
 </section>
 
 <section class="slide" id="reconcile-by-line" data-label="Reconcile" data-lo="LO1">
@@ -146,7 +146,7 @@ cost = ( uncached          * price["input"]
     <div class="stat center"><div class="big">15x</div><div class="lbl">the median, in one session of 70 steps</div></div>
   </div>
   <p class="small mt">The ten dearest sessions of October all belong to the dispute agent; an average per request hides them.</p>
-  <aside class="notes"><p>Numbers from the Lab 1.2 solution run. Fasil is a tool loop: read the dispute, fetch bills, compare, decide. A session normally takes 3 to 11 steps. Ask the room to guess what the most expensive session looks like before showing the next slides: many steps, or very long prompts? Both kinds are in the top ten.</p></aside>
+  <aside class="notes"><p>Numbers from the Lab 1.2 solution run. The dispute agent is a tool loop: read the dispute, fetch bills, compare, decide. A session normally takes 3 to 11 steps. Ask the room to guess what the most expensive session looks like before showing the next slides: many steps, or very long prompts? Both kinds are in the top ten.</p></aside>
 </section>
 
 <section class="slide" id="every-step-resends" data-label="Context growth" data-lo="LO1">
@@ -262,7 +262,7 @@ cost = ( uncached          * price["input"]
       <li>An owner is a <b>team</b>, an <b>application</b> and an <b>environment</b>.</li>
       <li>The gateway is where that is recorded, because every request passes through it.</li>
     </ul>
-    <div class="card c-teal"><h4>At Mawj</h4><p class="small mb0">The finance business partner gets one invoice a month and one question: whose is it?</p></div>
+    <div class="card c-teal"><h4>At the operator</h4><p class="small mb0">The finance business partner gets one invoice a month and one question: whose is it?</p></div>
   </div>
   <aside class="notes"><p>The order comes from FinOps practice: the FinOps Foundation's paper on AI says allocate first, then optimise. Optimising before allocating means the cost engineer optimises alone. Ask the room how their organisation answers "whose is it?" today: usually by guessing from the largest team. Sources: FinOps Foundation, FinOps for AI overview.</p></aside>
 </section>
@@ -272,10 +272,10 @@ cost = ( uncached          * price["input"]
   <h2>A key says who is calling; a tag says what for</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>A gateway key</h4><p class="small mb0">Issued to one team, application and environment. Attribution is a join with the key register.</p></div>
-    <div class="card c-cyan"><h4>A tag on the request</h4><p class="small mb0">Sent by the application: <code>app=khulasa;caller=fasil</code>. Finer than a key, and only as reliable as the code that sets it.</p></div>
+    <div class="card c-cyan"><h4>A tag on the request</h4><p class="small mb0">Sent by the application: <code>app=call-summary;caller=billing-agent</code>. Finer than a key, and only as reliable as the code that sets it.</p></div>
   </div>
   <div class="callout tip small mt"><b>Prefer keys.</b> A request without a key is refused; a tag can be left out, as on 8% of the shared key's requests.</div>
-  <aside class="notes"><p>Maabar's register has eight keys; show data/gateway/keys.csv. Real gateways record spend by key, by user and by team, and accept tags in the request's metadata; LiteLLM's documentation lists spend by tag as an enterprise feature, so check what your gateway gives before designing on tags. Sources: LiteLLM documentation, spend tracking.</p></aside>
+  <aside class="notes"><p>The gateway's register has eight keys; show data/gateway/keys.csv. Real gateways record spend by key, by user and by team, and accept tags in the request's metadata; LiteLLM's documentation lists spend by tag as an enterprise feature, so check what your gateway gives before designing on tags. Sources: LiteLLM documentation, spend tracking.</p></aside>
 </section>
 
 <section class="slide" id="shared-key" data-label="The shared key" data-lo="LO2">
@@ -283,11 +283,11 @@ cost = ( uncached          * price["input"]
   <h2>The register says one team spent SAR 1,157. Three things are inside</h2>
   <table class="t small">
     <tr><th>On <code>key-shared-legacy</code></th><th class="num">Requests</th><th class="num">SAR</th></tr>
-    <tr><td>Khulasa, tagged</td><td class="num">25,633</td><td class="num">846.21</td></tr>
+    <tr><td>Call-summary job, tagged</td><td class="num">25,633</td><td class="num">846.21</td></tr>
     <tr><td>Another team's experiment on the large tier</td><td class="num">1,115</td><td class="num">239.90</td></tr>
     <tr><td>No tag at all</td><td class="num">2,161</td><td class="num">70.48</td></tr>
   </table>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A key issued "for now", borrowed by another team for a week: SAR 0.215 a request against Khulasa's 0.033.</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A key issued "for now", borrowed by another team for a week: SAR 0.215 a request against the call-summary job's 0.033.</div>
   <aside class="notes"><p>Numbers from the Lab 1.3 solution run. The experiment is not misconduct: network analytics had no key and a deadline. The finding for the platform engineer is a missing process (a key in a day, for anyone), and for the contact-centre analytics lead a budget he did not know he was sharing. The durable fix is one key per application and environment, and retiring the shared one.</p></aside>
 </section>
 
@@ -315,7 +315,7 @@ cost = ( uncached          * price["input"]
     <div class="row"><span>Network analytics</span><div class="bar c-purple" style="--w:6%"></div><span class="val">SAR 240 · 2.9%</span></div>
     <div class="row"><span>Unallocated</span><div class="bar c-amber" style="--w:3%"></div><span class="val">SAR 133 · 1.6%</span></div>
   </div>
-  <p class="small mt">Contact-centre analytics leads because of the node lease, SAR 3,472, not because of Khulasa's tokens.</p>
+  <p class="small mt">Contact-centre analytics leads because of the node lease, SAR 3,472, not because of the call-summary job's tokens.</p>
   <aside class="notes"><p>The table in the lab has three keys: team, application, environment, plus the item (tokens, node lease, key outside the gateway). It sums to SAR 8,242.62. Ask what the contact-centre analytics lead will say when he sees 52%: "the pilot was the platform team's idea". That conversation is the purpose of showback.</p></aside>
 </section>
 
@@ -337,11 +337,11 @@ cost = ( uncached          * price["input"]
   <div class="kicker">An open question</div>
   <h2>When one application calls another, there is no settled way to split the cost</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Owner pays</h4><p class="small mb0">Khulasa's team pays for every summary. Simple; it carries other teams' demand.</p></div>
+    <div class="card c-teal"><h4>Owner pays</h4><p class="small mb0">The call-summary job's team pays for every summary. Simple; it carries other teams' demand.</p></div>
     <div class="card c-coral"><h4>Caller pays</h4><p class="small mb0">The requesting team pays. Fairer on demand; the owner loses a reason to cut cost.</p></div>
   </div>
-  <p class="small mt">At Mawj the rule moves <b>SAR 46.05</b> between two teams. State the rule on the table.</p>
-  <aside class="notes"><p>The entry of this course lists this as unsettled, and it is: FinOps guidance on allocating the cost of agents that call agents is still being written, and it is one of the things to refresh before each cohort. The engineering requirement is the same under either rule: the request must carry who called (here the tag caller=fasil), or no rule can be applied.</p></aside>
+  <p class="small mt">At the operator the rule moves <b>SAR 46.05</b> between two teams. State the rule on the table.</p>
+  <aside class="notes"><p>The entry of this course lists this as unsettled, and it is: FinOps guidance on allocating the cost of agents that call agents is still being written, and it is one of the things to refresh before each cohort. The engineering requirement is the same under either rule: the request must carry who called (here the tag caller=billing-agent), or no rule can be applied.</p></aside>
 </section>
 
 <section class="slide" id="check-untagged" data-lo="LO2">
@@ -376,7 +376,7 @@ cost = ( uncached          * price["input"]
     <div class="card c-navy"><h4>Window and scope</h4><p class="small mb0">A day or a month; a key, an application, an environment, a team.</p></div>
   </div>
   <div class="callout tip small mt"><b>Use both.</b> Soft alone is ignored; hard alone is an outage without warning.</div>
-  <aside class="notes"><p>Real gateways have these as settings on keys, teams and users. LiteLLM's names are max_budget, soft_budget and budget_duration, with rpm_limit and tpm_limit for rates, and its documentation states that budgets are enforced against spend read from a database: without one they cap nothing. That is why the lab uses a small in-memory model of a gateway, maabar.py: the concepts are the same and no server is needed. Sources: LiteLLM documentation, budgets and rate limits.</p></aside>
+  <aside class="notes"><p>Real gateways have these as settings on keys, teams and users. LiteLLM's names are max_budget, soft_budget and budget_duration, with rpm_limit and tpm_limit for rates, and its documentation states that budgets are enforced against spend read from a database: without one they cap nothing. That is why the lab uses a small in-memory model of a gateway, gateway.py: the concepts are the same and no server is needed. Sources: LiteLLM documentation, budgets and rate limits.</p></aside>
 </section>
 
 <section class="slide" id="scope-decides" data-label="Scope" data-lo="LO2">
@@ -385,8 +385,8 @@ cost = ( uncached          * price["input"]
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>A tool outage made the agent loop; the single daily budget, SAR 260, ran out before evening.</li>
-      <li>Refused for the rest of the day: <b>474 requests of the care assistant</b>, 261 of the agent, 216 of Khulasa.</li>
-      <li>229 customers of Anis got no answer in its busiest hours.</li>
+      <li>Refused for the rest of the day: <b>474 requests of the care assistant</b>, 261 of the agent, 216 of the call-summary job.</li>
+      <li>229 customers of the care assistant got no answer in its busiest hours.</li>
     </ul>
     <div class="card c-coral flat"><h4>The budget worked</h4><p class="small mb0">It stopped the spend; its scope refused everyone.</p></div>
   </div>
@@ -398,9 +398,9 @@ cost = ( uncached          * price["input"]
   <h2>Levels come from the month's data, not from a round number</h2>
   <table class="t small">
     <tr><th>Application</th><th class="num">Median day</th><th class="num">Highest normal day</th><th class="num">Hard</th><th class="num">Soft</th></tr>
-    <tr><td>Anis</td><td class="num">32.9</td><td class="num">36.0</td><td class="num">60</td><td class="num">48</td></tr>
-    <tr><td>Khulasa</td><td class="num">28.3</td><td class="num">32.1</td><td class="num">70</td><td class="num">56</td></tr>
-    <tr><td>Fasil</td><td class="num">79.9</td><td class="num">106.6</td><td class="num">165</td><td class="num">132</td></tr>
+    <tr><td>Care assistant</td><td class="num">32.9</td><td class="num">36.0</td><td class="num">60</td><td class="num">48</td></tr>
+    <tr><td>Call-summary job</td><td class="num">28.3</td><td class="num">32.1</td><td class="num">70</td><td class="num">56</td></tr>
+    <tr><td>Dispute agent</td><td class="num">79.9</td><td class="num">106.6</td><td class="num">165</td><td class="num">132</td></tr>
   </table>
   <div class="caption">SAR per day, October without the incident day. Hard at about one and a half times the highest normal day; soft at 80% of hard.</div>
   <aside class="notes"><p>The rule of thumb is a starting point; the test is the two replays: silent on a calm day, tripping on the incident day. A customer-facing assistant gets more headroom than an internal job, because refusing it has a visible cost. Revisit levels when traffic grows: a budget nobody updates becomes an outage.</p></aside>
@@ -409,13 +409,13 @@ cost = ( uncached          * price["input"]
 <section class="slide" id="policy-as-data" data-label="The policy" data-lo="LO2">
   <div class="kicker">Lab 1.4 · the policy</div>
   <h2>The policy is a file you can review, replay and version</h2>
-  <pre class="code s" data-file="policy for Maabar (the lab's gateway model)"><code class="language-json">{"window": "day",
+  <pre class="code s" data-file="policy of the lab's gateway model"><code class="language-json">{"window": "day",
  "budgets": [
-   {"scope": "app", "match": "anis",    "soft_sar": 48,  "hard_sar": 60},
-   {"scope": "app", "match": "khulasa", "soft_sar": 56,  "hard_sar": 70},
-   {"scope": "app", "match": "fasil",   "soft_sar": 132, "hard_sar": 165}],
+   {"scope": "app", "match": "assistant",     "soft_sar": 48,  "hard_sar": 60},
+   {"scope": "app", "match": "call-summary",  "soft_sar": 56,  "hard_sar": 70},
+   {"scope": "app", "match": "billing-agent", "soft_sar": 132, "hard_sar": 165}],
  "rate_limits": [
-   {"scope": "app", "match": "fasil", "requests_per_minute": 12}]}</code></pre>
+   {"scope": "app", "match": "billing-agent", "requests_per_minute": 12}]}</code></pre>
   <aside class="notes"><p>The format is the lab model's, kept small. On a real gateway the same policy is a set of keys or teams with a budget, a duration and limits. What carries over is the habit: a policy in a file, replayed against a calm day and an incident day before it goes live, like a test.</p></aside>
 </section>
 
@@ -425,7 +425,7 @@ cost = ( uncached          * price["input"]
   <div class="cols cols-4 gap-s">
     <div class="stat center"><div class="big">39 min</div><div class="lbl">from soft alert to hard limit</div></div>
     <div class="stat center"><div class="big">961</div><div class="lbl">agent requests refused, in 28 sessions</div></div>
-    <div class="stat center"><div class="big">0</div><div class="lbl">requests of Anis refused</div></div>
+    <div class="stat center"><div class="big">0</div><div class="lbl">requests of the care assistant refused</div></div>
     <div class="stat center"><div class="big">SAR 80</div><div class="lbl">not spent that day</div></div>
   </div>
   <div class="callout warn small mt"><b>A refusal is not free.</b> 28 customers with a dispute: hand each to a person, and say so.</div>
@@ -456,11 +456,11 @@ cost = ( uncached          * price["input"]
     </div>
     <div class="callout tip why"><b>Why.</b> A hard budget refuses everything in its scope; give each application its own.</div>
   </div>
-  <aside class="notes"><p>Answer: B. This is 17 October at Mawj. If someone chooses D, ask where that priority would be written: it is a design they would have to build.</p></aside>
+  <aside class="notes"><p>Answer: B. This is 17 October at the operator. If someone chooses D, ask where that priority would be written: it is a design they would have to build.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>The gateway model is labs/maabar.py: forty lines worth opening on the projector before the lab. Typical problems: a soft level above the hard one (the model refuses the policy); levels so low that the calm day trips; forgetting that the experiment and untagged requests have their own application names. Delete labs/artifacts afterwards if you run the course checks on this folder. The lab starts from two supplied replay files and needs no earlier lab.</p></aside>
+  <aside class="notes"><p>The gateway model is labs/gateway.py: forty lines worth opening on the projector before the lab. Typical problems: a soft level above the hard one (the model refuses the policy); levels so low that the calm day trips; forgetting that the experiment and untagged requests have their own application names. Delete labs/artifacts afterwards if you run the course checks on this folder. The lab starts from two supplied replay files and needs no earlier lab.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->

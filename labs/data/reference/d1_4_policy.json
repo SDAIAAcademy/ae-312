@@ -3,19 +3,19 @@
  "budgets": [
   {
    "scope": "app",
-   "match": "anis",
+   "match": "assistant",
    "soft_sar": 48.0,
    "hard_sar": 60.0
   },
   {
    "scope": "app",
-   "match": "khulasa",
+   "match": "call-summary",
    "soft_sar": 56.0,
    "hard_sar": 70.0
   },
   {
    "scope": "app",
-   "match": "fasil",
+   "match": "billing-agent",
    "soft_sar": 132.0,
    "hard_sar": 165.0
   }

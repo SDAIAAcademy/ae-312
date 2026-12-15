@@ -3,14 +3,14 @@
 #
 # Day 2 · Session 1 (Own tasks, several settings) · 25 min.
 #
-# A public leaderboard does not know Mawj's plans or its customers' Arabic. You score the supplied outputs of three
-# model tiers at two reasoning settings on 100 labelled tasks of the care assistant, for quality, latency and cost,
-# apply the quality floor in each language, test two shorter prompts against the same floor, and rerun ten tasks
-# against a live model to check the supplied results.
+# A public leaderboard does not know the plans of a regional mobile and fibre operator (the case organisation) or its
+# customers' Arabic. You score the supplied outputs of three model tiers at two reasoning settings on 100 labelled
+# tasks of the care assistant, for quality, latency and cost, apply the quality floor in each language, test two
+# shorter prompts against the same floor, and rerun ten tasks against a live model to check the supplied results.
 #
 # **AI policy: tutor.** An assistant may explain pandas syntax. The grader and the choice are yours.
 #
-# **Reference state.** `data/eval/tasks_anis.jsonl` (100 tasks, 50 in English and 50 in Arabic),
+# **Reference state.** `data/eval/tasks_assistant.jsonl` (100 tasks, 50 in English and 50 in Arabic),
 # `data/eval/outputs.jsonl.gz` (supplied outputs with token counts and latency; **synthetic**), `data/eval/floors.json`,
 # `data/eval/outputs_trimmed.jsonl` (two shorter prompts, recorded on the medium tier). Step 5 calls a free hosted model when `OPENROUTER_API_KEY` is set and uses the supplied outputs otherwise.
 #
@@ -34,19 +34,19 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
-TASKS = {t["id"]: t for t in M.tasks("anis")}
-FLOOR = M.load_json("eval/floors.json")["anis"]
+TASKS = {t["id"]: t for t in M.tasks("assistant")}
+FLOOR = M.load_json("eval/floors.json")["assistant"]
 outs = M.outputs()
-o = M.add_cost(outs[(outs.app == "anis") & outs.tier.isin(M.TIERS)].rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
+o = M.add_cost(outs[(outs.app == "assistant") & outs.tier.isin(M.TIERS)].rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
 one = TASKS["A-ar-01"]
 print(one["question"], "| expected:", one["expected"])
 print(o[o.task == "A-ar-01"][["tier", "reasoning", "status", "text"]].to_string(index=False))
@@ -55,14 +55,14 @@ print(f"\n{len(TASKS)} tasks | {len(o)} supplied outputs | floor {FLOOR:.0%} in 
 # %% [markdown]
 # ## 1 · A grader for the care assistant (5')
 #
-# An answer of Anis passes when it holds every fact the task expects **and** is written in the customer's language.
+# An answer of the care assistant passes when it holds every fact the task expects **and** is written in the customer's language.
 # `task["expected"]` has `must_include` (strings that must appear) and `lang`. `M.language_of(text)` returns `"ar"`
 # or `"en"`.
 #
-# ✏️ **Exercise** · Write `grade_anis(task, text)` returning `True` or `False`. An empty answer fails.
+# ✏️ **Exercise** · Write `grade_assistant(task, text)` returning `True` or `False`. An empty answer fails.
 
 # %%
-def grade_anis(task, text):
+def grade_assistant(task, text):
     # BEGIN SOLUTION
     exp = task["expected"]
     if not text:
@@ -74,10 +74,10 @@ def grade_anis(task, text):
 # %%
 # Check, with a safety net: the cells below still run when the exercise is not done yet
 try:
-    o["passed"] = [grade_anis(TASKS[r.task], r.text) for r in o.itertuples()]
+    o["passed"] = [grade_assistant(TASKS[r.task], r.text) for r in o.itertuples()]
 except NotImplementedError:
-    o["passed"] = [M.grade("anis", TASKS[r.task], r.text) for r in o.itertuples()]
-reference_grade = [M.grade("anis", TASKS[r.task], r.text) for r in o.itertuples()]
+    o["passed"] = [M.grade("assistant", TASKS[r.task], r.text) for r in o.itertuples()]
+reference_grade = [M.grade("assistant", TASKS[r.task], r.text) for r in o.itertuples()]
 print(f"passed {int(o.passed.sum())} of {len(o)} outputs")
 M.check(list(o.passed) == reference_grade, "your grader agrees with the reference grader on all 600 outputs")
 
@@ -156,7 +156,7 @@ M.check(choice.tier == "tier-m" and choice.reasoning == "off", "the choice is th
 # %% [markdown]
 # ## 4 · Two shorter prompts, checked in both languages (4')
 #
-# Anis's prompt is long, and every token of it is paid on every request. Two shorter versions were recorded on the
+# The care assistant's prompt is long, and every token of it is paid on every request. Two shorter versions were recorded on the
 # medium tier without reasoning: `data/eval/outputs_trimmed.jsonl`, with what each one removed in
 # `data/eval/trimmed_prompts.json`. A shorter prompt ships only when the same 100 tasks still pass the floor **in
 # each language**.
@@ -180,7 +180,7 @@ def validate_trims(o, trimmed, floor=FLOOR):
 # %%
 trimmed = pd.DataFrame(M.read_jsonl(M.DATA / "eval" / "outputs_trimmed.jsonl"))
 trimmed = M.add_cost(trimmed.rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
-trimmed["passed"] = [M.grade("anis", TASKS[r.task], r.text) for r in trimmed.itertuples()]
+trimmed["passed"] = [M.grade("assistant", TASKS[r.task], r.text) for r in trimmed.itertuples()]
 try:
     trims = validate_trims(o, trimmed)
 except NotImplementedError:
@@ -210,7 +210,7 @@ M.check(bool(t.loc["dedup", "meets_floor"]) and not bool(t.loc["top3", "meets_fl
 # return a dictionary with `task`, `source`, `passed_live` and `passed_supplied`.
 
 # %%
-SYSTEM = ("You are Anis, the care assistant of Mawj Telecom. Answer in the language of the customer's question, "
+SYSTEM = ("You are the care assistant of a mobile and fibre operator. Answer in the language of the customer's question, "
           "in one sentence, using only the plan sheet. Quote amounts with Western digits.")
 SAMPLE = [f"A-{lang}-{i:02d}" for lang in ("en", "ar") for i in M.pick((3, 11, 20, 34, 47), (3, 20))]
 
@@ -223,7 +223,7 @@ def rerun(task, tier="tier-m"):
     # BEGIN SOLUTION
     row = supplied(task["id"], tier)
     reply = M.chat(tier, SYSTEM, task["context"] + "\n\nCustomer: " + task["question"], stand_in=row)
-    return {"task": task["id"], "source": reply["source"], "passed_live": M.grade("anis", task, reply["text"]),
+    return {"task": task["id"], "source": reply["source"], "passed_live": M.grade("assistant", task, reply["text"]),
             "passed_supplied": bool(row["passed"])}
     # END SOLUTION
 
@@ -256,7 +256,7 @@ M.check(len(live) == len(SAMPLE), f"{len(SAMPLE)} tasks rerun")
 def stretch():
     # BEGIN SOLUTION
     floors = M.load_json("eval/floors.json")
-    for app in ("khulasa", "fasil"):
+    for app in ("call-summary", "billing-agent"):
         tasks = {t["id"]: t for t in M.tasks(app)}
         x = M.add_cost(outs[(outs.app == app) & outs.tier.isin(M.TIERS)].rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
         x["passed"] = [M.grade(app, tasks[r.task], r.text) for r in x.itertuples()]

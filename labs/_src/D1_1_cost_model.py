@@ -3,8 +3,8 @@
 #
 # Day 1 · Session 1 (The token cost model) · 25 min.
 #
-# You are the AI cost engineer of Mawj Telecom. Finance has the provider's invoice for October; the gateway,
-# Maabar, has a log row for every attempt of every request. You build the cost model that turns the log into the
+# You are the AI cost engineer of a regional mobile and fibre operator (the case organisation). Finance has the
+# provider's invoice for October; the gateway has a log row for every attempt of every request. You build the cost model that turns the log into the
 # invoice: first the model everybody writes, which lands near the invoice for the wrong reasons, then the three
 # corrections and the accelerator-hours that make it match line by line, within 2% in total.
 #
@@ -34,14 +34,14 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import duckdb
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
 P = M.prices()
@@ -60,14 +60,14 @@ print(f"\n{len(u):,} log rows | invoice: {M.sar(INVOICE_TOKENS)} for tokens, {M.
 # %% [markdown]
 # ## 1 · Price one request by hand (5')
 #
-# Prices are in SAR per million tokens. The row below is one answer of Anis, the care assistant: no cached tokens,
+# Prices are in SAR per million tokens. The row below is one answer of the care assistant: no cached tokens,
 # no reasoning tokens, status ok.
 #
 # ✏️ **Exercise** · Write `price_simple(row)`: input tokens at the input price plus output tokens at the output
 # price, in SAR. Do it once on paper first.
 
 # %%
-one = u[(u.key_id == "key-anis-prod") & (u.status == "ok")].iloc[0]
+one = u[(u.key_id == "key-assistant-prod") & (u.status == "ok")].iloc[0]
 print(one[["request_id", "model", "input_tokens", "cached_tokens", "output_tokens", "reasoning_tokens", "p_in", "p_out"]].to_string())
 
 
@@ -84,11 +84,11 @@ try:
 except NotImplementedError:
     one_cost = M.reference("d1_1_one_request")
 M.keep("d1_1_one_request", one_cost)
-print(f"one request of Anis: SAR {one_cost:.5f}  ({one.input_tokens:,} tokens in, {one.output_tokens} out)")
+print(f"one request of the care assistant: SAR {one_cost:.5f}  ({one.input_tokens:,} tokens in, {one.output_tokens} out)")
 M.check(abs(one_cost - M.add_cost(u[u.request_id == one.request_id]).cost_sar.iloc[0]) < 1e-9, "one request priced as the provider prices it")
 
 # %% [markdown]
-# 🔍 The input side is more than 90% of this request's cost. Anis resends about 7,500 tokens of instructions and
+# 🔍 The input side is more than 90% of this request's cost. The care assistant resends about 7,500 tokens of instructions and
 # policy text on every turn. Keep that in mind for Lab 2.3.
 
 # %% [markdown]
@@ -167,7 +167,7 @@ M.check(abs(u.cost_sar.sum() - M.add_cost(u).cost_sar.sum()) < 0.01, "the full m
 # %% [markdown]
 # ## 4 · The accelerator-hours of the pilot node (4')
 #
-# Khulasa's nightly pilot runs on a leased accelerator node. Tokens there are free; the hours are not, used or idle.
+# The call-summary job's nightly pilot runs on a leased accelerator node. Tokens there are free; the hours are not, used or idle.
 # `data/gpu_hours.csv` has one row per leased hour.
 #
 # ✏️ **Exercise** · Write `node_summary(g, rate)` returning a dictionary with `hours`, `cost_sar`, `requests`,
@@ -194,9 +194,9 @@ try:
 except NotImplementedError:
     node = M.reference("d1_1_node")
 M.keep("d1_1_node", node)
-# Khulasa's own summaries on the API: rows tagged app=khulasa that did not run on the node. The key register alone
+# The call-summary job's own summaries on the API: rows tagged app=call-summary that did not run on the node. The key register alone
 # would also count another team's experiment on the shared key (Lab 1.3).
-api_same_job = u[(M.tag(u, "app") == "khulasa") & (u.model != "local-os") & (u.env == "prod")
+api_same_job = u[(M.tag(u, "app") == "call-summary") & (u.model != "local-os") & (u.env == "prod")
                  & (u.status == "ok")].cost_sar.mean()
 print({k: round(v, 4) for k, v in node.items()})
 print(f"a summary on the node: SAR {node['sar_per_request']:.3f} | the same job on the API: SAR {api_same_job:.3f} "
@@ -236,8 +236,8 @@ M.keep("d1_1_quantities", q)
 mine = q.melt(id_vars="model", var_name="item", value_name="my_quantity")
 mine["item"] = mine["item"].map({"uncached_input": "input tokens", "cached_input": "cached input tokens", "output": "output tokens"})
 lines = inv[inv.unit == "tokens"].merge(mine, on=["model", "item"], how="left")
-lines["my_quantity"] = lines.my_quantity.where(lines.provider_key == "up-maabar-01")     # the log is the gateway's
-gateway_lines = lines[lines.provider_key == "up-maabar-01"]
+lines["my_quantity"] = lines.my_quantity.where(lines.provider_key == "up-gateway-01")     # the log is the gateway's
+gateway_lines = lines[lines.provider_key == "up-gateway-01"]
 print(lines[["provider_key", "model", "item", "quantity", "my_quantity", "amount_sar"]].to_string(index=False))
 
 model_total = u.cost_sar.sum() + node["cost_sar"]
@@ -260,7 +260,7 @@ def stretch():
     # BEGIN SOLUTION
     unseen = lines[lines.my_quantity.isna()]
     print(unseen[["provider_key", "model", "item", "quantity", "amount_sar"]].to_string(index=False))
-    print(f"{M.sar(unseen.amount_sar.sum())} was billed to a provider key that Maabar never issued: no tags, no budget, no log.")
+    print(f"{M.sar(unseen.amount_sar.sum())} was billed to a provider key that the gateway never issued: no tags, no budget, no log.")
     # END SOLUTION
 
 

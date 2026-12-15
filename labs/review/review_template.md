@@ -1,6 +1,6 @@
-# Cost review · AI spend on Maabar, {month}
+# Cost review · AI spend on the gateway, {month}
 
-**To:** {to} · **From:** {author} · **Data:** synthetic (Mawj Telecom teaching case) · **Length:** two pages
+**To:** {to} · **From:** {author} · **Data:** synthetic (teaching case of a fictional operator) · **Length:** two pages
 
 ## 1 · What the month cost
 

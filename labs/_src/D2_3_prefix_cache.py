@@ -3,15 +3,15 @@
 #
 # Day 2 · Session 3 (Prompt layout for prefix caching) · 25 min.
 #
-# Anis sends about 8,400 tokens per request and the log of October shows no cached token at all. A provider reuses
+# The care assistant sends about 8,400 tokens per request and the log of October shows no cached token at all. A provider reuses
 # a prompt only as far as it is identical to an earlier one **from the first token**. You replay two busy hours of
 # the assistant through a model of a prefix cache, find the three things that break the shared prefix, reorder the
 # prompt and measure hit rate, cost and time to first token before and after.
 #
 # **AI policy: tutor.** An assistant may explain the helper functions. The diagnosis and the layout are yours.
 #
-# **Reference state.** `data/prompts/anis_replay.jsonl.gz` (2,219 requests of two evening hours),
-# `data/prompts/anis_instructions.md`, `data/prompts/policy_sections.json`. The cache is `M.PrefixCache`: a prefix
+# **Reference state.** `data/prompts/assistant_replay.jsonl.gz` (2,219 requests of two evening hours),
+# `data/prompts/assistant_instructions.md`, `data/prompts/policy_sections.json`. The cache is `M.PrefixCache`: a prefix
 # counts from 1,024 tokens, in steps of 128, and lives 5 minutes after its last use. No model is called.
 #
 # **Tasks**
@@ -33,16 +33,16 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
-reqs = M.read_jsonl(M.DATA / "prompts" / "anis_replay.jsonl.gz")
+reqs = M.read_jsonl(M.DATA / "prompts" / "assistant_replay.jsonl.gz")
 print(f"{len(reqs):,} requests in {reqs[-1]['t'] / 3600:.1f} hours | current layout: {M.CURRENT_LAYOUT}")
 for part in M.CURRENT_LAYOUT:
     print(f"  {part:13s} {M.count_tokens(M.render_part(reqs[40], part)):6,d} tokens")
@@ -180,9 +180,9 @@ except NotImplementedError:
 M.keep("d2_3_compare", table.rename_axis("metric").reset_index())
 print(table.round(3).to_string())
 saving = 1 - after["cost_sar"] / before["cost_sar"]
-anis_month = 911.32
+assistant_month = 911.32
 print(f"\ncost of the two hours: {M.sar(before['cost_sar'])} before, {M.sar(after['cost_sar'])} after: {saving:.0%} less. "
-      f"On Anis's October bill of {M.sar(anis_month)} that is about {M.sar(anis_month * saving)} a month, if the month behaves like these two busy hours.")
+      f"On the care assistant's October bill of {M.sar(assistant_month)} that is about {M.sar(assistant_month * saving)} a month, if the month behaves like these two busy hours.")
 M.keep("d2_3_summary", {"before": before, "after": after, "saving_pct": round(100 * saving, 1)})
 M.check(saving > 0.7 and after["ttft_ms"] < before["ttft_ms"], "the new layout costs less and answers sooner, with the same words in the prompt")
 
@@ -210,13 +210,13 @@ print(f"streamed, the customer reads from {stream.loc['after', 'first_token_ms']
 #
 # Some providers charge more for the tokens they write into the cache: 1.25 times the input price for an entry
 # that lives 5 minutes, 2 times for one that lives an hour (the published terms of one large provider). Replay
-# `data/prompts/anis_replay_quiet.jsonl`, 45 requests arriving several minutes apart, with the stable layout, under
+# `data/prompts/assistant_replay_quiet.jsonl`, 45 requests arriving several minutes apart, with the stable layout, under
 # three terms: no cache, 5 minutes at 1.25, one hour at 2. Which one is cheapest?
 
 # %%
 def stretch():
     # BEGIN SOLUTION
-    quiet = M.read_jsonl(M.DATA / "prompts" / "anis_replay_quiet.jsonl")
+    quiet = M.read_jsonl(M.DATA / "prompts" / "assistant_replay_quiet.jsonl")
     p = M.prices()["tiers"]["tier-m"]
     for name, ttl, write in (("no cache", 0, 1.0), ("5 minutes, writes at 1.25", 300, 1.25), ("one hour, writes at 2", 3600, 2.0)):
         r = M.replay_prompts(quiet, LAYOUT, SORT, cache=M.PrefixCache(ttl_s=ttl))

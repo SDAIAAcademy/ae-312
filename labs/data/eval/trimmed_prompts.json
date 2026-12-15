@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "app": "anis",
+ "app": "assistant",
  "tier": "tier-m",
  "reasoning": "off",
  "full": "the instructions of version 7, as in outputs.jsonl.gz",

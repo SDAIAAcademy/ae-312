@@ -10,7 +10,7 @@
 #
 # **AI policy: tutor.** An assistant may explain numpy syntax. The scope rule and the test are yours.
 #
-# **Reference state.** `data/cache/anis_queries.jsonl`: 2,400 questions to the care assistant over the month, each
+# **Reference state.** `data/cache/assistant_queries.jsonl`: 2,400 questions to the care assistant over the month, each
 # with the id of its right answer (`answer_key`), the customer, and `used_customer_data`, which the application
 # knows when it writes an answer: did producing it read the customer's account? `M.embed` is a small local
 # embedding (hashed character 3-grams): no model, no key. No earlier lab is needed.
@@ -34,7 +34,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -43,10 +43,10 @@ import re
 import numpy as np
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
-Q = M.read_jsonl(M.DATA / "cache" / "anis_queries.jsonl")
+Q = M.read_jsonl(M.DATA / "cache" / "assistant_queries.jsonl")
 E = M.embed([q["text"] for q in Q])
 print(pd.Series([q["kind"] for q in Q]).value_counts().to_string())
 for i in (3, 4, 7, 12):
@@ -225,12 +225,12 @@ scoped = pd.DataFrame({f"scoped {th:.2f}": _rates(r) for th, r in scoped_runs.it
 print(scoped.round(3).to_string())
 ok = scoped[scoped.wrong_rate <= 0.01]
 chosen = ok.sort_values("hit_rate", ascending=False).iloc[0]
-anis_month = 911.32
+assistant_month = 911.32
 M.keep("d2_4_scoped", scoped.rename_axis("cache").reset_index())
 M.keep("d2_4_summary", {"chosen": chosen.name, "hit_rate": round(float(chosen.hit_rate), 4), "wrong_rate": round(float(chosen.wrong_rate), 4),
-                        "crossed": int(chosen.crossed), "saving_sar_month": round(anis_month * float(chosen.hit_rate), 2)})
+                        "crossed": int(chosen.crossed), "saving_sar_month": round(assistant_month * float(chosen.hit_rate), 2)})
 print(f"\nthe isolation test passes at every threshold | with at most 1% wrong answers: {chosen.name}, hit rate {chosen.hit_rate:.1%}, "
-      f"about {M.sar(anis_month * chosen.hit_rate)} of Anis's {M.sar(anis_month)} a month")
+      f"about {M.sar(assistant_month * chosen.hit_rate)} of the care assistant's {M.sar(assistant_month)} a month")
 M.check(failed_first and scoped.crossed.sum() == 0, "the isolation test fails on the unscoped cache and passes on the scoped one")
 M.check(scoped.loc["scoped 0.80", "wrong_rate"] > 0.1 > scoped.loc["scoped 0.95", "wrong_rate"], "the threshold still trades hits for wrong answers")
 

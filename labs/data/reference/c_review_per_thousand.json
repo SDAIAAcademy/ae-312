@@ -1,19 +1,19 @@
 {
  "__frame__": [
   {
-   "app": "anis",
+   "app": "assistant",
    "requests": 37225,
    "sar_per_1k": 24.4814935124,
    "wh_per_1k": 327.0588967092
   },
   {
-   "app": "fasil",
+   "app": "billing-agent",
    "requests": 22885,
    "sar_per_1k": 109.901415993,
    "wh_per_1k": 2257.0235469522
   },
   {
-   "app": "khulasa",
+   "app": "call-summary",
    "requests": 25098,
    "sar_per_1k": 33.7161394215,
    "wh_per_1k": 466.8030707228

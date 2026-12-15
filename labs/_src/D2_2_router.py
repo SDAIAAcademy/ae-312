@@ -10,7 +10,7 @@
 #
 # **AI policy: tutor.** An assistant may explain syntax. The check and the routing rule are yours.
 #
-# **Reference state.** `data/eval/tasks_anis.jsonl` and `data/eval/outputs.jsonl.gz` (supplied outputs of both tiers
+# **Reference state.** `data/eval/tasks_assistant.jsonl` and `data/eval/outputs.jsonl.gz` (supplied outputs of both tiers
 # for every task; **synthetic**). Routing is replayed on them, so no model is called and no earlier lab is needed.
 #
 # **Tasks**
@@ -32,7 +32,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -40,14 +40,14 @@ import json
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 # %%
-TASKS = {t["id"]: t for t in M.tasks("anis")}
-FLOOR = M.load_json("eval/floors.json")["anis"]
+TASKS = {t["id"]: t for t in M.tasks("assistant")}
+FLOOR = M.load_json("eval/floors.json")["assistant"]
 outs = M.outputs()
-o = M.add_cost(outs[(outs.app == "anis") & (outs.reasoning == "off") & outs.tier.isin(["tier-s", "tier-m"])].rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
-o["passed"] = [M.grade("anis", TASKS[r.task], r.text) for r in o.itertuples()]       # the label: known here, unknown in production
+o = M.add_cost(outs[(outs.app == "assistant") & (outs.reasoning == "off") & outs.tier.isin(["tier-s", "tier-m"])].rename(columns={"tier": "model"})).rename(columns={"model": "tier"})
+o["passed"] = [M.grade("assistant", TASKS[r.task], r.text) for r in o.itertuples()]       # the label: known here, unknown in production
 OUT = {(r.task, r.tier): r for r in o.itertuples()}
 print(o.groupby(["tier", "lang"]).agg(passed=("passed", "sum"), errors=("status", lambda s: int((s == "error").sum())), sar=("cost_sar", "sum")).round(3).to_string())
 
@@ -204,7 +204,7 @@ table["meets_floor"] = (table.en >= FLOOR) & (table.ar >= FLOOR)
 print(table.round(4).to_string())
 base, new = results["always tier-m"], results["cascade, Arabic direct to m"]
 saving = 1 - new["sar_per_success"] / base["sar_per_success"]
-config = {"application": "anis", "policy": POLICY, "quality_check": ["status ok", "not empty", "language of the question", "no hedge phrase"],
+config = {"application": "assistant", "policy": POLICY, "quality_check": ["status ok", "not empty", "language of the question", "no hedge phrase"],
           "floor": FLOOR, "measured_on": "100 labelled tasks, supplied outputs (synthetic)",
           "result": {k: round(v, 5) for k, v in new.items()}, "baseline": {"always": "tier-m", **{k: round(v, 5) for k, v in base.items()}},
           "saving_per_success_pct": round(100 * saving, 1)}

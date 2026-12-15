@@ -34,7 +34,7 @@
     <div class="step c-coral"><b>3 · Choose</b>the cheapest candidate above the floor</div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> The floor is set wherever a cheap choice lands.</div>
-  <aside class="notes"><p>At Mawj the floors are in data/eval/floors.json: 92% for Anis and Khulasa, 90% for Fasil, in each language. The three application owners set them; the cost engineer does not. This is also the course's responsible-use line: savings are tested for loss of quality before they count.</p></aside>
+  <aside class="notes"><p>At the case organisation, the regional mobile and fibre operator of the labs, the floors are in data/eval/floors.json: 92% for the care assistant and the call-summary job, 90% for the dispute agent, in each language. The three application owners set them; the cost engineer does not. This is also the course's responsible-use line: savings are tested for loss of quality before they count.</p></aside>
 </section>
 
 <section class="slide" id="own-tasks" data-label="Own tasks" data-lo="LO3">
@@ -46,7 +46,7 @@
       <li><b>A grader in code</b>: the required facts, in the customer's language.</li>
       <li><b>Every candidate on the same tasks</b>, with tokens and latency recorded.</li>
     </ul>
-    <div class="card c-teal"><h4>One task of Anis</h4><p class="small mb0"><span class="ar">كم سعر باقة Mawj 55 في الشهر وماذا تشمل؟</span><br>Must include: 55, 10. Language: Arabic.</p></div>
+    <div class="card c-teal"><h4>One task of the care assistant</h4><p class="small mb0"><span class="ar">كم سعر باقة Data 55 في الشهر وماذا تشمل؟</span><br>Must include: 55, 10. Language: Arabic.</p></div>
   </div>
   <aside class="notes"><p>AE-203 built forty golden cases and a grader; this session assumes that skill and uses it to choose a model. An evaluation harness (promptfoo and Inspect are two examples) runs the same matrix against live models; in the lab the outputs are supplied, synthetic and recorded with their token counts, so the lab takes minutes and costs nothing. Evaluation as a discipline is AE-303.</p></aside>
 </section>
@@ -75,7 +75,7 @@
     <div class="row"><span>tier-m · English</span><div class="bar c-teal" style="--w:96%"></div><span class="val">96%</span></div>
     <div class="row"><span>tier-m · Arabic</span><div class="bar c-teal" style="--w:94%"></div><span class="val">94%</span></div>
   </div>
-  <p class="small mt">Floor: 92% in each language. The average of 83% hides who pays: six in ten of Anis's customers write in Arabic.</p>
+  <p class="small mt">Floor: 92% in each language. The average of 83% hides who pays: six in ten of the care assistant's customers write in Arabic.</p>
   <aside class="notes"><p>Reasoning off in all four bars. A cheaper route must keep the floor in Arabic and in English: that sentence is in the course's responsible-use statement and it is a rubric line of the capstone. Some of the small tier's Arabic failures are answers in English to an Arabic question; read a few in the lab before counting.</p></aside>
 </section>
 
@@ -83,8 +83,8 @@
   <div class="kicker">Reasoning settings</div>
   <h2>Reasoning is paid in tokens and seconds: buy it where it helps</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Anis, a lookup</h4><p class="small mb0">Medium tier: 95% to 96%, one task, for 30% more cost and 1.8 s to 6.7 s.</p></div>
-    <div class="card c-teal"><h4>Fasil, a decision in steps</h4><p class="small mb0">Medium tier: 76% to 91%. Without reasoning, no tier reaches the floor of 90%.</p></div>
+    <div class="card c-coral"><h4>The care assistant, a lookup</h4><p class="small mb0">Medium tier: 95% to 96%, one task, for 30% more cost and 1.8 s to 6.7 s.</p></div>
+    <div class="card c-teal"><h4>The dispute agent, a decision in steps</h4><p class="small mb0">Medium tier: 76% to 91%. Without reasoning, no tier reaches the floor of 90%.</p></div>
   </div>
     <aside class="notes"><p>From the stretch of Lab 2.1. Reasoning tokens are billed as output (yesterday's cost model). For a care answer the customer also waits four times longer. For the dispute agent the large tier without reasoning scores 86%, below the medium tier with it at 91%: the cheaper model thinking beats the dearer one not thinking, on this task.</p></aside>
 </section>
@@ -94,18 +94,18 @@
   <h2>Three applications, three different answers</h2>
   <table class="t small">
     <tr><th>Application</th><th>Runs on</th><th>Cheapest above the floor</th><th>Finding</th></tr>
-    <tr><td>Anis</td><td>tier-m, off</td><td>tier-m, off</td><td>right-sized; routing is next</td></tr>
-    <tr><td>Khulasa</td><td>tier-m, off</td><td>tier-s, off: 94%, SAR 0.0067 a task</td><td>79% cheaper per task at the floor</td></tr>
-    <tr><td>Fasil</td><td>tier-l, high</td><td>tier-m, high: 91%, SAR 0.21 a task</td><td>at the floor: not settled</td></tr>
+    <tr><td>Care assistant</td><td>tier-m, off</td><td>tier-m, off</td><td>right-sized; routing is next</td></tr>
+    <tr><td>Call-summary job</td><td>tier-m, off</td><td>tier-s, off: 94%, SAR 0.0067 a task</td><td>79% cheaper per task at the floor</td></tr>
+    <tr><td>Dispute agent</td><td>tier-l, high</td><td>tier-m, high: 91%, SAR 0.21 a task</td><td>at the floor: not settled</td></tr>
   </table>
-  <aside class="notes"><p>Khulasa on the small tier scores 96% in English and 92% in Arabic, at the floor exactly: a saving to take to the contact-centre analytics lead with that number beside it. Fasil on the medium tier is 92% and 90%: on the floor. Do not close that one today. Lab 3.3 looks at what the cheaper configuration did in production.</p></aside>
+  <aside class="notes"><p>The call-summary job on the small tier scores 96% in English and 92% in Arabic, at the floor exactly: a saving to take to the contact-centre analytics lead with that number beside it. The dispute agent on the medium tier is 92% and 90%: on the floor. Do not close that one today. Lab 3.3 looks at what the cheaper configuration did in production.</p></aside>
 </section>
 
 <section class="slide" id="trim-then-retest" data-label="Trimming" data-lo="LO3">
   <div class="kicker">Lab 2.1 · step 4</div>
   <h2>A shorter prompt ships only after the evaluation passes in each language</h2>
   <table class="t small">
-    <tr><th>Anis's prompt, medium tier</th><th class="num">Input tokens</th><th class="num">English</th><th class="num">Arabic</th></tr>
+    <tr><th>The care assistant's prompt, medium tier</th><th class="num">Input tokens</th><th class="num">English</th><th class="num">Arabic</th></tr>
     <tr><td>Full</td><td class="num">7,862</td><td class="num">96%</td><td class="num">94%</td></tr>
     <tr class="hl"><td>Duplicated rules removed</td><td class="num">−23%</td><td class="num">96%</td><td class="num">94%</td></tr>
     <tr><td>Three sections, chosen from English logs</td><td class="num">−63%</td><td class="num">96%</td><td class="num">82%</td></tr>
@@ -311,7 +311,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
 
 <section class="slide" id="nothing-cached" data-label="Zero cached" data-lo="LO4">
   <div class="kicker">The care assistant in October</div>
-  <h2>Anis resends 8,400 tokens per request and none of them is cached</h2>
+  <h2>The care assistant resends 8,400 tokens per request and none of them is cached</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Part of the prompt</th><th class="num">Tokens</th></tr>
@@ -323,10 +323,10 @@ cost_per_successful_outcome = spend / successes</code></pre>
     </table>
     <ul class="bullets small">
       <li>99% of the prompt is the same for every customer.</li>
-      <li>The log shows <b>0</b> cached tokens for Anis.</li>
+      <li>The log shows <b>0</b> cached tokens for the care assistant.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Token counts are from the lab's plain tokenizer on one replayed request; the provider's tokenizer counts fewer (the log's median Anis request is about 7,300 input tokens, and Day 1 showed one of 6,831). The proportions, not the totals, are the point. Ask the room why nothing is cached before the next slide; someone will see the clock. Yesterday's finding returns: the input side is 90% of an Anis request.</p></aside>
+  <aside class="notes"><p>Token counts are from the lab's plain tokenizer on one replayed request; the provider's tokenizer counts fewer (the log's median request of the care assistant is about 7,300 input tokens, and Day 1 showed one of 6,831). The proportions, not the totals, are the point. Ask the room why nothing is cached before the next slide; someone will see the clock. Yesterday's finding returns: the input side is 90% of a request of the care assistant.</p></aside>
 </section>
 
 <section class="slide" id="how-a-prefix-cache-matches" data-label="Prefix match" data-lo="LO4">
@@ -396,8 +396,8 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">Choosing the objective</div>
   <h2>A chat promises the first token; a summary promises the whole answer</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Anis, streamed</h4><p class="small mb0">The objective is time to first token. A cached prefix shortens it; a shorter answer does not.</p></div>
-    <div class="card c-cyan"><h4>Khulasa, read whole</h4><p class="small mb0">The objective is total time. Fewer output tokens shorten it; streaming does not.</p></div>
+    <div class="card c-teal"><h4>The care assistant, streamed</h4><p class="small mb0">The objective is time to first token. A cached prefix shortens it; a shorter answer does not.</p></div>
+    <div class="card c-cyan"><h4>The call-summary job, read whole</h4><p class="small mb0">The objective is total time. Fewer output tokens shorten it; streaming does not.</p></div>
   </div>
   <aside class="notes"><p>Write the objective as the time the user actually waits for. A chat that streams can take two seconds for the whole answer if the first words arrive in a third of a second; a call summary has no user waiting at all, which is why Day 3 moves it to a batch tier. Engine-level ways to shorten either time, such as batching on the server or speculative decoding, are AE-401.</p></aside>
 </section>
@@ -432,7 +432,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>No model is called; the cache is a model in labs/mawj.py with the published rules as parameters. Each replay takes a second or two. Typical problems: moving the clock and stopping there; putting the profile after the history; forgetting to sort the sections. The check asks for more than 90% of input tokens from the cache and that no part was dropped. The stretch needs the quiet replay file, also supplied.</p></aside>
+  <aside class="notes"><p>No model is called; the cache is a model in labs/telecom.py with the published rules as parameters. Each replay takes a second or two. Typical problems: moving the clock and stopping there; putting the profile after the history; forgetting to sort the sections. The check asks for more than 90% of input tokens from the cache and that no part was dropped. The stretch needs the quiet replay file, also supplied.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -456,9 +456,9 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <table class="t small">
     <tr><th>Cache</th><th class="num">Hit rate</th><th class="num">Wrong answers, of all questions</th><th class="num">Another customer's answer</th></tr>
     <tr><td>Exact match</td><td class="num">44.6%</td><td class="num">20.5%</td><td class="num">490</td></tr>
-    <tr><td>Semantic, threshold 0.80</td><td class="num">74.8%</td><td class="num">40.4%</td><td class="num">490</td></tr>
-    <tr><td>Semantic, threshold 0.90</td><td class="num">54.4%</td><td class="num">24.2%</td><td class="num">490</td></tr>
-    <tr><td>Semantic, threshold 0.95</td><td class="num">45.7%</td><td class="num">20.8%</td><td class="num">490</td></tr>
+    <tr><td>Semantic, threshold 0.80</td><td class="num">74.8%</td><td class="num">42.2%</td><td class="num">490</td></tr>
+    <tr><td>Semantic, threshold 0.90</td><td class="num">54.8%</td><td class="num">25.2%</td><td class="num">490</td></tr>
+    <tr><td>Semantic, threshold 0.95</td><td class="num">45.5%</td><td class="num">20.7%</td><td class="num">490</td></tr>
   </table>
   <div class="caption">2,400 labelled questions to the care assistant over a month.</div>
   <aside class="notes"><p>From the Lab 2.4 solution run. A dashboard would show the first column only: three in four questions answered without the model. The second column needs labelled questions: each has the id of its right answer. Ask the room to look at the last column before the next slide: it does not move.</p></aside>
@@ -468,11 +468,11 @@ cost_per_successful_outcome = spend / successes</code></pre>
   <div class="kicker">What a wrong hit looks like</div>
   <h2>Two questions that differ in the one word that matters</h2>
   <div class="chat">
-    <div class="msg user"><span class="who">Asked</span><span class="ar">بعد الانتقال والهاتف الثابت في الطائف: لا توجد بيانات. ماذا أفعل؟</span></div>
-    <div class="msg ai bad"><span class="who">Served from the cache</span>The answer stored for: <span class="ar">بعد الانتقال والهاتف الثابت في الطائف: رمز الخطأ 31. ماذا أفعل؟</span></div>
+    <div class="msg user"><span class="who">Asked</span><span class="ar">بعد الانتقال والهاتف الثابت في القرية: لا توجد بيانات. ماذا أفعل؟</span></div>
+    <div class="msg ai bad"><span class="who">Served from the cache</span>The answer stored for: <span class="ar">بعد الانتقال والهاتف الثابت في القرية: رمز الخطأ 31. ماذا أفعل؟</span></div>
   </div>
   <p class="small mt">"No data" and "error code 31" are close enough at 0.80.</p>
-  <aside class="notes"><p>The example is the first wrong hit the lab prints at 0.80: a fault report about a landline in Taif, once with no data and once with error code 31. Similarity measures shared wording, and the decisive word is a small part of the wording. Raising the threshold removes most of these, at the price of hits: that trade is the next table.</p></aside>
+  <aside class="notes"><p>The example is the first wrong hit the lab prints at 0.80: a fault report about a landline in the village, once with no data and once with error code 31. Similarity measures shared wording, and the decisive word is a small part of the wording. Raising the threshold removes most of these, at the price of hits: that trade is the next table.</p></aside>
 </section>
 
 <section class="slide" id="isolation-is-not-a-threshold" data-label="Isolation" data-lo="LO4">
@@ -485,7 +485,7 @@ cost_per_successful_outcome = spend / successes</code></pre>
     </ul>
     <div class="card c-coral"><h4>This is a disclosure</h4><p class="small mb0">A balance shown to the wrong person is personal data disclosed: an incident for the data protection officer, not a quality metric.</p></div>
   </div>
-  <aside class="notes"><p>The course's responsible-use statement says it plainly: a semantic cache must never serve one customer's answer to another. At Mawj, the data protection officer would treat each of the 490 as a disclosure of personal data under the organisation's obligations; the national references are the Personal Data Protection Law and its implementing regulation, cited in the course sources. Keep the legal reading to him: the engineering duty is that it cannot happen.</p></aside>
+  <aside class="notes"><p>The course's responsible-use statement says it plainly: a semantic cache must never serve one customer's answer to another. At the operator, the data protection officer would treat each of the 490 as a disclosure of personal data under the organisation's obligations; the national references are the Personal Data Protection Law and its implementing regulation, cited in the course sources. Keep the legal reading to him: the engineering duty is that it cannot happen.</p></aside>
 </section>
 
 <section class="slide" id="scope-the-entries" data-label="Scope" data-lo="LO4">
@@ -508,9 +508,9 @@ def test_no_answer_crosses_customers(served):
   <h2>With isolation fixed, the threshold trades hits for wrong answers</h2>
   <table class="t small">
     <tr><th>Scoped cache, threshold</th><th class="num">Hit rate</th><th class="num">Wrong answers, of all questions</th><th class="num">Crossed</th></tr>
-    <tr><td>0.80</td><td class="num">54.7%</td><td class="num">20.0%</td><td class="num">0</td></tr>
-    <tr><td>0.90</td><td class="num">34.3%</td><td class="num">3.8%</td><td class="num">0</td></tr>
-    <tr class="hl"><td>0.95</td><td class="num">25.6%</td><td class="num">0.3%</td><td class="num">0</td></tr>
+    <tr><td>0.80</td><td class="num">54.7%</td><td class="num">21.8%</td><td class="num">0</td></tr>
+    <tr><td>0.90</td><td class="num">34.6%</td><td class="num">4.8%</td><td class="num">0</td></tr>
+    <tr class="hl"><td>0.95</td><td class="num">25.4%</td><td class="num">0.3%</td><td class="num">0</td></tr>
   </table>
   <p class="small mt">At most 1% wrong allowed: 0.95, a quarter of questions served without the model.</p>
   <aside class="notes"><p>The limit of 1% is the owner's decision, like the floor. At 0.80 the cache answers more than half of the questions and gets one in five of all questions wrong: nobody would ship that after measuring it, and many ship it without. The saving is an estimate: hit rate times the month's bill, assuming hits cost as much as other requests.</p></aside>
@@ -522,12 +522,12 @@ def test_no_answer_crosses_customers(served):
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>A plan's price changed on day 15; the cache served the <b>old price twice</b> after it.</li>
-      <li>A 3-day lifetime removes both and cuts hits from 25.6% to <b>9.0%</b>.</li>
+      <li>A 3-day lifetime removes both and cuts hits from 25.4% to <b>8.9%</b>.</li>
       <li>Better: tag each entry with the plan sheet's version; a new version drops those entries at once.</li>
     </ul>
     <div class="card c-purple flat"><h4>Ask of any cache</h4><p class="small mb0">Whose data is in it? How long is it true? What tells it the truth changed?</p></div>
   </div>
-  <aside class="notes"><p>From the stretch of Lab 2.4. Two stale answers in a month sounds small; each one is a customer told a price that Mawj no longer offers. A lifetime is the blunt tool and costs most of the saving here, because questions repeat over weeks. Invalidation by version of the plan sheet keeps the hit rate and needs the application to know what an answer depended on.</p></aside>
+  <aside class="notes"><p>From the stretch of Lab 2.4. Two stale answers in a month sounds small; each one is a customer told a price that the operator no longer offers. A lifetime is the blunt tool and costs most of the saving here, because questions repeat over weeks. Invalidation by version of the plan sheet keeps the hit rate and needs the application to know what an answer depended on.</p></aside>
 </section>
 
 <section class="slide" id="check-semantic-cache" data-lo="LO4">
@@ -559,7 +559,7 @@ def test_no_answer_crosses_customers(served):
     <div class="card c-cyan"><h4>Cost per successful outcome</h4><p class="small mb0">Every attempt is paid; a router is judged on the traffic it keeps.</p></div>
     <div class="card c-coral"><h4>Measure a cache before trusting it</h4><p class="small mb0">Layout for a prefix cache; wrong answers, isolation and staleness for a response cache.</p></div>
   </div>
-  <aside class="notes"><p>Collect the day's measured savings on the board, each with its condition: Khulasa on the small tier (79% per task, at the floor exactly), the de-duplicated prompt (21% per task, retested in both languages), the router for Anis (38% per success, on a half-Arabic mix), the prompt layout (82% in busy hours), the scoped cache (a quarter of questions at 0.3% wrong). The capstone review chooses three.</p></aside>
+  <aside class="notes"><p>Collect the day's measured savings on the board, each with its condition: the call-summary job on the small tier (79% per task, at the floor exactly), the de-duplicated prompt (21% per task, retested in both languages), the router for the care assistant (38% per success, on a half-Arabic mix), the prompt layout (82% in busy hours), the scoped cache (a quarter of questions at 0.3% wrong). The capstone review chooses three.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

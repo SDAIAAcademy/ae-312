@@ -3,7 +3,7 @@
 #
 # Guided self-study after Day 3, before the capstone · about 25 min.
 #
-# The finance business partner and the platform engineer who owns Maabar will read two pages, not eleven notebooks.
+# The finance business partner and the platform engineer who owns the gateway will read two pages, not eleven notebooks.
 # You collect the measured numbers of the three days, put seven candidate options in one table, keep the three
 # that hold their quality floor, report energy beside cost, and fill the review template. Then you choose the
 # scenario of your capstone and generate its data.
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ae-312/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mawj.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("telecom.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -41,7 +41,7 @@ import time
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 OUT = M.lab_dir("capstone_review")
 u = M.add_energy(M.add_cost(M.attribute(M.usage())))
@@ -62,7 +62,7 @@ ENERGY = M.load_json("hosting/energy.json")
 # | `layout_saving_pct` | `d2_3_summary` | `saving_pct` |
 # | `router_saving_pct` | `d2_2_summary` | `saving_per_success_pct` |
 # | `semantic_sar_month`, `semantic_wrong_rate` | `d2_4_summary` | `saving_sar_month`, `wrong_rate` |
-# | `khulasa_today_sar`, `khulasa_small_sar` | `d3_1_summary` | `today_sar_month`, `sar_month` |
+# | `summary_today_sar`, `summary_small_sar` | `d3_1_summary` | `today_sar_month`, `sar_month` |
 # | `batch_saving_pct` | `d3_2_summary` | `saving_pct` |
 # | `full_cost_per_resolved` | `d3_3_full` | the whole dictionary (A and B) |
 
@@ -74,7 +74,7 @@ def collect():
             "layout_saving_pct": M.reference("d2_3_summary")["saving_pct"],
             "router_saving_pct": M.reference("d2_2_summary")["saving_per_success_pct"],
             "semantic_sar_month": d24["saving_sar_month"], "semantic_wrong_rate": d24["wrong_rate"],
-            "khulasa_today_sar": d31["today_sar_month"], "khulasa_small_sar": d31["sar_month"],
+            "summary_today_sar": d31["today_sar_month"], "summary_small_sar": d31["sar_month"],
             "batch_saving_pct": M.reference("d3_2_summary")["saving_pct"],
             "full_cost_per_resolved": M.reference("d3_3_full")}
     # END SOLUTION
@@ -101,27 +101,27 @@ M.check(len(n) == 11 and n["gap_pct"] < 2, "eleven measured numbers, and a cost 
 # ✏️ **Exercise** · Write `savings(n, prod)` returning a dictionary with the saving in SAR a month of each
 # candidate:
 # - `node`: the leased node, returned;
-# - `khulasa_small`: Khulasa on the small tier in the in-Kingdom region, against today;
-# - `anis_layout`: the stable prompt layout, as its measured percentage of Anis's production spend;
-# - `anis_router`: the router, as its measured percentage of Anis's production spend;
-# - `anis_semantic`: the scoped semantic cache;
-# - `khulasa_batch`: the batch plan, as its measured percentage of Khulasa **after** the move to the small tier;
-# - `fasil_b`: configuration B for every Fasil session: the month's sessions times the difference in model cost
+# - `summary_small`: the call-summary job on the small tier in the in-Kingdom region, against today;
+# - `assistant_layout`: the stable prompt layout, as its measured percentage of the care assistant's production spend;
+# - `assistant_router`: the router, as its measured percentage of the care assistant's production spend;
+# - `assistant_semantic`: the scoped semantic cache;
+# - `summary_batch`: the batch plan, as its measured percentage of the call-summary job **after** the move to the small tier;
+# - `dispute_b`: configuration B for every session of the dispute agent: the month's sessions times the difference in model cost
 #   per session between A and B (`M.reference("d3_3_by_config")`).
 
 # %%
 def savings(n, prod):
     # BEGIN SOLUTION
-    anis = prod[prod.app == "anis"].cost_sar.sum()
+    assistant = prod[prod.app == "assistant"].cost_sar.sum()
     cfg = M.reference("d3_3_by_config").set_index("config").per_session
-    fasil_sessions = prod[prod.app == "fasil"].session_id.nunique()
+    dispute_sessions = prod[prod.app == "billing-agent"].session_id.nunique()
     return {"node": n["node_sar"],
-            "khulasa_small": n["khulasa_today_sar"] - n["khulasa_small_sar"],
-            "anis_layout": anis * n["layout_saving_pct"] / 100,
-            "anis_router": anis * n["router_saving_pct"] / 100,
-            "anis_semantic": n["semantic_sar_month"],
-            "khulasa_batch": n["khulasa_small_sar"] * n["batch_saving_pct"] / 100,
-            "fasil_b": fasil_sessions * (cfg["A"] - cfg["B"])}
+            "summary_small": n["summary_today_sar"] - n["summary_small_sar"],
+            "assistant_layout": assistant * n["layout_saving_pct"] / 100,
+            "assistant_router": assistant * n["router_saving_pct"] / 100,
+            "assistant_semantic": n["semantic_sar_month"],
+            "summary_batch": n["summary_small_sar"] * n["batch_saving_pct"] / 100,
+            "dispute_b": dispute_sessions * (cfg["A"] - cfg["B"])}
     # END SOLUTION
 
 
@@ -134,17 +134,17 @@ M.keep("c_review_savings", s)
 full = n["full_cost_per_resolved"]
 options = pd.DataFrame([
     ("node", "Return the leased node", "none: the pilot never served production", True, "low: revisit at about ten times today's volume"),
-    ("anis_layout", "Anis: stable prompt layout", "same words, new order: rerun the 100 tasks before shipping", True, "low: a template change that is easy to revert"),
-    ("khulasa_small", "Khulasa: small tier, in-Kingdom region", "94% (English 96, Arabic 92), at the floor of 92 in Arabic", True, "medium: no margin in Arabic; also ends a placement the register does not allow"),
-    ("anis_router", "Anis: cascade, Arabic direct to the medium tier", "95% (English 96, Arabic 94), as today", True, "medium: the check misses 10 wrong answers in 100"),
-    ("anis_semantic", "Anis: scoped semantic cache at 0.95", f"{n['semantic_wrong_rate']:.1%} wrong answers served from the cache", True, "medium: stale answers after a plan change; needs an expiry"),
-    ("khulasa_batch", "Khulasa: batch every 4 hours, urgent calls interactive", "none: same model, later answer", True, "low: summaries arrive hours later, inside the 12-hour need"),
-    ("fasil_b", "Fasil: configuration B for every dispute", f"10.5% of resolved disputes wrong against a floor of 6%; SAR {full['B']:.2f} per resolved dispute with people, against {full['A']:.2f}", False, "high: the saving moves to billing operations, doubled"),
+    ("assistant_layout", "Care assistant: stable prompt layout", "same words, new order: rerun the 100 tasks before shipping", True, "low: a template change that is easy to revert"),
+    ("summary_small", "Call-summary job: small tier, in-Kingdom region", "94% (English 96, Arabic 92), at the floor of 92 in Arabic", True, "medium: no margin in Arabic; also ends a placement the register does not allow"),
+    ("assistant_router", "Care assistant: cascade, Arabic direct to the medium tier", "95% (English 96, Arabic 94), as today", True, "medium: the check misses 10 wrong answers in 100"),
+    ("assistant_semantic", "Care assistant: scoped semantic cache at 0.95", f"{n['semantic_wrong_rate']:.1%} wrong answers served from the cache", True, "medium: stale answers after a plan change; needs an expiry"),
+    ("summary_batch", "Call-summary job: batch every 4 hours, urgent calls interactive", "none: same model, later answer", True, "low: summaries arrive hours later, inside the 12-hour need"),
+    ("dispute_b", "Dispute agent: configuration B for every dispute", f"10.5% of resolved disputes wrong against a floor of 6%; SAR {full['B']:.2f} per resolved dispute with people, against {full['A']:.2f}", False, "high: the saving moves to billing operations, doubled"),
 ], columns=["key", "option", "quality", "holds_floor", "risk"])
 options["saving_sar_month"] = options.key.map(s).round(2)
 options["share_of_invoice_pct"] = (100 * options.saving_sar_month / n["invoice_sar"]).round(1)
 print(options[["option", "saving_sar_month", "share_of_invoice_pct", "holds_floor"]].sort_values("saving_sar_month", ascending=False).to_string(index=False))
-M.check(abs(s["node"] - 3472) < 1 and s["fasil_b"] > s["anis_layout"] > s["khulasa_small"] > s["anis_router"],
+M.check(abs(s["node"] - 3472) < 1 and s["dispute_b"] > s["assistant_layout"] > s["summary_small"] > s["assistant_router"],
         "the node is the largest saving, and the second largest on the invoice is configuration B")
 
 # %% [markdown]
@@ -165,11 +165,11 @@ except NotImplementedError:
     top = options[options.key.isin(M.reference("c_review_top"))].sort_values("saving_sar_month", ascending=False)
 M.keep("c_review_top", top.key.tolist())
 print(top[["option", "saving_sar_month", "quality", "risk"]].to_string(index=False))
-M.check(top.key.tolist() == ["node", "anis_layout", "khulasa_small"], "three options that hold their floor; configuration B is not among them")
+M.check(top.key.tolist() == ["node", "assistant_layout", "summary_small"], "three options that hold their floor; configuration B is not among them")
 
 # %% [markdown]
 # 🔍 The three savings are on three different lines of the invoice, so here they do add up. The router and the
-# layout both act on Anis's input tokens: their savings would not.
+# layout both act on the care assistant's input tokens: their savings would not.
 
 # %% [markdown]
 # ### Energy beside cost
@@ -196,24 +196,24 @@ try:
 except NotImplementedError:
     e = M.reference("c_review_per_thousand")
 M.keep("c_review_per_thousand", e)
-e = e[e.app.isin(["anis", "khulasa", "fasil"])]
+e = e[e.app.isin(["assistant", "call-summary", "billing-agent"])]
 print(e.round(2).to_string(index=False))
 
 # the three options, in energy: before and after, kWh a month
 gpu = M.gpu_hours()
 node_kwh = float(gpu.leased.sum() * ENERGY["local"]["node_kw"] * ENERGY["local"]["overhead_factor"])
 pilot_requests = int(((u.model == "local-os") & (u.status == "ok")).sum())   # summaries served, as in gpu_hours.csv
-kh = prod[prod.app == "khulasa"]
+kh = prod[prod.app == "call-summary"]
 kh_small = M.add_energy(kh.assign(model="tier-s")).energy_wh.sum() / 1000
-an = prod[prod.app == "anis"]
+an = prod[prod.app == "assistant"]
 an_cached = M.add_energy(an.assign(cached_tokens=(an.input_tokens * M.reference("d2_3_summary")["after"]["cached_share"]).astype(int))).energy_wh.sum() / 1000
-energy = pd.DataFrame([("Return the leased node", node_kwh, 0.0), ("Anis: stable prompt layout", an.energy_wh.sum() / 1000, an_cached),
-                       ("Khulasa: small tier, in-Kingdom region", kh.energy_wh.sum() / 1000, kh_small)], columns=["option", "kwh_before", "kwh_after"])
+energy = pd.DataFrame([("Return the leased node", node_kwh, 0.0), ("Care assistant: stable prompt layout", an.energy_wh.sum() / 1000, an_cached),
+                       ("Call-summary job: small tier, in-Kingdom region", kh.energy_wh.sum() / 1000, kh_small)], columns=["option", "kwh_before", "kwh_after"])
 print("\n" + energy.round(1).to_string(index=False))
 print(f"\nthe node: {node_kwh:,.0f} kWh for {pilot_requests:,} pilot summaries is {1000 * node_kwh / pilot_requests:,.0f} Wh per summary; "
-      f"Khulasa on the hosted medium tier: {e.set_index('app').wh_per_1k['khulasa'] / 1000:.2f} Wh per summary")
+      f"The call-summary job on the hosted medium tier: {e.set_index('app').wh_per_1k['call-summary'] / 1000:.2f} Wh per summary")
 M.keep("c_review_energy", energy)
-M.check(e.set_index("app").wh_per_1k.idxmax() == "fasil" and node_kwh > kh.energy_wh.sum() / 1000,
+M.check(e.set_index("app").wh_per_1k.idxmax() == "billing-agent" and node_kwh > kh.energy_wh.sum() / 1000,
         "the agent uses the most energy per thousand requests, and the idle node more than the whole production job")
 
 # %% [markdown]
@@ -235,9 +235,9 @@ def my_words():
     total = top.saving_sar_month.sum()
     return {"decision_asked": f"Approve the three actions below for November. Together they take about {M.sar(total)} "
                               f"({100 * total / n['invoice_sar']:.0f}%) off a month like October. We ask for a decision by 15 November, "
-                              "and we ask you not to approve configuration B of the dispute agent. Moving Fasil to the in-Kingdom region, "
+                              "and we ask you not to approve configuration B of the dispute agent. Moving the dispute agent to the in-Kingdom region, "
                               "which the register requires, adds about SAR 755 a month and is not optional.",
-            "not_measured": "The quality of Anis's answers with the new prompt order (the 100 tasks must be rerun). "
+            "not_measured": "The quality of the care assistant's answers with the new prompt order (the 100 tasks must be rerun). "
                             "The energy figures, which are assumed. The saving of the layout outside the two busy hours that were replayed. "
                             "Any live call to a hosted model: every figure comes from the October log and from recorded outputs."}
     # END SOLUTION
@@ -260,9 +260,9 @@ show["share_pct"] = 100 * show.cost_sar / show.cost_sar.sum()
 unalloc = float(show[show.team == "unallocated"].cost_sar.sum())
 inv = M.invoice()
 direct = float(inv[inv.provider_key.str.startswith("up-direct")].amount_sar.sum())
-refused = options[options.key == "fasil_b"].iloc[0]
+refused = options[options.key == "dispute_b"].iloc[0]
 values = {
-    "month": "October 2026", "to": "the finance business partner and the platform engineer who owns Maabar", "author": "the AI cost engineer",
+    "month": "October 2026", "to": "the finance business partner and the platform engineer who owns the gateway", "author": "the AI cost engineer",
     "invoice_sar": M.sar(n["invoice_sar"]), "gap_pct": n["gap_pct"], "unallocated_sar": M.sar(unalloc), "direct_sar": M.sar(direct),
     "showback_table": md_table(show.rename(columns={"cost_sar": "SAR", "share_pct": "% of spend"})),
     "options_table": md_table(top[["option", "saving_sar_month", "quality", "risk"]].rename(columns={"saving_sar_month": "SAR a month", "quality": "quality, both languages"})),
@@ -272,8 +272,8 @@ values = {
     "not_measured": words["not_measured"], "decision_asked": words["decision_asked"],
     "actions_table": "\n".join(f"| {o} | {owner} | {chk} |" for o, owner, chk in [
         ("Return the leased node", "contact-centre analytics lead", "the node line is gone from the invoice"),
-        ("Anis: stable prompt layout", "head of customer care", "cached share of input above 90%, floor held on the 100 tasks"),
-        ("Khulasa: small tier, in-Kingdom region", "contact-centre analytics lead, with the data protection officer", "Arabic pass rate at or above 92%, no transcript leaves the Kingdom")]),
+        ("Care assistant: stable prompt layout", "head of customer care", "cached share of input above 90%, floor held on the 100 tasks"),
+        ("Call-summary job: small tier, in-Kingdom region", "contact-centre analytics lead, with the data protection officer", "Arabic pass rate at or above 92%, no transcript leaves the Kingdom")]),
 }
 review = (M.LABS / "review" / "review_template.md").read_text(encoding="utf-8").format_map(values)
 (OUT / "review.md").write_text(review, encoding="utf-8")
@@ -293,7 +293,7 @@ else:
 # %% [markdown]
 # ## 4 · Choose the capstone scenario (5')
 #
-# The capstone is another month at Mawj, generated with other volumes and another seed. Nothing you measured this
+# The capstone is another month at the operator, generated with other volumes and another seed. Nothing you measured this
 # week carries over. Read the three briefs in `capstone/README.md`.
 #
 # ✏️ **Exercise** · Write `my_scenario()` returning `"a"`, `"b"` or `"c"`.
@@ -322,15 +322,15 @@ else:
     M.check(len(scen) != len(u), "the scenario is another month: its log is not October's")
 
 # %% [markdown]
-# 🔍 In your capstone repository, generate the scenario into a `data` folder of your own and set `MAWJ_DATA` to it
-# before importing `mawj` (see `capstone/README.md`). There is no reference state there: the checks are yours to
+# 🔍 In your capstone repository, generate the scenario into a `data` folder of your own and set `AE312_DATA` to it
+# before importing `telecom` (see `capstone/README.md`). There is no reference state there: the checks are yours to
 # write.
 
 # %% [markdown]
 # ## ✱ Stretch · Recompute one savings figure live
 #
 # In the defence the assessor picks one figure of your review and you recompute it from the log while they watch.
-# Practise on Khulasa: from `M.usage()` alone, recompute what October's production summaries cost and what they
+# Practise on the call-summary job: from `M.usage()` alone, recompute what October's production summaries cost and what they
 # would cost on the small tier in the in-Kingdom region, and time yourself.
 
 # %%
@@ -338,7 +338,7 @@ def stretch():
     # BEGIN SOLUTION
     t0 = time.time()
     k = M.attribute(M.usage())
-    k = k[(k.app == "khulasa") & (k.env == "prod") & (k.model != "local-os")]
+    k = k[(k.app == "call-summary") & (k.env == "prod") & (k.model != "local-os")]
     today = M.add_cost(k).cost_sar.sum()
     small = M.add_cost(k.assign(model="tier-s"), region="in-kingdom").cost_sar.sum()
     print(f"today {M.sar(today)} | small tier, in-Kingdom {M.sar(small)} | saving {M.sar(today - small)} ({1 - small / today:.0%}) | recomputed in {time.time() - t0:.1f} s")

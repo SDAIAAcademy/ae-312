@@ -2,7 +2,7 @@
  "__frame__": [
   {
    "team": "contact-centre-analytics",
-   "app": "khulasa",
+   "app": "call-summary",
    "requests": 25633,
    "cost_sar": 846.2076672
   },

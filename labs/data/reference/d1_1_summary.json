@@ -5,9 +5,9 @@
  "hosted_sar": 4708.59,
  "node_sar": 3472.0,
  "by_app_sar": {
-  "anis": 971.22,
-  "fasil": 2580.74,
-  "khulasa": 1156.59,
+  "assistant": 971.22,
+  "billing-agent": 2580.74,
+  "call-summary": 1156.59,
   "smoke-tests": 0.05
  }
 }

@@ -1,4 +1,4 @@
-"""Maabar: a small model of a model gateway, for the AE-312 labs.
+"""A small model of a model gateway, for the AE-312 labs.
 
 It does what the budget and limit features of a real gateway do, on replayed log rows instead
 of live traffic: it attributes each request to a key, an application, an environment and a team,
@@ -9,8 +9,8 @@ keep the same state in a database; this one keeps it in memory so a lab needs no
 A policy is a dictionary:
 
     {"window": "day",
-     "budgets": [{"scope": "app", "match": "fasil", "soft_sar": 120, "hard_sar": 150}],
-     "rate_limits": [{"scope": "app", "match": "fasil", "requests_per_minute": 20}]}
+     "budgets": [{"scope": "app", "match": "billing-agent", "soft_sar": 120, "hard_sar": 150}],
+     "rate_limits": [{"scope": "app", "match": "billing-agent", "requests_per_minute": 20}]}
 
 scope is one of gateway, app, env, team, key; match is the value, or "*" for every value.
 """
@@ -20,7 +20,7 @@ from collections import deque
 
 import pandas as pd
 
-import mawj as M
+import telecom as M
 
 SCOPES = ("gateway", "app", "env", "team", "key")
 
