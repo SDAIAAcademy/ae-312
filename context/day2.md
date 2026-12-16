@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Report quality, latency and cost per task, split by language
 - Validate a shorter prompt in both languages, and check supplied results against a live rerun
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#floor-first] Set the quality floor first, then cut cost
 
 *The order of work*
@@ -189,6 +191,8 @@ Score supplied outputs of three model tiers at two reasoning settings on 100 tas
 - Measure cost per successful outcome, failed first attempts included
 - Write a router configuration that keeps the floor in Arabic and English, judged on the traffic it keeps on the cheap tier
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#not-every-request] Most requests do not need the tier that the hardest ones need
 
 *Routing*
@@ -320,6 +324,8 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 - Find what breaks the shared prefix of two prompts
 - Measure hit rate, cost, time to first token and total time before and after a new layout
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#nothing-cached] The care assistant resends 8,400 tokens per request and none of them is cached
 
 *The care assistant in October*
@@ -439,6 +445,8 @@ Move stable content to the front of the care assistant's prompt and measure the 
 - Measure hit rate and wrong-answer rate of a semantic cache at several thresholds
 - Scope cache entries so that no answer crosses customers
 - Write the isolation test that proves it
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#response-caches] A response cache skips the model: it serves an answer it gave before
 

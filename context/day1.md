@@ -42,6 +42,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Explain why cached, reasoning and failed tokens change the bill
 - Reconcile a cost model with an invoice line by line
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#three-applications] A mobile and fibre operator runs three applications behind one gateway
 
 *The case study*
@@ -172,6 +174,8 @@ Compute cost per request for the three applications and reconcile it with the sy
 - Split a session into first attempts, retries, context growth and extra steps
 - Size the saving of a step budget and of a trimmed tool result
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#session-is-the-unit] An agent's bill is counted in sessions, not in requests
 
 *The unit of work*
@@ -283,6 +287,8 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 - Produce a showback table that adds up to the invoice, with an unallocated row
 - Compare two ways to allocate a cost that two teams share
 
+Course map: Day 1 of 3, session 3 of 4
+
 #### [day1#allocate-first] Allocate first, then optimise
 
 *Attribution*
@@ -391,6 +397,8 @@ Tag spend by team, application and environment through gateway keys and produce 
 - Write soft and hard budgets per application and environment
 - Replay a spike and read which requests the gateway refused
 - Choose between a budget and a rate limit for a given failure
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#soft-and-hard] A soft budget tells someone; a hard budget refuses requests
 

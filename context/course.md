@@ -58,6 +58,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Explain why cached, reasoning and failed tokens change the bill
 - Reconcile a cost model with an invoice line by line
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#three-applications] A mobile and fibre operator runs three applications behind one gateway
 
 *The case study*
@@ -188,6 +190,8 @@ Compute cost per request for the three applications and reconcile it with the sy
 - Split a session into first attempts, retries, context growth and extra steps
 - Size the saving of a step budget and of a trimmed tool result
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#session-is-the-unit] An agent's bill is counted in sessions, not in requests
 
 *The unit of work*
@@ -299,6 +303,8 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 - Produce a showback table that adds up to the invoice, with an unallocated row
 - Compare two ways to allocate a cost that two teams share
 
+Course map: Day 1 of 3, session 3 of 4
+
 #### [day1#allocate-first] Allocate first, then optimise
 
 *Attribution*
@@ -407,6 +413,8 @@ Tag spend by team, application and environment through gateway keys and produce 
 - Write soft and hard budgets per application and environment
 - Replay a spike and read which requests the gateway refused
 - Choose between a budget and a rate limit for a given failure
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#soft-and-hard] A soft budget tells someone; a hard budget refuses requests
 
@@ -560,6 +568,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Report quality, latency and cost per task, split by language
 - Validate a shorter prompt in both languages, and check supplied results against a live rerun
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#floor-first] Set the quality floor first, then cut cost
 
 *The order of work*
@@ -696,6 +706,8 @@ Score supplied outputs of three model tiers at two reasoning settings on 100 tas
 - Measure cost per successful outcome, failed first attempts included
 - Write a router configuration that keeps the floor in Arabic and English, judged on the traffic it keeps on the cheap tier
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#not-every-request] Most requests do not need the tier that the hardest ones need
 
 *Routing*
@@ -827,6 +839,8 @@ Build a two-tier router with a quality check and fallback and measure cost per s
 - Find what breaks the shared prefix of two prompts
 - Measure hit rate, cost, time to first token and total time before and after a new layout
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#nothing-cached] The care assistant resends 8,400 tokens per request and none of them is cached
 
 *The care assistant in October*
@@ -946,6 +960,8 @@ Move stable content to the front of the care assistant's prompt and measure the 
 - Measure hit rate and wrong-answer rate of a semantic cache at several thresholds
 - Scope cache entries so that no answer crosses customers
 - Write the isolation test that proves it
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#response-caches] A response cache skips the model: it serves an answer it gave before
 
@@ -1110,6 +1126,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute cost per request of a self-hosted model as a function of utilisation
 - Find break-even utilisation against API prices and draw it
 - Apply the classification register before comparing prices
+
+Course map: Day 3 of 3, session 1 of 4
 
 #### [day3#placement-before-price] Where a dataset may be processed comes before any price
 
@@ -1280,6 +1298,8 @@ Fill a cost model for serving an open-weight model and find break-even utilisati
 - Estimate turnaround under a submission schedule from completion times
 - Split a workload into what can wait and what cannot
 
+Course map: Day 3 of 3, session 2 of 4
+
 #### [day3#work-that-can-wait] Work that can wait costs half
 
 *Batch tiers*
@@ -1382,6 +1402,8 @@ Move the call-summary job to a batch tier and recompute cost and turnaround unde
 - Join session cost with evaluation outcomes and report what did not join
 - Compute cost per request, per session and per resolved dispute
 - Compare two configurations at a quality floor, human escalations included
+
+Course map: Day 3 of 3, session 3 of 4
 
 #### [day3#three-denominators] The same money over three denominators tells three stories
 
@@ -1493,6 +1515,8 @@ Join cost with evaluation outcomes and report cost per resolved dispute for two 
 - Choose a processor or an accelerator for each model by its latency objective
 - Size a shared pool at the peak of its summed traffic, with a spare, and keep latency-bound models loaded
 - Reserve the flat base and buy the peak on demand
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#twelve-small-models] Twelve small models, each on its own accelerator, all month
 

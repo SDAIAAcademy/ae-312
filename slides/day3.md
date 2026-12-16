@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Find break-even utilisation against API prices and draw it
 - Apply the classification register before comparing prices
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#placement-before-price] Where a dataset may be processed comes before any price
 
 *The first question*
@@ -222,6 +224,8 @@ Fill a cost model for serving an open-weight model and find break-even utilisati
 - Estimate turnaround under a submission schedule from completion times
 - Split a workload into what can wait and what cannot
 
+Course map: Day 3 of 3, session 2 of 4
+
 #### [day3#work-that-can-wait] Work that can wait costs half
 
 *Batch tiers*
@@ -324,6 +328,8 @@ Move the call-summary job to a batch tier and recompute cost and turnaround unde
 - Join session cost with evaluation outcomes and report what did not join
 - Compute cost per request, per session and per resolved dispute
 - Compare two configurations at a quality floor, human escalations included
+
+Course map: Day 3 of 3, session 3 of 4
 
 #### [day3#three-denominators] The same money over three denominators tells three stories
 
@@ -435,6 +441,8 @@ Join cost with evaluation outcomes and report cost per resolved dispute for two 
 - Choose a processor or an accelerator for each model by its latency objective
 - Size a shared pool at the peak of its summed traffic, with a spare, and keep latency-bound models loaded
 - Reserve the flat base and buy the peak on demand
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#twelve-small-models] Twelve small models, each on its own accelerator, all month
 

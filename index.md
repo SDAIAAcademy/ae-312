@@ -194,4 +194,4 @@ A cost review of an unseen scenario: a public repository with the notebook, meas
 
 SDAIA Academy · AI Engineering Track · AI Cost Engineering and Model Routing
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit f8e1d2f
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit f8e1d2f
