@@ -40,7 +40,7 @@
 
 <section class="slide" id="what-the-register-rules-out" data-label="October's regions" data-lo="LO5">
   <div class="kicker">The register against the log</div>
-  <h2>Which applications may use the global region?</h2>
+  <h2>Which applications may use the global region, outside the Kingdom?</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>Care assistant</h4><p class="small mb0 frag">Either region: its transfer assessment is approved.</p></div>
     <div class="card c-cyan"><h4>Call-summary job</h4><p class="small mb0 frag">In-Kingdom only; in October, the global region.</p></div>
@@ -102,7 +102,7 @@
     <tr><td class="num">32</td><td class="num"><span class="frag" data-frag="a">84.0</span></td><td class="num"><span class="frag" data-frag="b">26.0 s</span></td></tr>
     <tr><td class="num">64</td><td class="num"><span class="frag" data-frag="a">96.0</span></td><td class="num"><span class="frag" data-frag="b">48.0 s</span></td></tr>
   </table>
-  <div class="caption">95th percentile: 95 of 100 requests are at least this fast.</div>
+  <div class="caption">Concurrent requests: in progress at the same time. 95th percentile: 95 of 100 requests are at least this fast.</div>
   <p class="small frag">60 a minute: <b>3,600 an hour</b>. With no objective, 5,760.</p>
   <aside class="notes"><p>Press 1: throughput. Ask: which number would you write in the plan? Many say 96. Press 2: the latency at each level; ask again. Press 3: 60 a minute, the last row inside the objective.</p><p>The pilot ran one request at a time: 5.5 a minute at best. Batching requests on the accelerator is what moves the node from 5.5 to 60 a minute; that is capacity the pilot paid for and never used. A nightly job that nobody waits for can plan with 5,760 an hour.</p></aside>
 </section>
@@ -160,7 +160,7 @@ cost_per_request = hourly_cost / served
   <h2>When would you host a model although the API is cheaper?</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Reasons</h4><p class="small mb0">Data no outside processor may see; a latency or availability need.</p></div>
-    <div class="card c-coral frag"><h4>What it also costs</h4><p class="small mb0">The open model must pass the floor in both languages; someone runs it.</p></div>
+    <div class="card c-coral frag"><h4>What it also costs</h4><p class="small mb0">The self-hosted model must pass the floor in both languages; someone runs it.</p></div>
   </div>
   <div class="callout note small mt frag"><b>Write the conditions down.</b> "API today; revisit at a million summaries a month."</div>
   <aside class="notes"><p>Ask the heading's question. Press 1: two reasons no price shows. Press 2: what comes with them. Press 3: how to write the recommendation. Keep this slide short.</p><p>A recommendation with its conditions survives the next price change; a verdict does not. Steady volume near the node's capacity is the third reason, and it is the break-even itself. Each new model release reopens the comparison. The local model held 94% in its weaker language on the call-summary job's tasks, so quality does not rule it out here. Building and operating the serving side is AE-401.</p></aside>
