@@ -58,6 +58,7 @@
     <div class="stat center frag"><div class="big">8.33</div><div class="lbl">SAR an hour <dfn>reserved</dfn>: the whole month paid, SAR 6,200</div></div>
     <div class="stat center frag"><div class="big">3.36</div><div class="lbl">SAR an hour of operations (SAR 2,500 a month)</div></div>
   </div>
+  <div class="caption">Synthetic prices of the case.</div>
   <aside class="notes"><p>Press 1: the price when you lease by the hour. Press 2: the price when you pay for the whole month. Ask: which cost of a node of your own is still missing? Press 3: the people who run it.</p><p>All three figures are from data/hosting/price_sheets.json, synthetic. An API bills tokens; a node bills time, divided over the requests it serves. The operations line is the one teams leave out: someone upgrades the serving engine, watches the node at night and re-evaluates the model when a new one is released. Serving engines, quantisation and capacity in depth are AE-401; here the node is a price per hour and a benchmark.</p></aside>
 </section>
 
@@ -481,7 +482,8 @@ cost_per_request = hourly_cost / served
     <tr><td>Processor pool: the third, 14 hours a day</td><td class="num">434</td><td class="num"><span class="frag" data-frag="a">526</span></td><td><span class="frag" data-frag="b">on demand</span></td></tr>
     <tr><td>Accelerator pool: two instances</td><td class="num">744</td><td class="num"><span class="frag" data-frag="a">438</span></td><td><span class="frag" data-frag="b">reserved</span></td></tr>
   </table>
-  <p class="small mt frag">Reserve the base that runs every hour; leave the peak on demand.</p>
+  <div class="caption">Break-even: the reservation over the hourly price; synthetic prices.</div>
+  <p class="small frag">Reserve the base that runs every hour; leave the peak on demand.</p>
   <aside class="notes"><p>The hours each instance runs are on screen. Press 1: the break-even, the reservation over the hourly price: SAR 500 / 0.95 and SAR 1,050 / 2.40. Ask the heading's question. Press 2: the answers. Press 3: the rule.</p><p>The base is the flat demand: the instances a pool needs in its quietest hour. The lab treats the busiest day as every day of the month, a cautious assumption; a real plan reads several months of hourly need. The prices are synthetic but in proportion: on one large provider's public list, an instance with one 24 GB inference accelerator and 8 cores costs about 2.4 times an 8-core, 32 GB processor instance, and both cost more than here. Use your provider's page before quoting any figure.</p></aside>
 </section>
 
