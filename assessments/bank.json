@@ -172,7 +172,7 @@
         "A step limit per session, and a size limit with paging on each tool result",
         "A cheaper model tier for the whole agent, and a longer client timeout per step",
         "A daily budget for the owning team, and more retries for each failed step",
-        "A semantic cache in front of the agent, and a higher gateway rate limit"
+        "A store of earlier answers before the agent, and more requests allowed a minute"
       ],
       "correct": [
         0
@@ -198,7 +198,7 @@
     {
       "id": "q-agent-04",
       "type": "single",
-      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality floor last month. The team has time for one change this month. Which change should it make first?",
+      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality test last month. The team has time for one change this month. Which change should it make first?",
       "options": [
         "Add a stop rule at 10 steps, since looping sessions are the usual cause of overspend",
         "Page the meter-reading tool, since it removes about SAR 1,840, the largest saving",
@@ -208,7 +208,7 @@
       "correct": [
         1
       ],
-      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the floor, so it is not an option.",
+      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the quality test, so it is not an option.",
       "misconceptions": [
         "Picks the fix that sounds most urgent without sizing it against the others",
         "",
@@ -918,7 +918,7 @@
     {
       "id": "q-stream-02",
       "type": "single",
-      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile, the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
+      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile (95 of 100 requests are at least this fast), the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
       "options": [
         "Shorter answers, because they save about 3 seconds on every response the chat sends",
         "Both together, because the first token appears only after the whole answer is written",

@@ -2,7 +2,7 @@
 # # Setup check
 #
 # Run this once before Day 1. It imports what the labs use, reads the data of the case study, checks that the data
-# matches its generator and says whether the one optional live step (Lab 2.1, step 4) has a key. Nothing here
+# matches its generator and says whether the one optional live step (Lab 2.1, step 5) has a key. Nothing here
 # needs a key, a model or an accelerator.
 
 # %%
@@ -50,7 +50,7 @@ print(("✅ " if done.returncode == 0 else "❌ ") + (done.stdout or done.stderr
 
 # %%
 if M.live():
-    print("A key is set: Lab 2.1, step 4 will call these free hosted models:", M.LIVE_MODELS)
+    print("A key is set: Lab 2.1, step 5 will call these free hosted models:", M.LIVE_MODELS)
 else:
-    print("No key: Lab 2.1, step 4 will use the supplied outputs and say so. Every other step of every lab runs without a model.")
+    print("No key: Lab 2.1, step 5 will use the supplied outputs and say so. Every other step of every lab runs without a model.")
 print("\nSetup is complete." if not missing else f"\nMissing: {missing}")

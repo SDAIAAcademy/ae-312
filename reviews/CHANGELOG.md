@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Pacing revision: the course now stands on its own, names each term only after the problem it solves, and reveals its points step by step.
+
+- Added: two slides on Day 1, `course-map` (the week on one page) and `course-assumes` (what the course expects you to know). Every other slide keeps its id, its outcome and its place.
+- Changed: each term is defined once, on the slide where it is first needed (59 entries, listed in `course.json` under `terms`). Earlier slides, checkpoints and practice items no longer use a term before its definition.
+- Changed: content slides reveal their points in steps, five at most, and the notes say what each press shows and what to ask first. Headings, labels and colours that gave the answer away are now neutral.
+- Changed: no slide or note sends the trainer to another course to explain something; other courses are named only as places to go deeper. The pointer to an archived course on `placement-before-price` now names FN-106.
+- Changed: lab and step numbers moved from the slide kickers to the notes; details moved from the slides of Days 2 and 3 to the notes.
+- Fixed: the rule for setting budget levels on Day 1 is now a starting rule, and the notes say where the call-summary job departs from it.
+- Fixed: the live check of Lab 2.1 is step 5 in the setup check and the labs' README, as in the lab itself. The notes of Day 3 describe the last lab as it is now.
+- Changed: wording of one sentence in Lab 3.4, of one checkpoint question (`check-break-even`), and of three practice items (`q-agent-03`, `q-agent-04`, `q-stream-02`). No key, code that computes, data or figure changed.
+
 ## 2027.3.0 (2026-12-14)
 
 - Changed: the case organisation and its systems are now described instead of named (a regional mobile and fibre operator; the gateway, the care assistant, the call-summary job, the dispute agent); places in the data are generic locations; app keys `assistant`, `call-summary`, `billing-agent`; `labs/telecom.py` and `labs/gateway.py` replace the old helper modules; variables `AE312_*`; data regenerated with the same seed; Lab 2.4 figures updated from the rerun (scoped 0.95: 25.4% hits, 0.3% wrong, about SAR 231 a month).

@@ -100,8 +100,8 @@ M.check(abs(COST_TODAY - 12 * 2.40 * 744) < 0.01 and busy.busy_avg.mean() < 0.05
 # ## 2 · Which models need an accelerator (6')
 #
 # The requirement decides: a model goes to a processor instance when a processor meets its latency objective, and to
-# an accelerator only when it does not. `processor_rps_at_objective` is the capacity at the objective, measured the
-# way AE-205 sizes a service; it is 0 when even one request at a time misses the objective on a processor.
+# an accelerator only when it does not. `processor_rps_at_objective` is the capacity at the objective: the
+# requests a second that a load test served within it; it is 0 when even one request at a time misses the objective on a processor.
 #
 # ✏️ **Exercise** · Write `place(models, rps)`: a copy of `models` with four new columns: `peak_rps` (the model's
 # busiest hour), `place` (`"processor"` or `"accelerator"`), `cap` (requests a second at the objective on that
