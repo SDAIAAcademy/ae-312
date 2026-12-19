@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.3.0"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,10 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Attribution and showback**: From one invoice to who spent what: keys, tags, a showback table and the costs nobody owns
 - **Session 4 · Budgets and limits**: Budgets that warn and budgets that refuse, and why their scope decides who is refused
 
+#### [day1#course-map] The course at a glance
+
+*AI Cost Engineering and Model Routing*
+
 ### Session 1: The token cost model
 
 #### [day1#s1] The token cost model
@@ -60,19 +64,30 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 1 of 3, session 1 of 4
 
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- A token is a piece of text that a model reads or writes as one unit; prices and limits count tokens.
+- A model gateway is one service that every model call passes through: it checks the caller's key and logs the call.
+- A client that stops waiting for an answer has hit a timeout; sending the request again is a retry.
+- An agent is a model that works through a task in steps, calling tools: functions that your code runs for it.
+
+More depth: AE-203.
+
 #### [day1#three-applications] A mobile and fibre operator runs three applications behind one gateway
 
 *The case study*
 
-- **Care assistant.** A bilingual care assistant. 37,974 requests in October, SAR 911.
-- **Call-summary job.** A job that summarises calls. 25,633 tagged requests, SAR 846, and a pilot on a leased node.
-- **Dispute agent.** An agent that handles billing disputes. 3,200 sessions, SAR 2,515.
+- **Care assistant.** Answers customers in Arabic and English. 37,974 requests in October, SAR 911.
+- **Call-summary job.** Summarises calls after they end. 25,633 requests, SAR 846, and a pilot on a rented server.
+- **Dispute agent.** Handles billing disputes, step by step. 3,200 sessions, one per dispute: SAR 2,515.
 
-All three call the provider through **one model gateway**: 97,318 logged attempts in October, and an invoice of SAR 8,242.62 for you to explain.
+In October the gateway logged 97,318 attempts, and the invoice was **SAR 8,242.62**. Your job is to explain it.
 
 #### [day1#price-sheet] A request costs its tokens times the price of each kind
 
-*Recap from AE-203*
+*The price sheet*
 
 | Tier | Input | Cached input | Output |
 | --- | --- | --- | --- |
@@ -80,7 +95,7 @@ All three call the provider through **one model gateway**: 97,318 logged attempt
 | `tier-m` | 3.00 | 0.30 | 12.00 |
 | `tier-l` | 12.00 | 1.20 | 48.00 |
 
-SAR per million tokens. A synthetic price sheet for the labs, not a provider's.
+SAR per million tokens, synthetic. A tier is one size of model; cached input is prompt text the provider has already read.
 
 > **The shape is what lasts.** Output costs several times input, cached input a fraction of it; the figures change every few months.
 
@@ -89,14 +104,18 @@ SAR per million tokens. A synthetic price sheet for the labs, not a provider's.
 *Why the prices differ*
 
 - **Prefill.** Reads the whole prompt in one pass: cheap per token, paid on every call.
-- **Decode.** Writes one token per pass: dear per token, and it sets the latency.
-- **Cached prefix.** A prompt start already read is billed at a fraction of the input price.
+- **Decode.** Writes one token per pass: dear per token, and it sets most of the latency, the wait for the answer.
+- **Prefix cache.** Keeps the start of a prompt already read; reusing it is billed at the cached price.
 
-One answer of the care assistant: 6,831 tokens in, 199 out, SAR 0.0229, of which **90%** is input.
+One answer of the care assistant: 6,831 tokens in, 199 out.
+
+It cost SAR 0.0229, **90%** of it input.
 
 #### [day1#four-kinds-of-token] A log row holds four kinds of token, and they overlap
 
 *The cost model*
+
+Reasoning tokens are written by the model before its answer and never shown to the user.
 
 ```python
 # file: the cost of one row, in SAR
@@ -109,9 +128,9 @@ cost = ( uncached          * price["input"]
 
 > **What goes wrong.** Providers and gateways define these fields differently: check whether input includes cached tokens and output includes reasoning.
 
-#### [day1#what-a-failure-costs] A failed call can still be a billed call
+#### [day1#what-a-failure-costs] The answer never arrived. Who pays for the call?
 
-*Retries*
+*Failed calls*
 
 | Status in the log | What happened | Billed? |
 | --- | --- | --- |
@@ -121,32 +140,33 @@ cost = ( uncached          * price["input"]
 
 October has 1,751 timeouts in the log. They cost SAR 57 and nobody received their answers.
 
-#### [day1#close-for-the-wrong-reasons] The naive model is 2% off, for two large reasons that cancel
+#### [day1#close-for-the-wrong-reasons] The first model lands near the invoice. Is it a good model?
 
-*Lab 1.1 · the result*
+*Four cost models*
 
-| Cost model | SAR | Against the invoice |
+| Cost model | SAR | Against its token lines, 4,770.62 |
 | --- | --- | --- |
 | Naive: successful rows, input and output | 4,870.75 | +2.1% |
 | + cached input at the cached price | 3,076.23 | -35.5% |
 | + reasoning tokens as output | 4,651.17 | -2.5% |
 | + billed timeouts | 4,708.59 | -1.3% |
 
-> **Close is not correct.** Two errors that cancel break when the traffic mix changes.
+> **Close is not correct.** Two large errors cancelled; they stop cancelling when the traffic mix changes.
 
-#### [day1#accelerator-hours] A leased accelerator is paid by the hour, used or idle
+#### [day1#accelerator-hours] The call-summary pilot ran on a rented server. What did one summary cost?
 
 *The other unit of cost*
 
-- The call-summary job's pilot leased one node for 8 hours a night: **248 hours at SAR 14**, SAR 3,472 on the invoice.
+- The server, a node, holds an accelerator: a chip built to run models fast.
+- It is paid by the hour, used or idle: **248 hours at SAR 14**, SAR 3,472 on the invoice.
 - It served 4,500 summaries and was busy **18%** of its leased time.
 
+- **0.033** SAR for the same job on the provider's API
 - **0.772** SAR per summary on the node
-- **0.033** SAR for the same job on the API
 
-#### [day1#reconcile-by-line] Reconcile by invoice line, and give the gap a name
+#### [day1#reconcile-by-line] Reconcile: set the model beside the invoice line by line, and name the gap
 
-*The evidence for this outcome*
+*From log to invoice*
 
 1. **1 · Quantities** tokens by model and kind, from the log
 2. **2 · Lines** beside each invoice line
@@ -192,30 +212,30 @@ Compute cost per request for the three applications and reconcile it with the sy
 
 Course map: Day 1 of 3, session 2 of 4
 
-#### [day1#session-is-the-unit] An agent's bill is counted in sessions, not in requests
+#### [day1#session-is-the-unit] One dispute is one session. How far apart are their bills?
 
 *The unit of work*
 
 - **0.72** SAR, the median session of the dispute agent
-- **11.07** SAR, its most expensive session
-- **15x** the median, in one session of 70 steps
+- **11.07** SAR, the dearest: 15 times the median
+- **70** steps in that session; most take 3 to 11
 
-The ten dearest sessions of October all belong to the dispute agent; an average per request hides them.
+Count an agent's bill in sessions: the ten dearest of October are all disputes, and an average per request hides them.
 
-#### [day1#every-step-resends] Every step resends everything before it
+#### [day1#every-step-resends] What does each step of a session send to the model?
 
-*Context growth*
+*The dearest session*
 
 - step 1: 3,980 tokens in, none cached
 - step 2: 6,377 tokens in, 3,968 of them cached
 - step 8: 9,441 tokens in, 9,088 cached
 - step 70: 34,823 tokens in, 34,304 cached, after one billed timeout
 
-> **Cost grows faster than steps.** Each prompt holds the earlier ones; half this session's cost came after step 44.
+> **That is context growth.** Each prompt holds everything before it, so cost grows faster than steps: half this session's cost came after step 44.
 
-#### [day1#cache-carries-the-agent] An agent loop is affordable because its prefix is cached
+#### [day1#cache-carries-the-agent] What would the agent's month cost without the prefix cache?
 
-*Cached tokens, again*
+*The dispute agent's month*
 
 | Item | Value |
 | --- | --- |
@@ -229,36 +249,35 @@ The ten dearest sessions of October all belong to the dispute agent; an average 
 
 *Retries*
 
-- The worst session made **95 attempts for 70 steps**; 24 of them were billed timeouts.
+- The dearest session made **95 attempts for 70 steps**; 24 of them were billed timeouts.
 - Immediate retries turn one incident into several times the load.
-- Small in SAR, 1.5% of the agent's month; large in waiting.
+- Small in SAR; large in waiting.
 
-- **What to configure.** Fewer attempts, a growing pause between them, and a circuit breaker that stops calling a provider that keeps failing.
+- **What to configure.** Fewer attempts, a growing pause between them, and a circuit breaker: it stops calling a provider that keeps failing.
 
 #### [day1#four-parts-of-a-session] Split a session's bill into four parts
 
-*Lab 1.2 · the split*
+*The agent's bill*
 
 | Part | What it is | October, SAR | Share |
 | --- | --- | --- | --- |
-| Base | the steps within a budget of 12, at the first step's prompt size | 1,889.66 | 75.1% |
+| Base | steps within a step budget, a limit on steps (here 12), at the first step's prompt size | 1,889.66 | 75.1% |
 | Context growth | input beyond the first step's prompt | 455.25 | 18.1% |
 | Extra steps | steps beyond the budget | 131.78 | 5.2% |
 | Retries | billed attempts that did not succeed | 38.40 | 1.5% |
 
-#### [day1#tool-that-returns-a-year] One tool without paging fills the context for the rest of the session
+#### [day1#tool-that-returns-a-year] Eight ordinary steps cost SAR 7.42. What happened?
 
-*Long contexts*
+*Another dear session*
 
-- In 124 of 3,200 sessions a tool returned a year of itemised bills, again on later calls.
-- Those 4% hold SAR 188 of the SAR 455 of context growth.
-- One reached 436,891 tokens in 8 steps: SAR 7.42.
+- A tool returned a year of itemised bills, again on later calls: the prompt reached 436,891 tokens.
+- The same thing happened in 124 of 3,200 sessions. Those 4% hold SAR 188 of the SAR 455 of context growth.
 
-- **The fix is in the tool.** Return the three bills the dispute names, with a way to ask for more.
+- **The fix is in the tool.** Page its result: return the three bills the dispute names, with a way to ask for more.
 
 #### [day1#three-fixes-sized] Three causes, three fixes, each with its size
 
-*Measure before optimising*
+*What to fix first*
 
 | Cause | Fix | At stake in October |
 | --- | --- | --- |
@@ -305,28 +324,28 @@ Find the ten most expensive sessions and attribute their cost to steps, retries 
 
 Course map: Day 1 of 3, session 3 of 4
 
-#### [day1#allocate-first] Allocate first, then optimise
+#### [day1#allocate-first] Give spend an owner first, then lower it
 
-*Attribution*
-
-- One invoice, five teams: until spend has an owner, nobody has a reason to lower it.
-- An owner is a **team**, an **application** and an **environment**.
-- The gateway is where that is recorded, because every request passes through it.
+*One invoice, five teams*
 
 - **At the operator.** The finance business partner gets one invoice a month and one question: whose is it?
+
+- Until spend has an owner, nobody has a reason to lower it.
+- Attribution gives each request's cost a **team**, an **application** and an **environment**.
+- The gateway records it, because every request passes through it.
 
 #### [day1#keys-and-tags] A key says who is calling; a tag says what for
 
 *Two mechanisms*
 
 - **A gateway key.** Issued to one team, application and environment. Attribution is a join with the key register.
-- **A tag on the request.** Sent by the application: `app=call-summary;caller=billing-agent`. Finer than a key, and only as reliable as the code that sets it.
+- **A tag on the request.** Sent by the application: `app=call-summary;caller=billing-agent`. Finer than a key.
 
-> **Prefer keys.** A request without a key is refused; a tag can be left out, as on 8% of the shared key's requests.
+> **Prefer keys.** A request without a key is refused. A tag is only as reliable as the code that sets it: on one shared key, 8% of requests had none.
 
 #### [day1#shared-key] The register says one team spent SAR 1,157. Three things are inside
 
-*Lab 1.3 · what the register hides*
+*What the register hides*
 
 | On `key-shared-legacy` | Requests | SAR |
 | --- | --- | --- |
@@ -342,13 +361,13 @@ Course map: Day 1 of 3, session 3 of 4
 
 - **Untagged requests** on the shared key: SAR 70.48.
 - **A provider key outside the gateway**: SAR 62.02, on the invoice and in no log.
-- Together **1.6%** of the invoice: small, visible, and somebody's job to shrink.
+- Together, the unallocated spend is **1.6%** of the invoice: small, visible, and somebody's job to shrink.
 
 - **Do not spread it.** Spreading it makes the table add up and removes the reason to fix the tags.
 
-#### [day1#showback-table] The showback table adds up to the invoice
+#### [day1#showback-table] A showback table shows each team its spend, and adds up to the invoice
 
-*Lab 1.3 · the result*
+*Who spent what*
 
 | Item | Value |
 | --- | --- |
@@ -360,24 +379,24 @@ Course map: Day 1 of 3, session 3 of 4
 
 Contact-centre analytics leads because of the node lease, SAR 3,472, not because of the call-summary job's tokens.
 
-#### [day1#showback-before-chargeback] Showback before chargeback
+#### [day1#showback-before-chargeback] Finance wants to bill the teams from this table. When?
 
-*A durable rule*
+*From table to budget*
 
 1. **1 · Showback** each team sees its spend; no money moves
 2. **2 · Corrections** "that is not ours": tags and keys get fixed
-3. **3 · Chargeback** budgets are charged, from a table people trust
+3. **3 · Chargeback** each team's budget is charged, from a table people trust
 
 > **Why the order.** The first tables are wrong in ways only the teams can see.
 
-#### [day1#caller-or-owner] When one application calls another, there is no settled way to split the cost
+#### [day1#caller-or-owner] The dispute agent asks the call-summary job for a summary. Who pays?
 
-*An open question*
+*Shared work*
 
 - **Owner pays.** The call-summary job's team pays for every summary. Simple; it carries other teams' demand.
 - **Caller pays.** The requesting team pays. Fairer on demand; the owner loses a reason to cut cost.
 
-At the operator the rule moves **SAR 46.05** between two teams. State the rule on the table.
+There is no settled answer. At the operator the rule moves **SAR 46.05** between two teams: state the rule on the table.
 
 #### [day1#check-untagged] The untagged 8%
 
@@ -421,12 +440,12 @@ Course map: Day 1 of 3, session 4 of 4
 *Budgets*
 
 - **Soft level.** An alert when spend in the window crosses it. Nothing is refused.
-- **Hard level.** Every later request in the scope is refused until the window ends.
-- **Window and scope.** A day or a month; a key, an application, an environment, a team.
+- **Hard level.** Every later request it covers is refused until the window ends.
+- **Window and scope.** How long it counts, a day or a month; and what it covers: a key, an application, an environment, a team.
 
 > **Use both.** Soft alone is ignored; hard alone is an outage without warning.
 
-#### [day1#scope-decides] One budget for the whole gateway refused the wrong application
+#### [day1#scope-decides] One budget for the whole gateway. Who lost the most requests?
 
 *17 October, replayed*
 
@@ -434,7 +453,7 @@ Course map: Day 1 of 3, session 4 of 4
 - Refused for the rest of the day: **474 requests of the care assistant**, 261 of the agent, 216 of the call-summary job.
 - 229 customers of the care assistant got no answer in its busiest hours.
 
-- **The budget worked.** It stopped the spend; its scope refused everyone.
+- **The budget worked.** It stopped the spend. Its scope refused everyone: give each application its own budget.
 
 #### [day1#levels-from-data] Levels come from the month's data, not from a round number
 
@@ -446,40 +465,40 @@ Course map: Day 1 of 3, session 4 of 4
 | Call-summary job | 28.3 | 32.1 | 70 | 56 |
 | Dispute agent | 79.9 | 106.6 | 165 | 132 |
 
-SAR per day, October without the incident day. Hard at about one and a half times the highest normal day; soft at 80% of hard.
+SAR per day, October without the incident day.
+
+**A starting rule.** Hard: about one and a half times the highest normal day. Soft: 80% of hard.
 
 #### [day1#policy-as-data] The policy is a file you can review, replay and version
 
-*Lab 1.4 · the policy*
+*The policy*
 
 ```json
-// file: policy of the lab's gateway model
+// file: budgets in the lab's gateway model
 {"window": "day",
  "budgets": [
    {"scope": "app", "match": "assistant",     "soft_sar": 48,  "hard_sar": 60},
    {"scope": "app", "match": "call-summary",  "soft_sar": 56,  "hard_sar": 70},
-   {"scope": "app", "match": "billing-agent", "soft_sar": 132, "hard_sar": 165}],
- "rate_limits": [
-   {"scope": "app", "match": "billing-agent", "requests_per_minute": 12}]}
+   {"scope": "app", "match": "billing-agent", "soft_sar": 132, "hard_sar": 165}]}
 ```
 
-#### [day1#hard-limit-trips] With budgets per application the hard limit trips on the agent only
+#### [day1#hard-limit-trips] The same day with a budget for each application
 
-*Lab 1.4 · the result*
+*17 October, replayed again*
 
-- **39 min** from soft alert to hard limit
+- **39 min** from the agent's soft alert to its hard limit
 - **961** agent requests refused, in 28 sessions
 - **0** requests of the care assistant refused
 - **SAR 80** not spent that day
 
 > **A refusal is not free.** 28 customers with a dispute: hand each to a person, and say so.
 
-#### [day1#rate-limit-or-budget] A rate limit acts in a minute; a budget acts in a day
+#### [day1#rate-limit-or-budget] The agent starts to loop. Which control notices first?
 
-*Limits*
+*Two controls*
 
+- **Budget.** SAR per day or month, for the total. It does not notice a burst until the money is gone.
 - **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **2 hours 46 minutes** before the budget ran out.
-- **Budget.** SAR per day or month. For the total. It does not notice a burst until the money is gone.
 
 Cheapest of all: a step budget in the agent ends a loop at step 12.
 
@@ -513,15 +532,15 @@ Set soft and hard budgets per application on the gateway and trip the hard limit
 
 *Day 1 · three things to keep*
 
-- **Cost follows tokens, steps and utilisation.** Four kinds of token, billed failures, sessions that grow, and hours that are paid idle.
-- **Measure before optimising.** Reconcile with the invoice, split the bill into parts, size each fix.
-- **Allocate, then limit.** Keys per application, an unallocated row, showback first, budgets whose scope matches what they protect.
+- **Know what is billed.** Four kinds of token, billed failures, sessions that grow, and hours that are paid idle.
+- **Size before you fix.** Reconcile with the invoice, split the bill into parts, size each fix.
+- **Owners, then limits.** Keys per application, an unallocated row, showback first, budgets whose scope matches what they protect.
 
 #### [day1#next] Route and cache
 
 *Tomorrow*
 
-The quality floor first, in Arabic and English; then the cheapest configuration that keeps it, a router, and two caches measured before they are trusted.
+First the lowest quality the owners accept, in Arabic and in English; then the cheapest way to keep it, measured before it is trusted.
 
 - Optional: a free key for a hosted model, for one step of Lab 2.1. Without it the step uses supplied outputs.
 - Read the 100 tasks of one application in `labs/data/eval/`.
@@ -570,11 +589,11 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 3, session 1 of 4
 
-#### [day2#floor-first] Set the quality floor first, then cut cost
+#### [day2#floor-first] First the lowest quality you accept, then the price
 
 *The order of work*
 
-1. **1 · Floor** the owner states the lowest acceptable pass rate
+1. **1 · Quality floor** the owner states the lowest acceptable pass rate
 2. **2 · Measure** every candidate on your own tasks
 3. **3 · Choose** the cheapest candidate above the floor
 
@@ -584,16 +603,15 @@ Course map: Day 2 of 3, session 1 of 4
 
 *Own-task evaluation*
 
-- **100 labelled tasks per application**, half English, half Arabic.
-- **A grader in code**: the required facts, in the customer's language.
-- **Every candidate on the same tasks**, with tokens and latency recorded.
+- **One task of the care assistant.** كم سعر باقة Data 55 في الشهر وماذا تشمل؟ Must include: 55, 10. Language: Arabic.
 
-- **One task of the care assistant.** كم سعر باقة Data 55 في الشهر وماذا تشمل؟
-  Must include: 55, 10. Language: Arabic.
+- **An evaluation set**: 100 such tasks per application, half English, half Arabic.
+- **A grader in code**: checks facts and language.
+- **Every candidate on the same tasks**, with tokens and latency recorded.
 
 #### [day2#six-configurations] Six configurations on 100 tasks: quality, latency, cost
 
-*Lab 2.1 · the care assistant*
+*The care assistant*
 
 | Tier | Reasoning | Pass rate | Median latency | SAR per task |
 | --- | --- | --- | --- | --- |
@@ -604,9 +622,9 @@ Course map: Day 2 of 3, session 1 of 4
 | `tier-l` | off | 97% | 2.8 s | 0.1020 |
 | `tier-l` | high | 98% | 10.6 s | 0.1347 |
 
-#### [day2#floor-per-language] The small tier passes in English and fails in Arabic
+#### [day2#floor-per-language] The small tier scores 83% on average. What does the average hide?
 
-*The floor holds in each language*
+*Reasoning off*
 
 | Item | Value |
 | --- | --- |
@@ -615,7 +633,7 @@ Course map: Day 2 of 3, session 1 of 4
 | tier-m · English | 96% |
 | tier-m · Arabic | 94% |
 
-Floor: 92% in each language. The average of 83% hides who pays: six in ten of the care assistant's customers write in Arabic.
+The floor is 92% **in each language**: six in ten of the care assistant's customers write in Arabic.
 
 #### [day2#what-reasoning-buys] Reasoning is paid in tokens and seconds: buy it where it helps
 
@@ -624,45 +642,47 @@ Floor: 92% in each language. The average of 83% hides who pays: six in ten of th
 - **The care assistant, a lookup.** Medium tier: 95% to 96%, one task, for 30% more cost and 1.8 s to 6.7 s.
 - **The dispute agent, a decision in steps.** Medium tier: 76% to 91%. Without reasoning, no tier reaches the floor of 90%.
 
-#### [day2#three-applications-three-answers] Three applications, three different answers
+#### [day2#three-applications-three-answers] Which application runs on a tier it does not need?
 
 *The results table*
 
 | Application | Runs on | Cheapest above the floor | Finding |
 | --- | --- | --- | --- |
-| Care assistant | tier-m, off | tier-m, off | right-sized; routing is next |
+| Care assistant | tier-m, off | tier-m, off | unchanged |
 | Call-summary job | tier-m, off | tier-s, off: 94%, SAR 0.0067 a task | 79% cheaper per task at the floor |
 | Dispute agent | tier-l, high | tier-m, high: 91%, SAR 0.21 a task | at the floor: not settled |
 
-#### [day2#trim-then-retest] A shorter prompt ships only after the evaluation passes in each language
+#### [day2#trim-then-retest] Prompt trimming cuts text to pay for fewer tokens. Which cut would you ship?
 
-*Lab 2.1 · step 4*
+*The same work, fewer tokens*
 
 | The care assistant's prompt, medium tier | Input tokens | English | Arabic |
 | --- | --- | --- | --- |
 | Full | 7,862 | 96% | 94% |
 | Duplicated rules removed | −23% | 96% | 94% |
-| Three sections, chosen from English logs | −63% | 96% | 82% |
+| Only three sections kept | −63% | 96% | 82% |
 
-#### [day2#what-to-trim] Cut text paid at the full price; keep what one language needs
+A shorter prompt ships only after the evaluation passes in each language.
 
-*Prompt trimming*
+#### [day2#what-to-trim] What would you cut from a long prompt?
+
+*Choosing the cut*
 
 - **Cut first.** Repeated rules, sections no task cites, history the question does not use.
 - **Test before cutting.** Examples only one language relies on; text the cache already makes cheap.
 
-#### [day2#one-task-is-two-points] With 50 tasks per language, one task is two points
+#### [day2#one-task-is-two-points] One configuration scores 94%, another 92%. Which is better?
 
 *How much a table can say*
 
-- 94% and 92% differ by **one task**. Do not rank on that.
+- With 50 tasks per language they differ by **one task**. Do not rank on that.
 - A configuration on the floor has passed once, on this sample.
 
 - **Report it this way.** "45 of 50, floor 46" is harder to misread than "90%".
 
 #### [day2#check-the-recording] Supplied outputs are a recording: check a sample of it live
 
-*Lab 2.1 · step 5*
+*Recorded outputs*
 
 1. **1 · Sample** ten tasks, five per language
 2. **2 · Rerun** the same prompt, live
@@ -710,48 +730,48 @@ Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#not-every-request] Most requests do not need the tier that the hardest ones need
 
-*Routing*
+*Small or medium*
 
 - **5x** the price of tier-m over tier-s
 - **46 of 50** English tasks the small tier gets right
-- **37 of 50** Arabic tasks it answers right
+- **37 of 50** Arabic tasks it gets right
 
 A router sends each request to the cheapest tier that can do it.
 
 #### [day2#three-kinds-of-router] Three ways to decide where a request goes
 
-*Tiers, cascades and learned routers*
+*Who decides*
 
 - **A rule before the call.** By language, application or intent. As good as the measurement behind it.
-- **A cascade.** Try the cheap tier, check, escalate on failure. Pays twice for escalations.
+- **A cascade.** Try the cheap tier and check; on failure, escalate to the dearer one. Pays twice for those.
 - **A learned router.** A small model predicts whether the cheap tier will do. Needs its own evaluation.
-
-Lab 2.2 builds the first two. All are judged by cost per successful outcome.
 
 #### [day2#check-without-label] In production nobody tells the router that an answer was wrong
 
-*The quality check of a cascade*
+*The check inside a cascade*
 
-- **What a check can see.** An error, an empty answer, the wrong language, a hedge, a broken schema.
+- **What a check can see.** An error, an empty answer, the wrong language, a hedge, a broken format.
 - **What it cannot see.** A fluent answer, in the right language, with the wrong fee.
 
 > **Measure the check too.** On labelled tasks: failures caught, failures let through, right answers rejected.
 
-#### [day2#what-the-check-misses] The check catches the visible failures; in Arabic most are not visible
+#### [day2#what-the-check-misses] How many of the small tier's failures does the check catch?
 
-*Lab 2.2 · the check, measured*
+*The check, measured*
 
-| Failures of the small tier | English | Arabic |
+| Answers of the small tier | English | Arabic |
 | --- | --- | --- |
-| Caught by the check, escalated | 2 | 5 |
-| Let through: confident and wrong | 2 | 8 |
-| Right answers rejected | 0 | 0 |
+| Wrong and caught, so escalated | 2 | 5 |
+| Wrong and let through | 2 | 8 |
+| Right but rejected | 0 | 0 |
 
 A plain cascade ends at 48 of 50 in English and **42 of 50 in Arabic**: below the floor.
 
-#### [day2#cost-per-successful-outcome] Failed first attempts are paid: divide all spend by the successes
+#### [day2#cost-per-successful-outcome] Which single number compares two routers fairly?
 
 *The number to choose by*
+
+Cost per successful outcome: every attempt is paid, and only right answers count.
 
 ```python
 # file: cost per successful outcome
@@ -762,28 +782,29 @@ cost_per_successful_outcome = spend / successes
 
 > **Two ways to fool yourself.** Counting only the final attempt flatters a cascade; dividing by requests flatters a tier that is cheap and wrong.
 
-#### [day2#router-results] The router that keeps both floors costs 38% less per success
+#### [day2#router-results] Four policies: which one would you ship?
 
-*Lab 2.2 · the result*
+*Floor: 92% in each language*
 
-| Policy | English | Arabic | SAR per success | Floor |
+| Policy | English | Arabic | Floor | SAR per success |
 | --- | --- | --- | --- | --- |
-| Always tier-s | 92% | 74% | 0.0060 | fails |
-| Always tier-m | 96% | 94% | 0.0271 | holds |
-| Cascade, s then m | 96% | 84% | 0.0075 | fails |
-| Cascade for English, Arabic direct to m | 96% | 94% | 0.0167 | holds |
+| Always tier-s | 92% | 74% | fails | 0.0060 |
+| Always tier-m | 96% | 94% | holds | 0.0271 |
+| Cascade, s then m | 96% | 84% | fails | 0.0075 |
+| Cascade for English, Arabic direct to m | 96% | 94% | holds | 0.0167 |
 
 100 tasks, half in each language; supplied outputs.
 
-#### [day2#judge-the-routed-traffic] Judge a router on the traffic it sends to the cheap tier
+The last policy keeps both floors at 38% less per success than tier-m alone.
 
-*Lab 2.2 · after the router*
+#### [day2#judge-the-routed-traffic] The small tier scores 83% and the floor is 92%. May the router use it?
+
+*After the router*
 
 - **83%** the small tier on all 100 tasks
-- **46 of 48** answers the router keeps on it, all English
-- **92%** the floor
+- **46 of 48** right, of the answers the router keeps on it, all English
 
-The average includes requests the router never sends there. Grade a monthly sample of the kept answers, by language.
+Judge a router on the traffic it keeps on the cheap tier, not on that tier's average. Grade a monthly sample of it, by language.
 
 #### [day2#fallback-is-not-escalation] A fallback answers an outage; an escalation answers a doubt
 
@@ -792,16 +813,16 @@ The average includes requests the router never sends there. Grade a monthly samp
 - **Fallback.** The first model errored after its retries; the gateway calls another. Protects availability.
 - **Escalation.** The check rejected the answer; the router calls a stronger tier. Protects quality.
 
-- A fallback target must pass the same floor, or an outage becomes a quality incident.
+A fallback target must pass the same floor, or an outage becomes a quality incident.
 
-#### [day2#switching-costs-cache] A cache belongs to one model: a switch in mid-conversation starts cold
+#### [day2#switching-costs-cache] A cache belongs to one model. What does a switch in mid-conversation cost?
 
-*Cache cost of switching models*
+*Switching models*
 
-- **0.0047** SAR, a turn on tier-m with a warm cache
+- **0.0047** SAR, a turn on tier-m with its prompt cached
 - **0.0247** SAR, the same turn right after a switch
 
-- The new tier has never seen the prompt: **5.3 times** a warm turn.
+- The new tier has never seen the prompt: **5.3 times** a cached turn.
 - Route a conversation once, at its start.
 
 #### [day2#check-cascade-cost] What the cascade costs
@@ -845,7 +866,7 @@ Course map: Day 2 of 3, session 3 of 4
 
 *The care assistant in October*
 
-| Part of the prompt | Tokens |
+| Part of the prompt, in order | Tokens |
 | --- | --- |
 | Clock | 14 |
 | Customer profile | 27 |
@@ -854,7 +875,6 @@ Course map: Day 2 of 3, session 3 of 4
 | History and question | 13 and up |
 
 - 99% of the prompt is the same for every customer.
-- The log shows **0** cached tokens for the care assistant.
 
 #### [day2#how-a-prefix-cache-matches] A prompt is reused only as far as it is identical from its first token
 
@@ -864,18 +884,18 @@ Course map: Day 2 of 3, session 3 of 4
 - **A minimum, in steps.** One provider caches from 1,024 tokens, in steps of 128.
 - **For minutes.** An unused entry expires after about 5 minutes; a use refreshes it.
 
-#### [day2#three-breakers] Three things break the shared prefix, and one is invisible in the template
+#### [day2#three-breakers] Up to which token are their two prompts equal?
 
-*Lab 2.3 · the diagnosis*
+*Two customers, seconds apart*
 
-| Layout | Two prompts are equal up to token | What differs there |
+| Layout | Equal up to token | What differs there |
 | --- | --- | --- |
 | Today | 13 | a clock with seconds in the first line |
 | Clock moved to the end | 2 | the customer's profile |
 | Profile after the policies | 1,597 | the policy sections, in another order each time |
 | Policy sections sorted | 8,301 | the two customers' profiles |
 
-#### [day2#stable-first] Stable first, variable last
+#### [day2#stable-first] The same words in another order. Where does the history go?
 
 *Prompt layout*
 
@@ -883,38 +903,36 @@ Course map: Day 2 of 3, session 3 of 4
 2. **2 · Same in a conversation** profile, then history
 3. **3 · New each request** the question, then the clock
 
-> **History is a prefix too:** turn 2 extends turn 1.
+> **Stable first, variable last.** History is a prefix too: turn 2 extends turn 1.
 
-#### [day2#before-and-after] The same words in another order: 82% cheaper and first token sooner
+#### [day2#before-and-after] What does the new order save?
 
-*Lab 2.3 · the result*
+*2,219 requests of two busy hours, replayed*
 
 - **0 → 98%** of input tokens read from the cache
-- **60.19** SAR for two busy hours before
-- **10.73** SAR after
-- **-47%** median time to first token, 578 to 307 ms
+- **60.19** SAR for the two hours before
+- **10.73** SAR after: 82% less
+- **-47%** median time to first token, the wait until an answer starts: 578 to 307 ms
 
-2,219 replayed requests of two evening hours.
+#### [day2#first-token-or-last] The answer starts 47% sooner. Does it also end 47% sooner?
 
-#### [day2#first-token-or-last] Streaming moves the first token, not the last one, and not the bill
-
-*Streaming and time to first token*
+*Two waiting times*
 
 | Median, two busy hours | First token | Whole answer |
 | --- | --- | --- |
 | Before the new layout | 578 ms | 1,714 ms |
 | After | 307 ms | 1,441 ms |
 
-Every output token is still generated and billed: about 7 ms each.
+Streaming shows each token as it is written. It brings forward the first words, not the last, nor the bill.
 
-#### [day2#which-time-to-promise] A chat promises the first token; a summary promises the whole answer
+#### [day2#which-time-to-promise] A latency objective is the wait you promise. Which wait, for each of these?
 
-*Choosing the objective*
+*Choosing what to promise*
 
-- **The care assistant, streamed.** The objective is time to first token. A cached prefix shortens it; a shorter answer does not.
-- **The call-summary job, read whole.** The objective is total time. Fewer output tokens shorten it; streaming does not.
+- **The care assistant's chat.** Time to first token. A cached prefix shortens it; a shorter answer does not.
+- **The call-summary job.** Total time: it is read whole. Fewer output tokens shorten it; streaming does not.
 
-#### [day2#when-caching-loses] A cache pays when entries are reused before they expire
+#### [day2#when-caching-loses] At night requests come minutes apart. Does the cache still pay?
 
 *The limits of the result*
 
@@ -924,7 +942,9 @@ Every output token is still generated and billed: about 7 ms each.
 | 5-minute entries, writes at 1.25 times input | 16% | 1.297 |
 | One-hour entries, writes at 2 times input | 98% | 0.282 |
 
-> **Do not multiply the peak by the month.** At night entries expire unread; with a write premium the cache costs more than none.
+Hit rate: the share of requests that find something in the cache.
+
+> **Do not multiply the peak by the month.** A cache pays only when entries are reused before they expire.
 
 #### [day2#check-prefix] The template looks right
 
@@ -967,15 +987,15 @@ Course map: Day 2 of 3, session 4 of 4
 
 *The other kind of cache*
 
-- **Prefix cache.** At the provider. The model still answers; it cannot return a wrong answer.
+- **Prefix cache.** At the provider. The model still answers every question.
 - **Exact response cache.** The same question, word for word, gets the stored answer.
-- **Semantic response cache.** A question close enough to a stored one, by a similarity threshold, gets its answer.
+- **Semantic cache.** So does a close question. It compares embeddings, texts turned into numbers; a similarity threshold says how close.
 
 > **A new failure.** An answer that was right for another question, day or customer.
 
-#### [day2#hits-and-wrong-answers] A hit rate is half of a measurement
+#### [day2#hits-and-wrong-answers] Four caches: which would you switch on?
 
-*Lab 2.4 · a cache with no scope*
+*2,400 labelled questions over a month*
 
 | Cache | Hit rate | Wrong answers, of all questions | Another customer's answer |
 | --- | --- | --- | --- |
@@ -984,30 +1004,28 @@ Course map: Day 2 of 3, session 4 of 4
 | Semantic, threshold 0.90 | 54.8% | 25.2% | 490 |
 | Semantic, threshold 0.95 | 45.5% | 20.7% | 490 |
 
-2,400 labelled questions to the care assistant over a month.
+#### [day2#close-is-not-same] Would you serve this answer?
 
-#### [day2#close-is-not-same] Two questions that differ in the one word that matters
-
-*What a wrong hit looks like*
+*One hit at threshold 0.80*
 
 **Asked:** بعد الانتقال والهاتف الثابت في القرية: لا توجد بيانات. ماذا أفعل؟
 
-**Served from the cache (weak example):** The answer stored for: بعد الانتقال والهاتف الثابت في القرية: رمز الخطأ 31. ماذا أفعل؟
+**Served from the cache:** The answer stored for: بعد الانتقال والهاتف الثابت في القرية: رمز الخطأ 31. ماذا أفعل؟
 
-"No data" and "error code 31" are close enough at 0.80.
+No. One asks about "no data", the other about "error code 31": close in wording, and the words that differ decide the answer.
 
-#### [day2#isolation-is-not-a-threshold] No threshold stops one customer's answer reaching another
+#### [day2#isolation-is-not-a-threshold] At every threshold 490 answers reached another customer. Why?
 
-*Isolation between customers*
+*The column that did not move*
 
-- "What is my current balance?" from two customers is the **same question**: similarity 1.
-- The **data** differs: 490 answers crossed at every threshold.
+- "What is my current balance?" from two customers is the **same question**: similarity 1. Only the **data** differs.
+- Keeping customers apart is isolation; no threshold gives it.
 
-- **This is a disclosure.** A balance shown to the wrong person is personal data disclosed: an incident for the data protection officer, not a quality metric.
+- **This is a disclosure.** A balance shown to the wrong person goes to the data protection officer, not to a quality report.
 
-#### [day2#scope-the-entries] Scope every entry by whose data produced it, and test that nothing crosses
+#### [day2#scope-the-entries] Scope every stored answer by whose data produced it, and test that nothing crosses
 
-*Lab 2.4 · the fix and its test*
+*The fix and its test*
 
 ```python
 # file: Lab 2.4
@@ -1018,28 +1036,28 @@ def test_no_answer_crosses_customers(served):
     assert served.crossed.sum() == 0
 ```
 
-- An answer that read the account lives in that customer's partition.
+- An answer that read the account stays in that customer's part of the cache.
 - The test needs no labels: it fails unscoped and passes scoped.
 
-#### [day2#choose-the-threshold] With isolation fixed, the threshold trades hits for wrong answers
+#### [day2#choose-the-threshold] The owner allows at most 1% wrong answers. Which threshold?
 
-*Lab 2.4 · the scoped cache*
+*The scoped cache: nothing crosses now*
 
-| Scoped cache, threshold | Hit rate | Wrong answers, of all questions | Crossed |
-| --- | --- | --- | --- |
-| 0.80 | 54.7% | 21.8% | 0 |
-| 0.90 | 34.6% | 4.8% | 0 |
-| 0.95 | 25.4% | 0.3% | 0 |
+| Scoped cache, threshold | Hit rate | Wrong answers, of all questions |
+| --- | --- | --- |
+| 0.80 | 54.7% | 21.8% |
+| 0.90 | 34.6% | 4.8% |
+| 0.95 | 25.4% | 0.3% |
 
-At most 1% wrong allowed: 0.95, a quarter of questions served without the model.
+0.95: a quarter of the questions served without the model. The threshold trades hits for wrong answers.
 
-#### [day2#stale-answers] A cached answer is right until the world changes
+#### [day2#stale-answers] A plan's price changes today. What does the cache answer?
 
-*Staleness*
+*Day 15*
 
-- A plan's price changed on day 15; the cache served the **old price twice** after it.
+- It served the **old price twice**: a stale answer, right until the world changed.
 - A 3-day lifetime removes both and cuts hits from 25.4% to **8.9%**.
-- Better: tag each entry with the plan sheet's version; a new version drops those entries at once.
+- Better: tag each answer with the plan sheet's version; a new version drops the old ones at once.
 
 - **Ask of any cache.** Whose data is in it? How long is it true? What tells it the truth changed?
 
@@ -1050,7 +1068,7 @@ At most 1% wrong allowed: 0.95, a quarter of questions served without the model.
 **Question:** A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?
 
 - A. Agreed: at 0.97 only near-identical questions match
-- B. It will not help: partition entries by customer when the answer used account data, and test it
+- B. It will not help: keep answers that used account data apart by customer, and test it
 - C. Use a stronger embedding model so the two questions separate
 - D. Give the entries a lifetime of one hour
 
@@ -1073,14 +1091,14 @@ Add a semantic cache to the care assistant, measure hit and wrong-answer rates a
 *Day 2 · three things to keep*
 
 - **The floor first, per language.** Own tasks, counts beside percentages; every prompt change retested.
-- **Cost per successful outcome.** Every attempt is paid; a router is judged on the traffic it keeps.
+- **Pay per right answer.** Every attempt is paid; a router is judged on the traffic it keeps.
 - **Measure a cache before trusting it.** Layout for a prefix cache; wrong answers, isolation and staleness for a response cache.
 
 #### [day2#next] Host, place and buy
 
 *Tomorrow*
 
-Data placement before any price; then utilisation, a batch tier, the cost of a resolved dispute, and where twelve small models run.
+Where data may be processed, before any price; then a server of your own, work that can wait, and the cost of a resolved dispute.
 
 - Read `labs/data/hosting/classification_register.csv`: six rows.
 - Pick one saving from today you would defend to a finance partner, with its risk.
@@ -1141,33 +1159,33 @@ Course map: Day 3 of 3, session 1 of 4
 | Bills and payments | Dispute agent | Restricted | in-Kingdom, or outside if assessed | not approved |
 | Dispute decisions | Dispute agent | Restricted | in-Kingdom only | - |
 
-The data protection officer's register; synthetic, like the whole case.
+> **Recap.** Data classification labels a dataset by the harm its disclosure would do.
 
-#### [day3#what-the-register-rules-out] October's placement of two applications is not allowed
+#### [day3#what-the-register-rules-out] Which applications may use the global region, outside the Kingdom?
 
-*Reading the register against the log*
+*The register against the log*
 
 - **Care assistant.** Either region: its transfer assessment is approved.
 - **Call-summary job.** In-Kingdom only; in October, the global region.
 - **Dispute agent.** In-Kingdom only; in October, the global region.
 
-> **A cost review can raise a cost.** The in-Kingdom region costs 30% more: moving the dispute agent adds about SAR 755 a month, and is not optional.
+> **A cost review can raise a cost.** The in-Kingdom region costs 30% more: about SAR 755 a month for the dispute agent, and not optional.
 
-#### [day3#a-node-bills-hours] A leased accelerator bills hours, used or idle
+#### [day3#a-node-bills-hours] Self-hosting runs the model on your own or a leased server, and pays by the hour
 
-*Self-hosting*
+*A server of your own*
 
-- **14.00** SAR an hour, on demand
-- **8.33** SAR an hour, reserved for the month (SAR 6,200)
+- **14.00** SAR an hour on demand: leased when needed
+- **8.33** SAR an hour reserved: the whole month paid, SAR 6,200
 - **3.36** SAR an hour of operations (SAR 2,500 a month)
 
-Synthetic prices of the case. An API bills tokens; a node bills time, divided over the requests it serves.
+Synthetic prices of the case.
 
-#### [day3#commit-or-on-demand] A commitment is paid every month; on-demand hours only when leased
+#### [day3#commit-or-on-demand] Which workload should commit for twelve months?
 
-*Committed capacity*
+*Another team's nodes*
 
-Another team: SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commitment.
+On demand: SAR 20 an hour. With a commitment: SAR 8,400 every month of the term, used or not.
 
 | Workload | Leased hours, last six months | Lowest | Average |
 | --- | --- | --- | --- |
@@ -1175,11 +1193,9 @@ Another team: SAR 20 an hour on demand, or SAR 8,400 a month on a 12-month commi
 | B · evaluation runs | 610, 150, 520, 90, 380, 330 | 90 | 347 |
 | C · a model being retired | 560, 510, 455, 430, 390, 350 | 350 | 449 |
 
-Which one should commit for twelve months?
+#### [day3#commitment-break-even] Break-even is the point where both prices cost the same
 
-#### [day3#commitment-break-even] Commit when every month of the term stays above break-even
-
-*The break-even calculation*
+*The calculation*
 
 ```python
 # file: commitment against on demand
@@ -1189,13 +1205,13 @@ break_even_hours = commitment_per_month / on_demand_per_hour
 
 - **A:** lowest month 470. Commit: six months cost SAR 50,400, not 58,580.
 - **B:** four months under 420. On demand.
-- **C:** falling to 350. On demand: SAR 8,400 a month for SAR 7,000 of hours.
+- **C:** falling to 350. On demand.
 
-> **Commit the hours you are sure of** for the whole term; buy the peaks on demand.
+> **Commit the hours you are sure of** in every month of the term; buy the peaks on demand.
 
-#### [day3#capacity-at-the-objective] Capacity is what the node serves within the latency objective
+#### [day3#capacity-at-the-objective] The owner wants 95% of summaries within 20 seconds. How many can the node serve?
 
-*The throughput benchmark*
+*The load test*
 
 | Concurrent requests | Requests a minute | 95th percentile latency |
 | --- | --- | --- |
@@ -1205,11 +1221,13 @@ break_even_hours = commitment_per_month / on_demand_per_hour
 | 32 | 84.0 | 26.0 s |
 | 64 | 96.0 | 48.0 s |
 
-Objective: 95% within 20 seconds, so **3,600 an hour**. A nightly job with no objective can take 5,760.
+Concurrent requests: in progress at the same time. 95th percentile: 95 of 100 requests are at least this fast.
 
-#### [day3#cost-against-utilisation] Cost per request falls with utilisation, and only with utilisation
+60 a minute: **3,600 an hour**. With no objective, 5,760.
 
-*Lab 3.1 · step 2*
+#### [day3#cost-against-utilisation] Utilisation is the share of that capacity in use. What does it do to the cost?
+
+*The node's price per request*
 
 ```python
 # file: self-hosted cost per request, in SAR
@@ -1226,11 +1244,11 @@ cost_per_request = hourly_cost / served
 | 50% | 0.0065 |
 | 90% | 0.0036 |
 
-Reserved node with operations: SAR 11.69 an hour. The same summary by API, in-Kingdom: 0.0434 medium, 0.0087 small.
+The same summary by API, in-Kingdom: 0.0434 medium, 0.0087 small.
 
-#### [day3#break-even] Break-even depends on which API price the node has to beat
+#### [day3#break-even] Which of these prices must the node beat?
 
-*Lab 3.1 · step 3*
+*The node against the API*
 
 | Against | Break-even utilisation | Summaries a month needed | Times today's volume |
 | --- | --- | --- | --- |
@@ -1239,35 +1257,35 @@ Reserved node with operations: SAR 11.69 an hour. The same summary by API, in-Ki
 | Small tier, global | 48.6% | 1,302,000 | 51.9 |
 | Small tier, in-Kingdom | 37.4% | 1,002,000 | 39.9 |
 
-> **Compare with the right alternative.** The small tier passed the call-summary job's floor: the node must beat it, at forty times today's volume.
+> **The cheapest allowed one that holds the floor:** small tier, in-Kingdom. That takes forty times today's volume.
 
-#### [day3#summary-four-options] Four options for the call-summary job: placement, floor, then price
+#### [day3#summary-four-options] Four options: which one, and at what risk?
 
-*Lab 3.1 · step 4*
+*The call-summary job*
 
-| Option | SAR a month | Weaker language | Placement allowed |
+| Option | Placement allowed | Weaker language | SAR a month |
 | --- | --- | --- | --- |
-| API, medium tier, global (October) | 838 | 96% | no |
-| API, medium tier, in-Kingdom | 1,090 | 96% | yes |
-| API, small tier, in-Kingdom | 218 | 92% | yes |
-| Self-hosted, reserved node with operations | 8,700 | 94% | yes |
+| API, medium tier, global (October) | no | 96% | 838 |
+| API, medium tier, in-Kingdom | yes | 96% | 1,090 |
+| API, small tier, in-Kingdom | yes | 92% | 218 |
+| Self-hosted, reserved node with operations | yes | 94% | 8,700 |
 
-Recommended: the small tier, in-Kingdom, SAR 218 a month, exactly at the floor in Arabic.
+The small tier, in-Kingdom: SAR 218, exactly at the floor in Arabic.
 
-#### [day3#when-to-host-anyway] Three reasons to host that the chart misses, and three costs
+#### [day3#when-to-host-anyway] When would you host a model although the API is cheaper?
 
-*Beyond the break-even*
+*Beyond the price*
 
-- **Reasons.** Data no outside processor may see; a latency or availability need; steady volume near capacity.
-- **Costs.** The open model must pass the floor in both languages; someone runs it; releases reopen the comparison.
+- **Reasons.** Data no outside processor may see; a latency or availability need.
+- **What it also costs.** The self-hosted model must pass the floor in both languages; someone runs it.
 
-> **Write the conditions down.** "API today; revisit at 200,000 summaries a month" is a recommendation.
+> **Write the conditions down.** "API today; revisit at a million summaries a month."
 
 #### [day3#check-break-even] A node at 15%
 
 *Checkpoint*
 
-**Question:** A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?
+**Question:** A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that also holds the floor. What do you recommend?
 
 - A. Keep the node: it is above its break-even
 - B. Lease a second node to bring the cost per request down
@@ -1300,37 +1318,39 @@ Fill a cost model for serving an open-weight model and find break-even utilisati
 
 Course map: Day 3 of 3, session 2 of 4
 
-#### [day3#work-that-can-wait] Work that can wait costs half
+#### [day3#work-that-can-wait] A batch tier sells the same answers for less, if you can wait
 
-*Batch tiers*
+*Work that can wait*
 
 - You submit a file of requests; the provider answers when it has capacity.
 - Large providers' published terms: **half the price**, results **within 24 hours**.
-- No streaming: each request stands alone, matched to its answer by an identifier.
+- No streaming: each answer is matched to its request by an identifier.
 
-- **At the operator.** The call-summary job summarises ended calls; nobody waits. It has always run on the interactive tier.
+- **At the operator.** The call-summary job: nobody waits for it. It has always run on the interactive tier, which answers at once.
 
-#### [day3#the-month-on-batch] The same month on the batch tier: half, and no failed attempts
+#### [day3#the-month-on-batch] The same month on the batch tier: is the saving exactly half?
 
-*Lab 3.2 · steps 1 and 2*
+*October's call summaries, in-Kingdom*
 
-- **1,132** SAR, 26,000 calls, interactive tier, in-Kingdom
+- **1,132** SAR, 26,000 calls on the interactive tier
 - **561** SAR, the same calls on the batch tier
 - **546** failed interactive attempts that were billed: SAR 10
 
-#### [day3#within-24-hours] The promise is a ceiling; what you plan with is a distribution
+#### [day3#within-24-hours] The provider promises "within 24 hours". What do you plan with?
 
-*What "within 24 hours" means*
+*When a batch comes back*
 
 - **38 min** median completion of a batch
 - **2 h 43** 95th percentile
 - **6 h 49** the longest of the month
 
-> **What goes wrong.** One test batch finishes in half an hour and becomes the promise; one in twenty takes five times as long.
+Plan with the 95th percentile. One quick test batch is not a promise.
 
 #### [day3#turnaround] Turnaround is the wait to submit plus the completion time
 
-*Lab 3.2 · step 3*
+*What the business waits for*
+
+The need: each summary in the customer's record within 12 hours.
 
 | Submission schedule | Median | 95th percentile | Within 12 hours |
 | --- | --- | --- | --- |
@@ -1338,27 +1358,27 @@ Course map: Day 3 of 3, session 2 of 4
 | Every 4 hours | 2.6 h | 4.6 h | 100% |
 | Once a day | 11.1 h | 15.9 h | 58% |
 
-The need: a summary in the customer's record within 12 hours. The price is the same for all three.
+Every 4 hours is enough. All three cost the same.
 
-#### [day3#what-cannot-wait] Split the workload: 8% of the calls cannot wait
+#### [day3#what-cannot-wait] Some calls cannot wait. How much of the saving is left?
 
-*Lab 3.2 · step 4*
+*Two kinds of call*
 
 1. **Urgent · 7.8%** complaints flagged for a call back: interactive tier
 2. **The rest · 92.2%** batch tier, submitted every 4 hours
 3. **SAR 605 a month** 47% less than interactive, every summary on time
 
-> **The headline discount is a ceiling:** the saving is the discount times the share that can wait.
+> **The saving is the discount times the share that can wait.**
 
-#### [day3#stacking-discounts] Discounts stack only on the tokens they both touch
+#### [day3#stacking-discounts] The call summaries are batched. What does a prefix cache add?
 
-*Lab 3.2 · stretch*
+*Two discounts on one job*
 
-- Batch halves every token; a cached prefix only the **stable input**.
-- The call-summary job's stable part, its instructions, is **10% of a prompt**; the transcript never repeats.
+- The instructions are the only stable part: **10% of a prompt**. The transcript never repeats.
 - Batch plus cache: **7.8% more** off the batch price.
+- Discounts stack only on the tokens both touch.
 
-- **Compare with the care assistant.** Nearly all of the care assistant's prompt is stable: the layout saved 82%.
+- **The care assistant.** Nearly all its prompt is stable: the layout saved 82%.
 
 #### [day3#batch-in-operation] A batch job needs the same controls as an interactive one
 
@@ -1405,19 +1425,19 @@ Move the call-summary job to a batch tier and recompute cost and turnaround unde
 
 Course map: Day 3 of 3, session 3 of 4
 
-#### [day3#three-denominators] The same money over three denominators tells three stories
+#### [day3#three-denominators] The same money, divided by three different things
 
-*The unit that decides*
+*The dispute agent*
 
 - **0.11** SAR per request of the dispute agent
 - **0.79** SAR per session
 - **1.05** SAR per dispute resolved correctly
 
-The dispute agent's owner, the billing operations lead, buys correct resolutions, not requests. The unit is the outcome the business wanted.
+Its owner buys correct resolutions. That outcome gives the unit cost: spend divided by what the business wanted.
 
-#### [day3#what-did-not-join] Cost and outcomes live in two systems that never join completely
+#### [day3#what-did-not-join] Cost is in one system and outcomes in another. How many rows match?
 
-*Lab 3.3 · step 1*
+*Two systems*
 
 | Rows | Count |
 | --- | --- |
@@ -1427,13 +1447,12 @@ The dispute agent's owner, the billing operations lead, buys correct resolutions
 | Sessions without an outcome | 124 |
 | Outcomes without a session | 60 |
 
-- The 124 unreviewed sessions were paid: **SAR 85.82**.
-- Cost in, outcome out looks worse; both out looks better.
+- The 124 sessions were paid: **SAR 85.82**. Keeping that cost looks worse; dropping it looks better.
 - Choose one, say which, show the other.
 
-#### [day3#two-configurations] On the invoice, configuration B resolves a dispute for a third of the price
+#### [day3#two-configurations] A or B: which one would you give every dispute?
 
-*Lab 3.3 · step 3*
+*Two configurations in production*
 
 | Configuration | Sessions | SAR per session | Resolved correctly | SAR per resolved dispute |
 | --- | --- | --- | --- | --- |
@@ -1442,9 +1461,9 @@ The dispute agent's owner, the billing operations lead, buys correct resolutions
 
 Same period: from B's first day, incident day excluded.
 
-#### [day3#the-floor-in-production] B resolves fewer disputes, escalates twice as many and gets more wrong
+#### [day3#the-floor-in-production] The owner allows 6% of resolved disputes to be wrong. Who holds it?
 
-*The quality floor, in production*
+*What happened to the customers*
 
 | Item | Value |
 | --- | --- |
@@ -1453,19 +1472,19 @@ Same period: from B's first day, incident day excluded.
 | A · wrong, of those it resolved | 5.1% |
 | B · wrong, of those it resolved | 10.5% |
 
-The owner's floor: at most 6% of resolved disputes wrong. A holds it; B does not.
+A holds the floor; B does not, and hands twice as many disputes to people.
 
-#### [day3#the-people-in-the-cost] With the people who handle failures, the cheaper configuration costs twice as much
+#### [day3#the-people-in-the-cost] Put the people's work in the cost: A or B?
 
-*Lab 3.3 · step 4*
+*Who finishes the failures*
+
+- **What a failure costs.** An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.
 
 | Per resolved dispute | A | B |
 | --- | --- | --- |
 | Model cost, SAR | 1.13 | 0.37 |
 | With escalations and rework, SAR | 6.99 | 14.86 |
 | The model's share of the total | 16% | 2% |
-
-- **What a failure costs.** An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.
 
 > **A review that stops at the invoice recommends B**, and doubles another team's cost.
 
@@ -1475,9 +1494,9 @@ The owner's floor: at most 6% of resolved disputes wrong. A holds it; B does not
 
 | Application | A request is | The outcome is | Who records it |
 | --- | --- | --- | --- |
-| Care assistant | one answer | a conversation closed without an agent | the contact centre |
-| Call-summary job | one summary | a summary used unedited | the record tool |
 | Dispute agent | one step | a dispute resolved correctly | the billing review |
+| Care assistant | one answer | a conversation closed without a person | the contact centre |
+| Call-summary job | one summary | a summary used unedited | the record tool |
 
 > **No outcome recorded, no unit cost:** then the first recommendation is to record it.
 
@@ -1522,68 +1541,72 @@ Course map: Day 3 of 3, session 4 of 4
 
 *The data science platform*
 
+A language identifier, an embedding model, an intent classifier, fraud and churn scores: each got an instance, a leased server, when it shipped.
+
 - **21,427** SAR a month, twelve instances on demand
 - **2.1%** busy, on average
 - **24%** the busiest model in its busiest hour
 
-A language identifier, an embedding model, an intent classifier, fraud and churn scores: each got an instance when it shipped.
+#### [day3#requirement-first] Which of these models needs an accelerator?
 
-#### [day3#requirement-first] The latency objective picks the hardware, not the habit
+*Processor (CPU) or accelerator*
 
-*Processor or accelerator*
-
-| Model | Objective | Processor | Accelerator | Place |
+| Model | Objective | Accelerator | Processor | Place |
 | --- | --- | --- | --- | --- |
-| Churn score, boosted trees | 200 ms | 9 ms | 8 ms | processor |
-| Intent classifier, small encoder | 100 ms | 22 ms | 6 ms | processor |
-| Abuse filter, encoder | 40 ms | 65 ms | 5 ms | accelerator |
-| Passage reranker | 80 ms | 310 ms | 24 ms | accelerator |
+| Churn score | 200 ms | 8 ms | 9 ms | processor |
+| Intent classifier | 100 ms | 6 ms | 22 ms | processor |
+| Abuse filter | 40 ms | 5 ms | 65 ms | accelerator |
+| Reranker: orders search results | 80 ms | 24 ms | 310 ms | accelerator |
 
-Synthetic benchmark: 95th percentile, one request at a time. Nine of twelve meet their objective on a processor; size each as in AE-205.
+95th percentile, one request at a time; synthetic.
 
-#### [day3#peak-of-the-sum] Size a shared pool at the peak of the sum, not the sum of the peaks
+The objective decides. Nine of the twelve meet theirs on a processor.
 
-*One processor pool for nine models*
+#### [day3#peak-of-the-sum] In a shared pool every instance holds all nine. How many instances?
 
-- **9** instances, one per model
-- **4** sum of the peaks, 2.08, plus a spare
+*Nine models on processors*
+
+- **9** today: one per model
+- **4** sum of the nine peaks, 2.08, plus a spare
 - **3** peak of the sum, 1.80, plus a spare
 
-Call-centre models peak in the morning, chat models in the evening. Each instance holds all nine: 2.1 GB of 32.
+Call-centre models peak in the morning, chat models in the evening: size for the busiest hour of the total.
 
-#### [day3#one-accelerator-pool] Three models share two accelerators, and all three stay loaded
+#### [day3#one-accelerator-pool] Would you unload a model while nobody calls it?
 
-*One accelerator pool for three models*
+*Three models share two accelerators*
 
-- **Memory:** 3.2 GB of 24.
-- **Load:** a third of an instance at the summed peak; one plus a spare.
-- **Cold load:** 5 to 9 seconds, against objectives of 40 to 80 ms.
+- **Memory:** all three take 3.2 GB of 24.
+- **Cold load:** the first request waits 5 to 9 seconds for the model to load.
+- **Objectives:** 40 to 80 ms. So all three stay loaded.
 
-> **Scale to zero only what can wait:** a batch job, not a model on a chat's path.
+> **Scale to zero**, no instance while idle, suits a batch job, not a model on a chat's path.
 
 #### [day3#what-a-pool-can-break] A shared pool trades idle hardware for three new risks
 
 *Before the pool ships*
 
-- **Noisy neighbour.** A tagger at three quarters of an instance beside a 20 ms language identifier: load-test at the summed peak.
-- **One failure domain.** One bad deployment stops nine models: roll back one at a time.
-- **Who pays.** One bill: split it by each model's busy time, as in Day 1's showback.
+- **Noisy neighbour.** One model's load slows another: load-test at the summed peak.
+- **One failure domain.** All nine fail together: update one instance at a time.
+- **Who pays.** One bill: split it by each model's busy time, as in showback.
 
-#### [day3#base-and-peak] Reserve the base that runs every hour; leave the peak on demand
+#### [day3#base-and-peak] Which of these instances would you reserve?
 
 *Buying the pools*
 
-| Instances | Hours a month | Break-even | Buy |
+| Instances | Hours a month | Break-even hours | Buy |
 | --- | --- | --- | --- |
-| Processor pool: the two base instances | 744 | 526 | reserved |
-| Processor pool: the third, 14 busy hours a day | 434 | 526 | on demand |
-| Accelerator pool: both instances | 744 | 438 | reserved |
+| Processor pool: two instances | 744 | 526 | reserved |
+| Processor pool: the third, 14 hours a day | 434 | 526 | on demand |
+| Accelerator pool: two instances | 744 | 438 | reserved |
 
-Break-even: the reservation over the hourly price, SAR 500 / 0.95 and SAR 1,050 / 2.40 (synthetic prices).
+Break-even: the reservation over the hourly price; synthetic prices.
+
+Reserve the base that runs every hour; leave the peak on demand.
 
 #### [day3#four-placements] Placement, then sharing, then the purchase
 
-*Lab 3.4 · step 5*
+*The twelve models, step by step*
 
 | Placement | SAR a month | Against today |
 | --- | --- | --- |
@@ -1634,7 +1657,7 @@ Place twelve small models by their latency objectives, size a processor pool and
 
 - **Placement, floor, then price.** The register first; a node must beat the best allowed alternative.
 - **The outcome is the unit.** Cost per resolved dispute, people who handle failures included.
-- **Hardware by requirement.** The objective picks processor or accelerator; pools sized at the summed peak; reserve only the base.
+- **Hardware by requirement.** The objective picks the hardware; pools sized at the summed peak; reserve only the base.
 
 #### [day3#next] Your review, defended
 

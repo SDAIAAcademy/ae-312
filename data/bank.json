@@ -6,7 +6,7 @@
     "code": "AE-312",
     "title": "AI Cost Engineering and Model Routing",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -171,7 +171,7 @@
       "correct": [
         3
       ],
-      "explanation": "45 of 50 is 90%. A router can still send English there: the next session.",
+      "explanation": "45 of 50 is 90%. English can still go there: the next session.",
       "misconceptions": [
         "The overall rate hides the language that fails",
         "Moves the floor to fit the candidate",
@@ -254,14 +254,14 @@
       "prompt": "A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?",
       "options": [
         "Agreed: at 0.97 only near-identical questions match",
-        "It will not help: partition entries by customer when the answer used account data, and test it",
+        "It will not help: keep answers that used account data apart by customer, and test it",
         "Use a stronger embedding model so the two questions separate",
         "Give the entries a lifetime of one hour"
       ],
       "correct": [
         1
       ],
-      "explanation": "The questions are the same; the data differs. Only the entry's scope keeps them apart, and a test proves it.",
+      "explanation": "The questions are the same; the data differs. Only the scope of the stored answer keeps them apart.",
       "misconceptions": [
         "Two customers asking for their balance use identical words",
         "",
@@ -310,7 +310,7 @@
     {
       "id": "check-break-even-q1",
       "type": "single",
-      "prompt": "A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?",
+      "prompt": "A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that also holds the floor. What do you recommend?",
       "options": [
         "Keep the node: it is above its break-even",
         "Lease a second node to bring the cost per request down",
@@ -599,7 +599,7 @@
         "A step limit per session, and a size limit with paging on each tool result",
         "A cheaper model tier for the whole agent, and a longer client timeout per step",
         "A daily budget for the owning team, and more retries for each failed step",
-        "A semantic cache in front of the agent, and a higher gateway rate limit"
+        "A store that reuses earlier replies to customers, and more requests allowed a minute"
       ],
       "correct": [
         0
@@ -625,7 +625,7 @@
     {
       "id": "q-agent-04",
       "type": "single",
-      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality floor last month. The team has time for one change this month. Which change should it make first?",
+      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality test last month. The team has time for one change this month. Which change should it make first?",
       "options": [
         "Add a stop rule at 10 steps, since looping sessions are the usual cause of overspend",
         "Page the meter-reading tool, since it removes about SAR 1,840, the largest saving",
@@ -635,12 +635,12 @@
       "correct": [
         1
       ],
-      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the floor, so it is not an option.",
+      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the quality test, so it is not an option.",
       "misconceptions": [
         "Picks the fix that sounds most urgent without sizing it against the others",
         "",
         "Sizes nothing: retries are the smallest part of the bill",
-        "Ignores the floor that the cheaper tier failed"
+        "Ignores the quality test that the cheaper tier failed"
       ],
       "lo": [
         "LO1"
@@ -1347,7 +1347,7 @@
     {
       "id": "q-stream-02",
       "type": "single",
-      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile, the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
+      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile (95 of 100 requests are at least this fast), the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
       "options": [
         "Shorter answers, because they save about 3 seconds on every response the chat sends",
         "Both together, because the first token appears only after the whole answer is written",

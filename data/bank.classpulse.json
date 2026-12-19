@@ -63,9 +63,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 12
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 14
     },
     {
       "id": "check-agent-cost-q1",
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 22
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 24
     },
     {
       "id": "check-untagged-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 32
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 34
     },
     {
       "id": "check-budget-scope-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 41
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 43
     },
     {
       "id": "review-day-1-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 3
     },
     {
@@ -233,7 +233,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "45 of 50 is 90%. A router can still send English there: the next session.",
+      "explanation": "45 of 50 is 90%. English can still go there: the next session.",
       "misconceptions": [
         "The overall rate hides the language that fails",
         "Moves the floor to fit the candidate",
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 15
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 27
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 38
     },
     {
@@ -325,7 +325,7 @@
       "prompt": "A semantic cache at 0.90 served one customer another customer's balance. The team proposes a threshold of 0.97. What do you answer?",
       "options": [
         "Agreed: at 0.97 only near-identical questions match",
-        "It will not help: partition entries by customer when the answer used account data, and test it",
+        "It will not help: keep answers that used account data apart by customer, and test it",
         "Use a stronger embedding model so the two questions separate",
         "Give the entries a lifetime of one hour"
       ],
@@ -341,7 +341,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The questions are the same; the data differs. Only the entry's scope keeps them apart, and a test proves it.",
+      "explanation": "The questions are the same; the data differs. Only the scope of the stored answer keeps them apart.",
       "misconceptions": [
         "Two customers asking for their balance use identical words",
         "",
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 48
     },
     {
@@ -387,14 +387,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 3
     },
     {
       "id": "check-break-even-q1",
       "type": "single",
-      "prompt": "A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that passed the floor last week. What do you recommend?",
+      "prompt": "A leased node runs at 15% utilisation. Its break-even is 10% against today's API tier, and 45% against a cheaper tier that also holds the floor. What do you recommend?",
       "options": [
         "Keep the node: it is above its break-even",
         "Lease a second node to bring the cost per request down",
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 15
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 25
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 34
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 44
     },
     {
@@ -556,10 +556,10 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
-      "slide": 7
+      "slide": 9
     },
     {
       "id": "q-cost-02",
@@ -593,9 +593,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 9
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 11
     },
     {
       "id": "q-cost-03",
@@ -618,10 +618,10 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
-      "slide": 10
+      "slide": 12
     },
     {
       "id": "q-cost-04",
@@ -655,9 +655,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 8
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 10
     },
     {
       "id": "q-agent-01",
@@ -691,9 +691,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 16
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 18
     },
     {
       "id": "q-agent-02",
@@ -727,9 +727,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 18
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 20
     },
     {
       "id": "q-agent-03",
@@ -739,7 +739,7 @@
         "A step limit per session, and a size limit with paging on each tool result",
         "A cheaper model tier for the whole agent, and a longer client timeout per step",
         "A daily budget for the owning team, and more retries for each failed step",
-        "A semantic cache in front of the agent, and a higher gateway rate limit"
+        "A store that reuses earlier replies to customers, and more requests allowed a minute"
       ],
       "key": {
         "indices": [
@@ -763,14 +763,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 21
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 23
     },
     {
       "id": "q-agent-04",
       "type": "single",
-      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality floor last month. The team has time for one change this month. Which change should it make first?",
+      "prompt": "A water utility runs an agent that answers billing complaints. Its finance partner asks why the agent cost SAR 9,600 last month when the plan was SAR 6,000. The cost engineer splits the month's sessions into four parts. Base, the steps within a budget of 10 at the first step's prompt size: SAR 5,400. Context growth, the input beyond the first step's prompt: SAR 2,300. Extra steps beyond the budget of 10: SAR 1,500. Retries, billed attempts that failed: SAR 400. One tool returns a full year of meter readings on every call; paging it would remove about 80% of the context growth. A stop rule at 10 steps would remove all the extra steps. A cheaper tier failed the agent's quality test last month. The team has time for one change this month. Which change should it make first?",
       "options": [
         "Add a stop rule at 10 steps, since looping sessions are the usual cause of overspend",
         "Page the meter-reading tool, since it removes about SAR 1,840, the largest saving",
@@ -789,19 +789,19 @@
       "scored": true,
       "timer": 90,
       "displayMode": "full",
-      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the floor, so it is not an option.",
+      "explanation": "Paging removes about 0.80 × 2,300 = SAR 1,840 a month; the stop rule removes SAR 1,500 and better retries at most SAR 400. The cheaper tier failed the quality test, so it is not an option.",
       "misconceptions": [
         "Picks the fix that sounds most urgent without sizing it against the others",
         "",
         "Sizes nothing: retries are the smallest part of the bill",
-        "Ignores the floor that the cheaper tier failed"
+        "Ignores the quality test that the cheaper tier failed"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 19
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 21
     },
     {
       "id": "q-showback-01",
@@ -835,9 +835,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 28
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 30
     },
     {
       "id": "q-showback-02",
@@ -871,9 +871,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 30
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 32
     },
     {
       "id": "q-showback-03",
@@ -907,9 +907,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 31
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 33
     },
     {
       "id": "q-showback-04",
@@ -943,9 +943,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 26
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 28
     },
     {
       "id": "q-budget-01",
@@ -979,9 +979,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 36
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 38
     },
     {
       "id": "q-budget-02",
@@ -1015,9 +1015,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 37
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 39
     },
     {
       "id": "q-budget-03",
@@ -1051,9 +1051,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 40
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 42
     },
     {
       "id": "q-budget-04",
@@ -1087,9 +1087,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
-      "slide": 40
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
+      "slide": 42
     },
     {
       "id": "q-eval-01",
@@ -1123,8 +1123,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 8
     },
     {
@@ -1159,8 +1159,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 13
     },
     {
@@ -1195,8 +1195,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 9
     },
     {
@@ -1231,8 +1231,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 11
     },
     {
@@ -1267,8 +1267,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 11
     },
     {
@@ -1292,8 +1292,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
       "slide": 22
     },
@@ -1329,8 +1329,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 23
     },
     {
@@ -1365,8 +1365,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 21
     },
     {
@@ -1401,8 +1401,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 24
     },
     {
@@ -1437,8 +1437,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 26
     },
     {
@@ -1473,8 +1473,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 32
     },
     {
@@ -1498,8 +1498,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
       "slide": 34
     },
@@ -1535,8 +1535,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 37
     },
     {
@@ -1571,8 +1571,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 33
     },
     {
@@ -1607,14 +1607,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 35
     },
     {
       "id": "q-stream-02",
       "type": "single",
-      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile, the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
+      "prompt": "A support chat streams its answers. Its objective is that 95% of users see the first words within 1.0 second. At the 95th percentile (95 of 100 requests are at least this fast), the time to first token is 1.4 seconds, of which 0.9 seconds is reading an uncached prompt of 7,000 tokens. Each answer then takes 25 milliseconds per output token for about 240 tokens. One proposal cuts answers to 120 tokens. Another moves the stable text first, so 6,000 tokens are cached and reading the prompt drops to 0.2 seconds. Which proposal meets the objective?",
       "options": [
         "Shorter answers, because they save about 3 seconds on every response the chat sends",
         "Both together, because the first token appears only after the whole answer is written",
@@ -1643,8 +1643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 36
     },
     {
@@ -1679,8 +1679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 43
     },
     {
@@ -1715,8 +1715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 45
     },
     {
@@ -1740,8 +1740,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "answers",
       "slide": 42
     },
@@ -1778,8 +1778,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 46
     },
     {
@@ -1814,8 +1814,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 47
     },
     {
@@ -1839,8 +1839,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "%",
       "slide": 12
     },
@@ -1876,8 +1876,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 13
     },
     {
@@ -1912,8 +1912,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 10
     },
     {
@@ -1948,8 +1948,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 9
     },
     {
@@ -1984,8 +1984,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 14
     },
     {
@@ -2009,8 +2009,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
       "slide": 22
     },
@@ -2046,8 +2046,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 21
     },
     {
@@ -2082,8 +2082,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 23
     },
     {
@@ -2118,8 +2118,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 21
     },
     {
@@ -2143,8 +2143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "unit": "SAR",
       "slide": 32
     },
@@ -2180,8 +2180,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 31
     },
     {
@@ -2216,8 +2216,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 29
     },
     {
@@ -2252,8 +2252,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 28
     },
     {
@@ -2288,8 +2288,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 46
     },
     {
@@ -2324,8 +2324,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 46
     },
     {
@@ -2360,8 +2360,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 46
     },
     {
@@ -2396,8 +2396,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 46
     },
     {
@@ -2433,8 +2433,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 38
     },
     {
@@ -2469,8 +2469,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 39
     },
     {
@@ -2505,8 +2505,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336573000,
-      "updatedAt": 1797336573000,
+      "createdAt": 1797720401000,
+      "updatedAt": 1797720401000,
       "slide": 42
     }
   ]

@@ -31,7 +31,7 @@ Run `00_setup_check.ipynb` once before Day 1.
 | 1 | Agents, retries and long contexts | [`D1_2_expensive_sessions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_2_expensive_sessions.ipynb) | no |
 | 1 | Attribution and showback | [`D1_3_showback.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_3_showback.ipynb) | no |
 | 1 | Budgets and limits | [`D1_4_budgets.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D1_4_budgets.ipynb) | no |
-| 2 | Own tasks, several settings | [`D2_1_own_tasks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb) | step 4, optional |
+| 2 | Own tasks, several settings | [`D2_1_own_tasks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_1_own_tasks.ipynb) | step 5, optional |
 | 2 | Routing and cascades | [`D2_2_router.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_2_router.ipynb) | no |
 | 2 | Prompt layout for prefix caching | [`D2_3_prefix_cache.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_3_prefix_cache.ipynb) | no |
 | 2 | Semantic caches and their risks | [`D2_4_semantic_cache.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-312/blob/main/labs/D2_4_semantic_cache.ipynb) | no |
