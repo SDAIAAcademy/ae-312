@@ -55,7 +55,7 @@
   <h2>Reading a prompt and writing an answer are different work</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal frag"><h4><dfn>Prefill</dfn></h4><p class="small mb0">Reads the whole prompt in one pass: cheap per token, paid on every call.</p></div>
-    <div class="card c-coral frag"><h4><dfn>Decode</dfn></h4><p class="small mb0">Writes one token per pass: dear per token, and it sets the latency.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Decode</dfn></h4><p class="small mb0">Writes one token per pass: dear per token, and it sets most of the <dfn>latency</dfn>, the wait for the answer.</p></div>
     <div class="card c-purple frag"><h4><dfn data-term="prefix cache|prefix caching">Prefix cache</dfn></h4><p class="small mb0">Keeps the start of a prompt already read; reusing it is billed at the cached price.</p></div>
   </div>
   <p class="small mt frag">One answer of the care assistant: 6,831 tokens in, 199 out.</p>

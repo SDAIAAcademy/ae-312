@@ -133,7 +133,7 @@ except NotImplementedError:
 M.keep("c_review_savings", s)
 full = n["full_cost_per_resolved"]
 options = pd.DataFrame([
-    ("node", "Return the leased node", "none: the pilot never served production", True, "low: revisit at about ten times today's volume"),
+    ("node", "Return the leased node", "none: the pilot never served production", True, "low: revisit at about forty times today's volume"),
     ("assistant_layout", "Care assistant: stable prompt layout", "same words, new order: rerun the 100 tasks before shipping", True, "low: a template change that is easy to revert"),
     ("summary_small", "Call-summary job: small tier, in-Kingdom region", "94% (English 96, Arabic 92), at the floor of 92 in Arabic", True, "medium: no margin in Arabic; also ends a placement the register does not allow"),
     ("assistant_router", "Care assistant: cascade, Arabic direct to the medium tier", "95% (English 96, Arabic 94), as today", True, "medium: the check misses 10 wrong answers in 100"),

@@ -35,7 +35,7 @@
     <tr><td>Dispute decisions</td><td>Dispute agent</td><td><span class="frag" data-frag="a">Restricted</span></td><td><span class="frag" data-frag="b">in-Kingdom only</span></td><td><span class="frag" data-frag="c">-</span></td></tr>
   </table>
   <div class="callout recap small mt"><b>Recap.</b> <dfn data-term="data classification|classification">Data classification</dfn> labels a dataset by the harm its disclosure would do.</div>
-  <aside class="notes"><p>The data protection officer's register, synthetic like the whole case. Ask: for each dataset, is it public or restricted? Press 1: his labels. Press 2: the rule each label carries. Press 3: whether a transfer was assessed. Read one row across before moving on.</p><p>The register is data/hosting/classification_register.csv, six rows; the sixth is the gateway log itself. The four levels (Top Secret, Secret, Restricted, Public) are those of the national data classification policy; the rule that personal data leaves the Kingdom only under conditions comes from the Personal Data Protection Law and its transfer regulation. The course names the instruments and shows where the register decides; it does not teach the law. What each level allows, and what may reach an external model, is taught in FN-106. Sources: National Data Governance Policies (NDMO); Personal Data Protection Law, sdaia.gov.sa.</p></aside>
+  <aside class="notes"><p>The data protection officer's register, synthetic like the whole case. Ask: for each dataset, is it public or restricted? Press 1: his labels. Press 2: the rule each label carries. Press 3: whether a transfer was assessed: the check made before personal data is processed outside the Kingdom. Read one row across before moving on.</p><p>The register is data/hosting/classification_register.csv, six rows; the sixth is the gateway log itself. The four levels (Top Secret, Secret, Restricted, Public) are those of the national data classification policy; the rule that personal data leaves the Kingdom only under conditions comes from the Personal Data Protection Law and its transfer regulation. The course names the instruments and shows where the register decides; it does not teach the law. What each level allows, and what may reach an external model, is taught in FN-106. Sources: National Data Governance Policies (NDMO); Personal Data Protection Law, sdaia.gov.sa.</p></aside>
 </section>
 
 <section class="slide" id="what-the-register-rules-out" data-label="October's regions" data-lo="LO5">
@@ -92,7 +92,7 @@
 </section>
 
 <section class="slide" id="capacity-at-the-objective" data-label="Capacity" data-lo="LO5">
-  <div class="kicker">The throughput benchmark</div>
+  <div class="kicker">The load test</div>
   <h2>The owner wants 95% of summaries within 20 seconds. How many can the node serve?</h2>
   <table class="t small">
     <tr><th class="num">Concurrent requests</th><th class="num">Requests a minute</th><th class="num"><dfn>95th percentile</dfn> latency</th></tr>
@@ -143,7 +143,7 @@ cost_per_request = hourly_cost / served
 
 <section class="slide" id="summary-four-options" data-label="Four options" data-lo="LO5">
   <div class="kicker">The call-summary job</div>
-  <h2>Four options. Which one do you recommend?</h2>
+  <h2>Four options: which one, and at what risk?</h2>
   <table class="t small">
     <tr><th>Option</th><th>Placement allowed</th><th class="num">Weaker language</th><th class="num">SAR a month</th></tr>
     <tr><td>API, medium tier, global (October)</td><td><span class="frag" data-frag="a">no</span></td><td class="num"><span class="frag" data-frag="b">96%</span></td><td class="num"><span class="frag" data-frag="c">838</span></td></tr>
@@ -162,7 +162,7 @@ cost_per_request = hourly_cost / served
     <div class="card c-teal frag"><h4>Reasons</h4><p class="small mb0">Data no outside processor may see; a latency or availability need.</p></div>
     <div class="card c-coral frag"><h4>What it also costs</h4><p class="small mb0">The open model must pass the floor in both languages; someone runs it.</p></div>
   </div>
-  <div class="callout note small mt frag"><b>Write the conditions down.</b> "API today; revisit at 200,000 summaries a month."</div>
+  <div class="callout note small mt frag"><b>Write the conditions down.</b> "API today; revisit at a million summaries a month."</div>
   <aside class="notes"><p>Ask the heading's question. Press 1: two reasons no price shows. Press 2: what comes with them. Press 3: how to write the recommendation. Keep this slide short.</p><p>A recommendation with its conditions survives the next price change; a verdict does not. Steady volume near the node's capacity is the third reason, and it is the break-even itself. Each new model release reopens the comparison. The local model held 94% in its weaker language on the call-summary job's tasks, so quality does not rule it out here. Building and operating the serving side is AE-401.</p></aside>
 </section>
 
@@ -363,16 +363,16 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Who finishes the failures</div>
   <h2>Put the people's work in the cost: A or B?</h2>
   <div class="cols cols-2">
+    <div class="card c-purple flat frag" data-frag="a"><h4>What a failure costs</h4><p class="small mb0">An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.</p></div>
     <table class="t small">
       <tr><th>Per resolved dispute</th><th class="num">A</th><th class="num">B</th></tr>
       <tr><td>Model cost, SAR</td><td class="num">1.13</td><td class="num">0.37</td></tr>
       <tr><td>With escalations and rework, SAR</td><td class="num"><span class="frag" data-frag="b">6.99</span></td><td class="num"><span class="frag" data-frag="b">14.86</span></td></tr>
       <tr><td>The model's share of the total</td><td class="num"><span class="frag" data-frag="c">16%</span></td><td class="num"><span class="frag" data-frag="c">2%</span></td></tr>
     </table>
-    <div class="card c-purple flat frag" data-frag="a"><h4>What a failure costs</h4><p class="small mb0">An escalation handled by a person: SAR 21. A wrong resolution reworked: SAR 55.</p></div>
   </div>
   <div class="callout warn small mt frag"><b>A review that stops at the invoice recommends B</b>, and doubles another team's cost.</div>
-  <aside class="notes"><p>The card on the right comes first. Press 1: what a failure costs. Ask the heading's question again and let people change their vote of two slides ago. Press 2: B costs twice as much. Press 3: how small the model's part is. Press 4: the mistake to avoid.</p><p>The human costs are in data/outcomes/human_cost.json, synthetic; in an entity they come from the operations team and are always rough. They do not need to be precise: here B loses at any plausible figure. The stretch resamples sessions: B minus A is SAR 7.91 per resolved dispute, and the middle 95% runs from 5.11 to 10.70, far from zero.</p></aside>
+  <aside class="notes"><p>The card on the left comes first. Press 1: what a failure costs. Ask the heading's question again and let people change their vote of two slides ago. Press 2: B costs twice as much. Press 3: how small the model's part is. Press 4: the mistake to avoid.</p><p>The human costs are in data/outcomes/human_cost.json, synthetic; in an entity they come from the operations team and are always rough. They do not need to be precise: here B loses at any plausible figure. The stretch resamples sessions: B minus A is SAR 7.91 per resolved dispute, and the middle 95% runs from 5.11 to 10.70, far from zero.</p></aside>
 </section>
 
 <section class="slide" id="choosing-the-outcome" data-label="Which outcome" data-lo="LO6">
@@ -427,11 +427,11 @@ cost_per_request = hourly_cost / served
   <div class="kicker">Processor (CPU) or accelerator</div>
   <h2>Which of these models needs an accelerator?</h2>
   <table class="t small">
-    <tr><th>Model</th><th class="num">Objective</th><th class="num">Processor</th><th class="num">Accelerator</th><th>Place</th></tr>
-    <tr><td>Churn score</td><td class="num">200 ms</td><td class="num"><span class="frag" data-frag="b">9 ms</span></td><td class="num"><span class="frag" data-frag="a">8 ms</span></td><td><span class="frag" data-frag="c">processor</span></td></tr>
-    <tr><td>Intent classifier</td><td class="num">100 ms</td><td class="num"><span class="frag" data-frag="b">22 ms</span></td><td class="num"><span class="frag" data-frag="a">6 ms</span></td><td><span class="frag" data-frag="c">processor</span></td></tr>
-    <tr><td>Abuse filter</td><td class="num">40 ms</td><td class="num"><span class="frag" data-frag="b">65 ms</span></td><td class="num"><span class="frag" data-frag="a">5 ms</span></td><td><span class="frag" data-frag="c">accelerator</span></td></tr>
-    <tr><td>Reranker: orders search results</td><td class="num">80 ms</td><td class="num"><span class="frag" data-frag="b">310 ms</span></td><td class="num"><span class="frag" data-frag="a">24 ms</span></td><td><span class="frag" data-frag="c">accelerator</span></td></tr>
+    <tr><th>Model</th><th class="num">Objective</th><th class="num">Accelerator</th><th class="num">Processor</th><th>Place</th></tr>
+    <tr><td>Churn score</td><td class="num">200 ms</td><td class="num"><span class="frag" data-frag="a">8 ms</span></td><td class="num"><span class="frag" data-frag="b">9 ms</span></td><td><span class="frag" data-frag="c">processor</span></td></tr>
+    <tr><td>Intent classifier</td><td class="num">100 ms</td><td class="num"><span class="frag" data-frag="a">6 ms</span></td><td class="num"><span class="frag" data-frag="b">22 ms</span></td><td><span class="frag" data-frag="c">processor</span></td></tr>
+    <tr><td>Abuse filter</td><td class="num">40 ms</td><td class="num"><span class="frag" data-frag="a">5 ms</span></td><td class="num"><span class="frag" data-frag="b">65 ms</span></td><td><span class="frag" data-frag="c">accelerator</span></td></tr>
+    <tr><td>Reranker: orders search results</td><td class="num">80 ms</td><td class="num"><span class="frag" data-frag="a">24 ms</span></td><td class="num"><span class="frag" data-frag="b">310 ms</span></td><td><span class="frag" data-frag="c">accelerator</span></td></tr>
   </table>
   <div class="caption">95th percentile, one request at a time; synthetic.</div>
   <p class="small frag">The objective decides. Nine of the twelve meet theirs on a processor.</p>

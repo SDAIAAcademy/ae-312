@@ -809,6 +809,7 @@
     "agent",
     "Prefill",
     "decode",
+    "latency",
     "prefix cache|prefix caching",
     "reasoning tokens|reasoning token",
     "accelerator",

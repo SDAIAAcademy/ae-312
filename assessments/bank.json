@@ -172,7 +172,7 @@
         "A step limit per session, and a size limit with paging on each tool result",
         "A cheaper model tier for the whole agent, and a longer client timeout per step",
         "A daily budget for the owning team, and more retries for each failed step",
-        "A store of earlier answers before the agent, and more requests allowed a minute"
+        "A store that reuses earlier replies to customers, and more requests allowed a minute"
       ],
       "correct": [
         0
@@ -213,7 +213,7 @@
         "Picks the fix that sounds most urgent without sizing it against the others",
         "",
         "Sizes nothing: retries are the smallest part of the bill",
-        "Ignores the floor that the cheaper tier failed"
+        "Ignores the quality test that the cheaper tier failed"
       ],
       "lo": [
         "LO1"
