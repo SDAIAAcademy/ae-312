@@ -75,15 +75,14 @@ The scenario is another month at the operator, generated with other volumes and 
 
 | Part | Share |
 |---|---|
-| Supervised check without AI assistance, on cost arithmetic and caching trade-offs | 20% |
-| Capstone repository, on the five-criterion rubric | 60% |
-| Live defence of the review | 20% |
+| Capstone repository, on the five-criterion rubric | 75% |
+| Live defence of the review | 25% |
 
 A participant passes with 70% overall and at least 60% on the capstone rubric.
 
-AI assistance is off for the supervised check and for the first cost model (Lab 1.1). In the other labs an assistant may explain a query or a configuration and does not produce the analysis. In the capstone AI assistance is allowed in full, and the participant defends the work live without it.
+AI assistance is off for the first cost model (Lab 1.1). In the other labs an assistant may explain a query or a configuration and does not produce the analysis. In the capstone AI assistance is allowed in full, and the participant defends the work live without it.
 
-The practice questions in [`assessments/bank.json`](assessments/bank.json) are public and are for self-study. The supervised check is not in this repository.
+The practice questions in [`assessments/bank.json`](assessments/bank.json) are public and are for self-study.
 
 ## Before and after the course
 

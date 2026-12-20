@@ -66,9 +66,8 @@ checks. The helpers (`telecom.py`, `gateway.py`) and the price sheet are the sam
 | Hosting analysis | 20 | The register read first; capacity at the latency objective; a break-even chart against the right alternative |
 | Review quality | 15 | Two pages a finance partner can act on: a total that the invoice can show, owners, a refusal, energy with its source |
 
-The capstone repository counts for 60% of the course result, and you need at least 60% on this rubric. The live
-defence counts for 20%. The supervised check without AI assistance, on cost arithmetic and caching trade-offs,
-counts for the other 20%. The pass mark is 70% overall.
+The capstone repository counts for 75% of the course result, and you need at least 60% on this rubric. The live
+defence counts for 25%. The pass mark is 70% overall.
 
 ## The defence · ten minutes
 

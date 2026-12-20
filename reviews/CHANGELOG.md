@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course promises only what it has. No topic, data, calculation, outcome or answer changes.
+
+- Removed: the supervised check on cost arithmetic and caching trade-offs, which had no paper. Its 20% of the marks goes to the other two parts in proportion: the capstone repository is now 75% (was 60%) and the live defence 25% (was 20%). The points inside the rubric are unchanged, and so is passing: 70% overall and at least 60% on the capstone rubric.
+- Changed: the AI policy names Lab 1.1 and the live defence as the places without AI assistance. Lab 1.1 and three trainer notes no longer refer to the check.
+
 ## 2027.4.1 (2026-12-20)
 
 Corrections after a check of every figure against the lab runs. No key, data or code that computes changed.

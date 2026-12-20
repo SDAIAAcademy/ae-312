@@ -8,8 +8,7 @@
 # invoice: first the model everybody writes, which lands near the invoice for the wrong reasons, then the three
 # corrections and the accelerator-hours that make it match line by line, within 2% in total.
 #
-# **AI policy for this lab: no AI assistance.** The first cost model is yours; the supervised check asks for the same
-# arithmetic on paper.
+# **AI policy for this lab: no AI assistance.** The first cost model is yours.
 #
 # **Reference state.** `data/usage.csv.gz` (the gateway log), `data/prices.json` (the price sheet), `data/invoice.csv`,
 # `data/gpu_hours.csv`. All synthetic. The lab needs no earlier lab and no model.
