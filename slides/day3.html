@@ -138,7 +138,7 @@ cost_per_request = hourly_cost / served
     <tr><td>Small tier, in-Kingdom</td><td class="num"><span class="frag" data-frag="a">37.4%</span></td><td class="num"><span class="frag" data-frag="b">1,002,000</span></td><td class="num"><span class="frag" data-frag="b">39.9</span></td></tr>
   </table>
   <div class="callout tip small mt frag"><b>The cheapest allowed one that holds the floor:</b> small tier, in-Kingdom. That takes forty times today's volume.</div>
-  <aside class="notes"><p>Press 1: how full the node must be against each price. Press 2: the same in summaries. Ask the heading's question; the answer needs yesterday's floor and this morning's register together. Press 3: the last row.</p><p>The call-summary job wrote 25,098 summaries in October: under 1% of one node running all month. The frequent mistake is to compare the node with the price the team pays today, the medium tier, and stop there. Right-size first, then ask whether to host. Published discussions of cost per token for self-hosted inference make the same point about utilisation; the FinOps Foundation's guidance on AI lists unused capacity as the first thing to look for.</p></aside>
+  <aside class="notes"><p>Press 1: how full the node must be against each price. Press 2: the same in summaries. Ask the heading's question; the answer needs yesterday's floor and this morning's register together. Press 3: the last row.</p><p>The call-summary job wrote 25,098 summaries in October: under 1% of one node running all month. The frequent mistake is to compare the node with the price the team pays today, the medium tier, and stop there. Right-size first, then ask whether to host. Published discussions of cost per token for self-hosted inference make the same point about utilisation; the FinOps Foundation's guidance on AI warns that provisioned capacity with low utilisation may cost more per token than on-demand use.</p></aside>
 </section>
 
 <section class="slide" id="summary-four-options" data-label="Four options" data-lo="LO5">
@@ -209,7 +209,7 @@ cost_per_request = hourly_cost / served
   <div class="cols cols-3 gap-s">
     <div class="stat center frag"><div class="big">1,132</div><div class="lbl">SAR, 26,000 calls on the interactive tier</div></div>
     <div class="stat center frag"><div class="big">561</div><div class="lbl">SAR, the same calls on the batch tier</div></div>
-    <div class="stat center frag"><div class="big">546</div><div class="lbl">failed interactive attempts that were billed: SAR 10</div></div>
+    <div class="stat center frag"><div class="big">546</div><div class="lbl">failed interactive attempts, 260 of them billed: SAR 10</div></div>
   </div>
   <aside class="notes"><p>Press 1: the month as it ran. Press 2: the month in batches. Ask: half of 1,132 is 566; where did the other SAR 5 go? Press 3: the failed attempts of Day 1. A batch has no client waiting, so no client times out and pays for an answer it never read.</p><p>From the Lab 3.2 solution run, on the medium tier in the in-Kingdom region so that the comparison isolates the batch tier. The saving is 50.4%: the discount, plus the timeouts that no longer happen. A batch request can still fail; the provider reports it in the results and does not bill an answer it did not write.</p></aside>
 </section>
@@ -356,7 +356,7 @@ cost_per_request = hourly_cost / served
     <div class="row frag" data-frag="b"><span>B · wrong, of those it resolved</span><div class="bar c-purple" style="--w:10.5%"></div><span class="val">10.5%</span></div>
   </div>
   <p class="small mt frag">A holds the floor; B does not, and hands twice as many disputes to people.</p>
-  <aside class="notes"><p>Press 1: the disputes the agent gave up on. Ask: on Day 2 B passed the offline floor by one task, 91% against 90%; will it hold this one? Press 2: no. Press 3: both results in one line.</p><p>A wrong resolution is a refund granted that was not due, or refused when it was. Day 2 called configuration B not settled; this is what settling it looks like. An evaluation set is a sample taken on one day; outcomes are what happened to customers.</p></aside>
+  <aside class="notes"><p>Press 1: the disputes the agent gave up on. Ask: on Day 2 B was exactly on the offline floor in Arabic, 45 of 50; will it hold this one? Press 2: no. Press 3: both results in one line.</p><p>A wrong resolution is a refund granted that was not due, or refused when it was. Day 2 called configuration B not settled; this is what settling it looks like. An evaluation set is a sample taken on one day; outcomes are what happened to customers.</p></aside>
 </section>
 
 <section class="slide" id="the-people-in-the-cost" data-label="People" data-lo="LO3 LO6">

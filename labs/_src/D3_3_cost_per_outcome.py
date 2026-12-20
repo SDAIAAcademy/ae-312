@@ -166,7 +166,7 @@ M.check(b.per_resolved < a.per_resolved and not b.meets_floor and a.meets_floor,
         "on the model's bill B is cheaper per resolved dispute, and B fails the floor on wrong resolutions")
 
 # %% [markdown]
-# 🔍 Offline, configuration B passed its floor by one task (Lab 2.1's stretch). In production it resolves fewer
+# 🔍 Offline, configuration B was exactly on its floor in Arabic, 45 of 50 (Lab 2.1's stretch). In production it resolves fewer
 # disputes, escalates twice as often and resolves more of them wrongly. An evaluation set is a sample taken on one
 # day; outcomes are what happened.
 

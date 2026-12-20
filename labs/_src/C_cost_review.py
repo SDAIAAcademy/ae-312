@@ -136,10 +136,10 @@ options = pd.DataFrame([
     ("node", "Return the leased node", "none: the pilot never served production", True, "low: revisit at about forty times today's volume"),
     ("assistant_layout", "Care assistant: stable prompt layout", "same words, new order: rerun the 100 tasks before shipping", True, "low: a template change that is easy to revert"),
     ("summary_small", "Call-summary job: small tier, in-Kingdom region", "94% (English 96, Arabic 92), at the floor of 92 in Arabic", True, "medium: no margin in Arabic; also ends a placement the register does not allow"),
-    ("assistant_router", "Care assistant: cascade, Arabic direct to the medium tier", "95% (English 96, Arabic 94), as today", True, "medium: the check misses 10 wrong answers in 100"),
+    ("assistant_router", "Care assistant: cascade, Arabic direct to the medium tier", "95% (English 96, Arabic 94), as today", True, "medium: the check misses 2 wrong answers in the 48 it keeps on the small tier"),
     ("assistant_semantic", "Care assistant: scoped semantic cache at 0.95", f"{n['semantic_wrong_rate']:.1%} wrong answers served from the cache", True, "medium: stale answers after a plan change; needs an expiry"),
     ("summary_batch", "Call-summary job: batch every 4 hours, urgent calls interactive", "none: same model, later answer", True, "low: summaries arrive hours later, inside the 12-hour need"),
-    ("dispute_b", "Dispute agent: configuration B for every dispute", f"10.5% of resolved disputes wrong against a floor of 6%; SAR {full['B']:.2f} per resolved dispute with people, against {full['A']:.2f}", False, "high: the saving moves to billing operations, doubled"),
+    ("dispute_b", "Dispute agent: configuration B for every dispute", f"10.5% of resolved disputes wrong against a floor of 6%; SAR {full['B']:.2f} per resolved dispute with people, against {full['A']:.2f}", False, "high: it doubles what billing operations spends on people"),
 ], columns=["key", "option", "quality", "holds_floor", "risk"])
 options["saving_sar_month"] = options.key.map(s).round(2)
 options["share_of_invoice_pct"] = (100 * options.saving_sar_month / n["invoice_sar"]).round(1)

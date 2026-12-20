@@ -1,5 +1,20 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Corrections after a check of every figure against the lab runs. No key, data or code that computes changed.
+
+- Fixed: Day 1, `rate-limit-or-budget`: with the rate limit the loop was slowed 3 hours 23 minutes before the budget ran out (12:49 to 16:12), not 2 hours 46.
+- Fixed: Day 3, `the-month-on-batch`: of the 546 failed attempts, 260 timed out and were billed (SAR 10); the others were errors, which cost nothing.
+- Fixed: Day 3, notes of `the-floor-in-production`, and Lab 3.3: configuration B was exactly on the offline floor in Arabic (45 of 50), not one task above it.
+- Fixed: Day 2, `how-a-prefix-cache-matches`: the steps of 128 tokens and the 5 minutes hold for some models, not for every one; the notes give the provider's current rules, with their date. Notes of `router-results`: the chosen policy gives up about half of the possible saving.
+- Fixed: notes of `keys-and-tags` (the gateway's documentation is not consistent on spend by tag) and of `break-even` (what the FinOps guidance says about low utilisation).
+- Fixed: Lab 1.1: the input side is about 90% of the request's cost, and the instructions and policy text are more than 6,000 tokens. Lab 3.4, checkpoint 2: nine peaks of about a quarter of an instance, so that adding the peaks gives four instances and the shared peak three.
+- Fixed: the cost-review notebook: the router's check misses 2 wrong answers in the 48 it keeps; configuration B doubles what billing operations spends on people.
+- Fixed: the trainer's answer key: step numbers for Labs 1.1, 1.4 and 2.1, the length of the looping sessions (30 to 74 steps), and the scope of the rate limit.
+- Fixed: practice question `q-semantic-05`, explanation: at most about 960 old answers after a price change, not 2,400.
+- Changed: the questions of `q-batch-02`, `q-stream-02` and `q-agent-02` are more exact, so that only the key can be defended.
+
 ## 2027.4.0 (2026-12-20)
 
 Pacing revision: the course now stands on its own, names each term only after the problem it solves, and reveals its points step by step.

@@ -293,10 +293,10 @@ except NotImplementedError:
 #    run?
 #    <details><summary>Answer</summary>On a processor. The accelerator buys one millisecond that nobody needs, at
 #    two and a half times the hourly price.</details>
-# 2. Nine models each peak at about a fifth of an instance, at different hours. Their summed traffic peaks at 1.8
+# 2. Nine models each peak at about a quarter of an instance, at different hours. Their summed traffic peaks at 1.8
 #    instances. How many instances does the pool need?
 #    <details><summary>Answer</summary>Two at the summed peak, plus one spare: three. Not nine, one per model, and
-#    not the sum of their separate peaks.</details>
+#    not the sum of their separate peaks (2.25), which would give four.</details>
 # 3. A pool needs two instances every hour and a third for 14 hours a day. A reservation costs SAR 500 a month; on
 #    demand, SAR 0.95 an hour. What do you buy?
 #    <details><summary>Answer</summary>Reserve two: each runs 744 hours, above the break-even of about 526. Keep

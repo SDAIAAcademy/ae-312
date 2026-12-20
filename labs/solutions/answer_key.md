@@ -8,17 +8,17 @@ again with `AE312_WRITE_REF=1` and update this file.
 
 | Planted in the data | Where | Found by |
 |---|---|---|
-| Input tokens include cached tokens; a naive model prices them all at the input price | `usage.csv.gz`, `prices.json` | Lab 1.1, step 2 |
-| Reasoning tokens are billed as output and sit in their own column | `usage.csv.gz` | Lab 1.1, step 2 |
-| 1,751 timed-out attempts were billed | `usage.csv.gz`, status `timeout` | Lab 1.1, step 2 |
-| A provider key that bypasses the gateway: SAR 62.02 on the invoice, no rows in the log | `invoice.csv`, key `up-direct-7q2f` | Lab 1.1, step 4 |
-| A leased node busy 18% of its hours: SAR 0.772 per summary against 0.033 on the API | `gpu_hours.csv` | Lab 1.1, step 3 |
-| Agent loops on the incident day (17 October): sessions of 60 to 80 steps | `usage.csv.gz`, application `billing-agent` | Lab 1.2 |
+| Input tokens include cached tokens; a naive model prices them all at the input price | `usage.csv.gz`, `prices.json` | Lab 1.1, step 3 |
+| Reasoning tokens are billed as output and sit in their own column | `usage.csv.gz` | Lab 1.1, step 3 |
+| 1,751 timed-out attempts were billed | `usage.csv.gz`, status `timeout` | Lab 1.1, step 3 |
+| A provider key that bypasses the gateway: SAR 62.02 on the invoice, no rows in the log | `invoice.csv`, key `up-direct-7q2f` | Lab 1.1, step 5 |
+| A leased node busy 18% of its hours: SAR 0.772 per summary against 0.033 on the API | `gpu_hours.csv` | Lab 1.1, step 4 |
+| Agent loops on the incident day (17 October): sessions of 30 to 74 steps | `usage.csv.gz`, application `billing-agent` | Lab 1.2 |
 | A tool that returns a year of bills: 124 long-context sessions | `usage.csv.gz`, application `billing-agent` | Lab 1.2, step 4 |
 | A shared key with partly missing tags: SAR 70.48 cannot be attributed | `gateway/keys.csv`, `usage.csv.gz` | Lab 1.3 |
-| One budget for the whole gateway: the loop makes the gateway refuse the care assistant | `gateway/policy_start.json` | Lab 1.4, step 1 |
+| One budget for the whole gateway: the loop makes the gateway refuse the care assistant | `gateway/policy_start.json` | Lab 1.4, step 2 |
 | The small tier passes in English and fails in Arabic for the care assistant (92% and 74%) | `eval/outputs.jsonl.gz` | Lab 2.1 |
-| The call-summary job runs a tier above what its floor needs | `eval/outputs.jsonl.gz` | Lab 2.1, step 3 |
+| The call-summary job runs a tier above what its floor needs | `eval/outputs.jsonl.gz` | Lab 2.1, stretch |
 | The cascade's check misses more wrong answers in Arabic (8 of 13) than in English (2 of 4) | `eval/outputs.jsonl.gz` | Lab 2.2 |
 | Three things break the care assistant's prefix: a clock in the first line, the profile before the instructions, policy sections in a varying order | `prompts/` | Lab 2.3, step 2 |
 | Two customers ask for their balance in the same words: 490 answers cross at every threshold | `cache/assistant_queries.jsonl` | Lab 2.4, step 2 |
@@ -50,12 +50,12 @@ Caller-pays moves SAR 46.05 between two teams.
 assistant 474, of the dispute agent 261, of the call-summary job 216; 229 customers of the care assistant refused.
 Budgets per application (care assistant 48/60, call-summary job 56/70, dispute agent 132/165): soft to hard in 39
 minutes, 961 requests refused in 28 sessions of the dispute agent only, SAR 79.88 not spent. With a limit of 12
-requests a minute per session: 857 rate-limited, 349 refused by the budget.
+requests a minute for the dispute agent: 857 rate-limited, 349 refused by the budget.
 
 **Lab 2.1.** Care assistant, pass rate (English, Arabic) and SAR per task: tier-s off 83% (92, 74) 0.0050; tier-m off 95% (96, 94)
 0.0257; tier-l off 97% 0.1020. Chosen: tier-m, off. The call-summary job: tier-s 94% (96, 92) at 0.0067 against tier-m at 0.0325,
 79% cheaper. The dispute agent: tier-m with high reasoning 91% (92, 90) at 0.2058; tier-l with high reasoning 95% at 0.8201.
-Step 4 on the stand-in agrees with the recording by construction.
+Step 5 on the stand-in agrees with the recording by construction.
 
 **Lab 2.2.** Always tier-m: SAR 0.0271 per success. Cascade from tier-s: 90% (96, 84), below the floor in Arabic. Cascade
 with Arabic sent directly to tier-m: 95% (96, 94) at 0.0167 per success, 38.4% less. The check catches 5 wrong answers

@@ -88,7 +88,7 @@ print(f"one request of the care assistant: SAR {one_cost:.5f}  ({one.input_token
 M.check(abs(one_cost - M.add_cost(u[u.request_id == one.request_id]).cost_sar.iloc[0]) < 1e-9, "one request priced as the provider prices it")
 
 # %% [markdown]
-# 🔍 The input side is more than 90% of this request's cost. The care assistant resends about 7,500 tokens of instructions and
+# 🔍 The input side is about 90% of this request's cost. The care assistant resends more than 6,000 tokens of instructions and
 # policy text on every turn. Keep that in mind for Lab 2.3.
 
 # %% [markdown]

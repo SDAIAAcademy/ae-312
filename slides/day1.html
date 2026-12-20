@@ -294,7 +294,7 @@ cost = ( uncached          * price["input"]
     <div class="card c-cyan frag"><h4>A tag on the request</h4><p class="small mb0">Sent by the application: <code>app=call-summary;caller=billing-agent</code>. Finer than a key.</p></div>
   </div>
   <div class="callout tip small mt frag"><b>Prefer keys.</b> A request without a key is refused. A tag is only as reliable as the code that sets it: on one shared key, 8% of requests had none.</div>
-  <aside class="notes"><p>Press 1: the key; the gateway's register has eight, show data/gateway/keys.csv. Press 2: the tag. Ask: if you could have only one of the two, which would you trust? Press 3: the key, and why.</p><p>Real gateways record spend by key, by user and by team, and accept tags in the request's metadata; LiteLLM's documentation lists spend by tag as an enterprise feature, so check what your gateway gives before designing on tags. Sources: LiteLLM documentation, spend tracking.</p></aside>
+  <aside class="notes"><p>Press 1: the key; the gateway's register has eight, show data/gateway/keys.csv. Press 2: the tag. Ask: if you could have only one of the two, which would you trust? Press 3: the key, and why.</p><p>Real gateways record spend by key, by user and by team, and accept tags in the request's metadata; LiteLLM's documentation marks spend by tag as an enterprise feature on one page and not on another, so check what your gateway gives before designing on tags. Sources: LiteLLM documentation, spend tracking.</p></aside>
 </section>
 
 <section class="slide" id="shared-key" data-label="The shared key" data-lo="LO2">
@@ -455,7 +455,7 @@ cost = ( uncached          * price["input"]
   <h2>The agent starts to loop. Which control notices first?</h2>
   <div class="cols cols-2">
     <div class="card c-cyan frag"><h4>Budget</h4><p class="small mb0">SAR per day or month, for the total. It does not notice a burst until the money is gone.</p></div>
-    <div class="card c-teal frag"><h4><dfn>Rate limit</dfn></h4><p class="small mb0">Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed <b>2 hours 46 minutes</b> before the budget ran out.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Rate limit</dfn></h4><p class="small mb0">Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed <b>3 hours 23 minutes</b> before the budget ran out.</p></div>
   </div>
   <p class="small mt frag">Cheapest of all: a step budget in the agent ends a loop at step 12.</p>
   <aside class="notes"><p>Ask: a budget counts money; what else could a gateway count, and would it notice sooner? Press 1: the budget, late. Press 2: the rate limit, which counts requests in a minute, and acts hours earlier. Ask: and what would have stopped the loop before it reached the gateway? Press 3: the agent's own step budget.</p><p>From Lab 1.4 step 5: 857 requests were refused by the rate limit and 349 by the budget. A limit in tokens per minute was tried on this data and refused long-context sessions on a normal morning. Requests per minute fits a loop; tokens per minute fits a batch job. Layer the controls: the agent's own stop rule, then the rate limit, then the budget, then a kill switch a person can use.</p></aside>
