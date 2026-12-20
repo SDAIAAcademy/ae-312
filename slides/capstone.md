@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "capstone"
 day: 4
 language: "en"

@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -482,7 +482,7 @@ SAR per day, October without the incident day.
 *Two controls*
 
 - **Budget.** SAR per day or month, for the total. It does not notice a burst until the money is gone.
-- **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **2 hours 46 minutes** before the budget ran out.
+- **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **3 hours 23 minutes** before the budget ran out.
 
 Cheapest of all: a step budget in the agent ends a loop at step 12.
 

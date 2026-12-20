@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -498,7 +498,7 @@ SAR per day, October without the incident day.
 *Two controls*
 
 - **Budget.** SAR per day or month, for the total. It does not notice a burst until the money is gone.
-- **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **2 hours 46 minutes** before the budget ran out.
+- **Rate limit.** Requests or tokens per minute, for bursts and loops. At 12 a minute the loop was slowed **3 hours 23 minutes** before the budget ran out.
 
 Cheapest of all: a step budget in the agent ends a loop at step 12.
 
@@ -881,8 +881,8 @@ Course map: Day 2 of 3, session 3 of 4
 *How a prefix cache works*
 
 - **From the start.** Compared from token 1; the first difference ends the match.
-- **A minimum, in steps.** One provider caches from 1,024 tokens, in steps of 128.
-- **For minutes.** An unused entry expires after about 5 minutes; a use refreshes it.
+- **A minimum, in steps.** Some models cache from 1,024 tokens, in steps of 128.
+- **For minutes.** An unused entry can expire after 5 minutes; a use refreshes it.
 
 #### [day2#three-breakers] Up to which token are their two prompts equal?
 
@@ -1334,7 +1334,7 @@ Course map: Day 3 of 3, session 2 of 4
 
 - **1,132** SAR, 26,000 calls on the interactive tier
 - **561** SAR, the same calls on the batch tier
-- **546** failed interactive attempts that were billed: SAR 10
+- **546** failed interactive attempts, 260 of them billed: SAR 10
 
 #### [day3#within-24-hours] The provider promises "within 24 hours". What do you plan with?
 

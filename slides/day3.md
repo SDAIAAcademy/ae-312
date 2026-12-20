@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -242,7 +242,7 @@ Course map: Day 3 of 3, session 2 of 4
 
 - **1,132** SAR, 26,000 calls on the interactive tier
 - **561** SAR, the same calls on the batch tier
-- **546** failed interactive attempts that were billed: SAR 10
+- **546** failed interactive attempts, 260 of them billed: SAR 10
 
 #### [day3#within-24-hours] The provider promises "within 24 hours". What do you plan with?
 

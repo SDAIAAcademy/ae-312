@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T22:46:41Z",
-    "version": "2027.4.0",
-    "commit": "db490c3"
+    "at": "2026-12-20T08:54:40Z",
+    "version": "2027.4.1",
+    "commit": "ee9e6b9"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
     "slides": 155,
-    "words": 10071,
+    "words": 10072,
     "notes": 138,
     "notes_ratio": 0.89,
     "activities": 14,
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Host, place and buy",
       "slides": 48,
-      "words": 3207,
+      "words": 3208,
       "notes": 43,
       "notes_ratio": 0.9,
       "activities": 5,
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Batch versus interactive",
           "slides": 10,
-          "words": 611,
+          "words": 612,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,

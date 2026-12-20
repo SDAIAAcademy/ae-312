@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T22:46:41Z",
-    "version": "2027.4.0",
-    "commit": "db490c3"
+    "at": "2026-12-20T08:54:40Z",
+    "version": "2027.4.1",
+    "commit": "ee9e6b9"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-312",
     "code": "AE-312",
-    "version": "2027.4.0",
+    "version": "2027.4.1",
     "title": "AI Cost Engineering and Model Routing",
     "tagline": "Make the cost of language model applications measurable, attributable and smaller, without losing quality",
     "description": "Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving, place many small models on processors, accelerators and shared pools, and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.",

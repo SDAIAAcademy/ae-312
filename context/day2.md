@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -347,8 +347,8 @@ Course map: Day 2 of 3, session 3 of 4
 *How a prefix cache works*
 
 - **From the start.** Compared from token 1; the first difference ends the match.
-- **A minimum, in steps.** One provider caches from 1,024 tokens, in steps of 128.
-- **For minutes.** An unused entry expires after about 5 minutes; a use refreshes it.
+- **A minimum, in steps.** Some models cache from 1,024 tokens, in steps of 128.
+- **For minutes.** An unused entry can expire after 5 minutes; a use refreshes it.
 
 #### [day2#three-breakers] Up to which token are their two prompts equal?
 
