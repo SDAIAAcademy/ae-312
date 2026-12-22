@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:24:11Z",
-    "version": "2027.5.0",
-    "commit": "c810feb"
+    "at": "2026-12-22T12:28:20Z",
+    "version": "2027.6.0",
+    "commit": "b9b36fe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -888,7 +888,7 @@
       "n": 1,
       "session": 0,
       "title": "Host, place and buy",
-      "text": "SDAIA Academy · AI Cost Engineering and Model Routing Host, place and buy Day 3: Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review AI Engineering Track3 teaching days + capstone day4 sessions · 4 labsAE-312",
+      "text": "SDAIA Academy · AI Cost Engineering and Model Routing Host, place and buy Day 3: Self-hosting against API prices after the data rules, a batch tier and cost per successful outcome AI Engineering Track3 teaching days + capstone day4 sessions · 4 labsAE-312",
       "href": "../slides/day3.html#title"
     },
     {

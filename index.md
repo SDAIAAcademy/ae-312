@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-312/index.html"
@@ -194,4 +194,4 @@ A cost review of an unseen scenario: a public repository with the notebook, meas
 
 SDAIA Academy · AI Engineering Track · AI Cost Engineering and Model Routing
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit c810feb
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit b9b36fe

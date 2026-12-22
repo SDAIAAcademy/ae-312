@@ -1,7 +1,7 @@
 ---
 course: "AI Cost Engineering and Model Routing"
 code: "AE-312"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-312/slides/day3.html"
 
 ## Day 3: Host, place and buy
 
-Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review
+Self-hosting against API prices after the data rules, a batch tier and cost per successful outcome
 
 #### [day3#title] Host, place and buy
 
 *SDAIA Academy · AI Cost Engineering and Model Routing*
 
-Day 3: Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review
+Day 3: Self-hosting against API prices after the data rules, a batch tier and cost per successful outcome
 
 AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs · AE-312
 

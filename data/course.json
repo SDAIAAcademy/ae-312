@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:24:11Z",
-    "version": "2027.5.0",
-    "commit": "c810feb"
+    "at": "2026-12-22T12:28:20Z",
+    "version": "2027.6.0",
+    "commit": "b9b36fe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-312",
     "code": "AE-312",
-    "version": "2027.5.0",
+    "version": "2027.6.0",
     "title": "AI Cost Engineering and Model Routing",
     "tagline": "Make the cost of language model applications measurable, attributable and smaller, without losing quality",
     "description": "Participants make the cost of language model applications measurable, attributable and smaller without losing quality. For a fictional telecom operator running three applications behind one gateway, a bilingual care assistant, a call-summary job and a billing-dispute agent, they work from a month of synthetic usage traces: they model cost per request and session, attribute spend to teams, set budgets, evaluate model tiers and reasoning settings on their own tasks, route with fallbacks, measure prefix and semantic caches, compare hosted and self-hosted serving, place many small models on processors, accelerators and shared pools, and report cost per successful outcome. Cluster capacity planning is AE-307; engine-level optimisation is AE-401.",
@@ -469,7 +469,7 @@
         "number": 3,
         "label": "Day 3",
         "title": "Host, place and buy",
-        "subtitle": "Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review",
+        "subtitle": "Self-hosting against API prices after the data rules, a batch tier and cost per successful outcome",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
