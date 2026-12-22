@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+- The subtitle of Day 3 no longer ends with "and the review": the review is drafted in the capstone's self-study notebook. Nothing else changed.
+
 ## 2027.5.0 (2026-12-20)
 
 The course promises only what it has. No topic, data, calculation, outcome or answer changes.

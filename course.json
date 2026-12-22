@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-312",
   "code": "AE-312",
-  "version": "2027.5.0",
+  "version": "2027.6.0",
   "lang": "en",
   "title": {
     "en": "AI Cost Engineering and Model Routing",
@@ -580,7 +580,7 @@
           "summary": "Twelve small models on idle accelerators: processor or accelerator by objective, shared pools sized at the summed peak, a reservation for the base only"
         }
       ],
-      "subtitle": "Self-hosting against API prices after the data rules, a batch tier, cost per successful outcome and the review"
+      "subtitle": "Self-hosting against API prices after the data rules, a batch tier and cost per successful outcome"
     },
     {
       "id": "capstone",
